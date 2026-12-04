@@ -129,6 +129,11 @@ public class Hinox extends Monster {
 
     private int actionDuration;
 
+    private long actionStartTick = -1L;
+
+    /** Server-to-client sync (1 tick) + AzureLib base_controller transitionLength (2 ticks). */
+    private static final int ANIM_START_OFFSET_TICKS = 3;
+
     private int globalAttackCooldown;
 
     private int bellyFlopCooldown;
@@ -278,6 +283,7 @@ public class Hinox extends Monster {
         this.entityData.set(DATA_ACTION_SEQ, this.entityData.get(DATA_ACTION_SEQ) + 1);
         this.actionTicks = 0;
         this.actionDuration = durationTicks;
+        this.actionStartTick = this.level().getGameTime();
         this.threwBoulderInAction = false;
         this.refreshDimensions();
     }
@@ -450,7 +456,7 @@ public class Hinox extends Monster {
         if (!this.isHinoxSleeping() || !this.isAlive()) {
             return;
         }
-        setBossState(STATE_WAKING, 48);
+        setBossState(STATE_WAKING, 48 + ANIM_START_OFFSET_TICKS);
         boolean allowBar = HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.hinoxShowBossBar;
         this.bossEvent.setVisible(allowBar);
         if (waker != null && !(waker instanceof Player p && (p.isCreative() || p.isSpectator()))) {
@@ -519,7 +525,7 @@ public class Hinox extends Monster {
         this.getNavigation().stop();
         this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
         this.pendingThrowStack = ItemStack.EMPTY;
-        setBossState(STATE_EYE_STUN, stunDuration);
+        setBossState(STATE_EYE_STUN, stunDuration + ANIM_START_OFFSET_TICKS);
         this.eyeStunCooldown = HyruleTerrorsMod.config != null
             ? HyruleTerrorsMod.config.hinoxEyeStunCooldownTicks
             : 180;
@@ -700,67 +706,90 @@ public class Hinox extends Monster {
 
     private void tickActiveAction(int state) {
         this.getNavigation().stop();
+        // Skip the same server tick setBossState() ran on so actionTicks counts true elapsed ticks
+        // consistently regardless of whether the state started in Goal.tick() or hurt().
+        if (this.level().getGameTime() <= this.actionStartTick) {
+            return;
+        }
+        actionTicks++;
+
         LivingEntity target = this.getTarget();
         if (target != null && target.isAlive() && state != STATE_EYE_STUN && state != STATE_WAKING) {
-            // Track target during wind-up only (freeze aim right before impact so attacks can be dodged!)
-            if (actionTicks < 12) {
+            // Smoothly face target during wind-up, then lock aim right before the strike so attacks can be dodged
+            int trackUntil = state == STATE_THROW ? 20 : 12;
+            if (actionTicks <= trackUntil) {
                 this.getLookControl().setLookAt(target, 30.0F, 30.0F);
+                double dx = target.getX() - this.getX();
+                double dz = target.getZ() - this.getZ();
+                if (dx * dx + dz * dz > 1.0E-4D) {
+                    float desiredYaw = (float) (Mth.atan2(dz, dx) * (180.0D / Math.PI)) - 90.0F;
+                    float stepped = Mth.approachDegrees(this.yBodyRot, desiredYaw, 14.0F);
+                    this.yBodyRot = stepped;
+                    this.setYRot(stepped);
+                }
             }
         }
 
-        actionTicks++;
-
+        // Visual client animation reaches animation time K ticks at server elapsed tick ~K + ANIM_START_OFFSET_TICKS
+        // (1 tick entityData sync + 2 ticks AzureLib controller transition; server->client damage packet adds ~1 tick).
         switch (state) {
             case STATE_WAKING -> {
-                if (actionTicks == 34) {
+                if (actionTicks == 38) {
                     this.playSound(SoundEvents.RAVAGER_ROAR, 1.6F, 0.52F);
                     this.playSound(SoundEvents.WARDEN_ROAR, 1.25F, 0.72F);
                     spawnGroundRing(3.2D, 14);
                 }
             }
             case STATE_HAND_SLAM -> {
-                if (actionTicks == 14) {
+                // Animation hits ground at 0.70s..0.82s (14..16.4t) -> client renders impact right as hit arrives
+                if (actionTicks == 17) {
                     performHandSlam();
                 }
             }
             case STATE_CLAP_SMASH -> {
-                if (actionTicks == 14) {
+                // Animation claps palms shut at 0.68s..0.88s (13.6..17.6t)
+                if (actionTicks == 17) {
                     performClapSmash();
                 }
             }
             case STATE_STOMP -> {
-                if (actionTicks == 14) {
+                // Animation foot stomps down at 0.68s..0.84s (13.6..16.8t)
+                if (actionTicks == 17) {
                     performStomp();
                 }
             }
             case STATE_BELLY_FLOP -> {
-                if (actionTicks == 9) {
-                    // Leap upward and slightly forward toward target
+                // Animation crouches at 0.36s (7.2t), peaks at 0.76s (15.2t), crashes at 0.94s (18.8t)
+                if (actionTicks == 11) {
                     Vec3 dir = target != null
                         ? new Vec3(target.getX() - this.getX(), 0.0D, target.getZ() - this.getZ())
                         : Vec3.directionFromRotation(0.0F, this.yBodyRot);
                     if (dir.lengthSqr() > 1.0E-4D) {
                         dir = dir.normalize();
                     }
-                    this.setDeltaMovement(dir.x * 0.42D, 0.58D, dir.z * 0.42D);
+                    // Tuned arc (~9 ticks airtime) so physics landing syncs with the 0.94s animation crash
+                    this.setDeltaMovement(dir.x * 0.42D, 0.36D, dir.z * 0.42D);
                     this.playSound(SoundEvents.RAVAGER_ATTACK, 1.3F, 0.55F);
-                } else if (actionTicks == 19) {
+                } else if (actionTicks == 22) {
                     performBellyFlopImpact();
                 }
             }
             case STATE_THROW -> {
-                if (actionTicks == 9) {
-                    // Rip up an oak log or mossy boulder into RightItem hand!
+                // Animation grabs ground at 0.42s (8.4t), coils at 0.90s (18t), hurls forward at 1.10s (22t)
+                if (actionTicks == 11) {
                     boolean useLog = this.random.nextBoolean();
                     this.pendingThrowStack = new ItemStack(useLog ? Items.OAK_LOG : Items.MOSSY_COBBLESTONE);
                     this.setItemSlot(EquipmentSlot.MAINHAND, this.pendingThrowStack.copy());
                     this.playSound(useLog ? SoundEvents.WOOD_BREAK : SoundEvents.STONE_BREAK, 1.4F, 0.65F);
-                } else if (actionTicks == 22 && !threwBoulderInAction) {
+                } else if (actionTicks == 24 && !threwBoulderInAction) {
                     performBoulderThrow();
                 }
             }
             case STATE_EYE_STUN -> {
-                if (actionTicks == 20 || actionTicks == 42) {
+                if (actionTicks == 15) {
+                    this.playSound(SoundEvents.IRON_GOLEM_STEP, 1.6F, 0.48F);
+                    spawnGroundRing(2.8D, 14);
+                } else if (actionTicks == 26 || actionTicks == 46) {
                     this.playSound(SoundEvents.RAVAGER_HURT, 1.1F, 0.6F);
                 }
             }
@@ -1136,9 +1165,9 @@ public class Hinox extends Monster {
                         target
                     )
             ) {
-                hinox.setBossState(STATE_THROW, 36);
+                hinox.setBossState(STATE_THROW, 36 + ANIM_START_OFFSET_TICKS);
                 hinox.throwCooldown = 130;
-                hinox.globalAttackCooldown = 48;
+                hinox.globalAttackCooldown = 50;
                 return;
             }
 
@@ -1146,18 +1175,18 @@ public class Hinox extends Monster {
             if (distSq <= 6.6D * 6.6D) {
                 int roll = hinox.random.nextInt(100);
                 if (hinox.bellyFlopCooldown <= 0 && roll < 26) {
-                    hinox.setBossState(STATE_BELLY_FLOP, 44);
+                    hinox.setBossState(STATE_BELLY_FLOP, 44 + ANIM_START_OFFSET_TICKS);
                     hinox.bellyFlopCooldown = 180;
-                    hinox.globalAttackCooldown = 58;
+                    hinox.globalAttackCooldown = 60;
                 } else if (distSq <= 4.6D * 4.6D && roll < 58) {
-                    hinox.setBossState(STATE_STOMP, 28);
-                    hinox.globalAttackCooldown = 40;
+                    hinox.setBossState(STATE_STOMP, 28 + ANIM_START_OFFSET_TICKS);
+                    hinox.globalAttackCooldown = 42;
                 } else if (roll < 78) {
-                    hinox.setBossState(STATE_HAND_SLAM, 32);
-                    hinox.globalAttackCooldown = 42;
+                    hinox.setBossState(STATE_HAND_SLAM, 32 + ANIM_START_OFFSET_TICKS);
+                    hinox.globalAttackCooldown = 44;
                 } else {
-                    hinox.setBossState(STATE_CLAP_SMASH, 30);
-                    hinox.globalAttackCooldown = 42;
+                    hinox.setBossState(STATE_CLAP_SMASH, 30 + ANIM_START_OFFSET_TICKS);
+                    hinox.globalAttackCooldown = 44;
                 }
             }
         }

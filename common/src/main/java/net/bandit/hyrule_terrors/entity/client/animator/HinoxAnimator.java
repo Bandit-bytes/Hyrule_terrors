@@ -23,7 +23,7 @@ public class HinoxAnimator extends AzEntityAnimator<Hinox> {
     public void registerControllers(AzAnimationControllerContainer<Hinox> container) {
         container.add(
             AzAnimationController.builder(this, "base_controller")
-                .setTransitionLength(4)
+                .setTransitionLength(2)
                 .build()
         );
     }
