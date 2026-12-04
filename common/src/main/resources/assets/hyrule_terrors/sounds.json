@@ -1,0 +1,40 @@
+{
+  "ambient.blood_moon_rise": {
+    "subtitle": "subtitles.hyrule_terrors.blood_moon_rise",
+    "sounds": [
+      "hyrule_terrors:ambient/blood_moon_rise"
+    ]
+  },
+  "ambient.fairy_upgrade": {
+    "subtitle": "subtitles.hyrule_terrors.fairy_upgrade",
+    "sounds": [
+      "hyrule_terrors:ambient/fairy_upgrade"
+    ]
+  },
+  "ambient.fairy_catch": {
+    "subtitle": "subtitles.hyrule_terrors.fairy_catch",
+    "sounds": [
+      "hyrule_terrors:ambient/fairy_catch"
+    ]
+  },
+  "ambient.fairy_revive": {
+    "subtitle": "subtitles.hyrule_terrors.fairy_revive",
+    "sounds": [
+      "hyrule_terrors:ambient/fairy_revive"
+    ]
+  },
+  "entity.hinox.eye_crit": {
+    "subtitle": "subtitles.hyrule_terrors.hinox_eye_crit",
+    "sounds": [
+      "hyrule_terrors:entity/hinox_eye_crit"
+    ]
+  },
+  "music_disc.great_fairy_fountain": {
+    "sounds": [
+      {
+        "name": "hyrule_terrors:music/great_fairy_fountain_disc",
+        "stream": true
+      }
+    ]
+  }
+}

@@ -3,7 +3,9 @@ package net.bandit.hyrule_terrors;
 import dev.architectury.registry.item.ItemPropertiesRegistry;
 import mod.azure.azurelib.common.render.armor.AzArmorRendererRegistry;
 import mod.azure.azurelib.common.render.item.AzItemRendererRegistry;
+import net.bandit.hyrule_terrors.bloodmoon.BloodMoonClientState;
 import net.bandit.hyrule_terrors.entity.client.renderer.*;
+import net.bandit.hyrule_terrors.fairy.GreatFairyMusicController;
 import net.bandit.hyrule_terrors.item.armor.client.renderer.*;
 import net.bandit.hyrule_terrors.item.weapon.client.renderer.BokoblinArmRenderer;
 import net.bandit.hyrule_terrors.item.weapon.client.renderer.SpikedMoblinClubRenderer;
@@ -22,6 +24,8 @@ public class HyruleTerrorsClientMod {
     /** Client-only setup shared by both loaders. */
     public static void initClient() {
         TooltipHelper.setShiftSupplier(Screen::hasShiftDown);
+        BloodMoonClientState.initClient();
+        GreatFairyMusicController.initClient();
     }
 
     /** Entity renderers shared by both loaders; each loader passes its own registration callback. */
@@ -33,6 +37,9 @@ public class HyruleTerrorsClientMod {
         sink.register(EntityRegistry.CHUCHU_WHITE.get(), ChuchuWhiteRenderer::new);
         sink.register(EntityRegistry.LIZALFOS.get(), LizalfosRenderer::new);
         sink.register(EntityRegistry.STALMOBLIN.get(), StalmoblinRenderer::new);
+        sink.register(EntityRegistry.HINOX.get(), HinoxRenderer::new);
+        sink.register(EntityRegistry.HINOX_BOULDER.get(), ctx -> new ThrownItemRenderer<>(ctx, 2.4F, false));
+        sink.register(EntityRegistry.FAIRY.get(), FairyRenderer::new);
         sink.register(EntityRegistry.KEESE.get(), KeeseRenderer::new);
         sink.register(EntityRegistry.FIRE_KEESE.get(), ctx -> new KeeseRenderer(ctx, KeeseRenderer.FIRE_TEXTURE));
         sink.register(EntityRegistry.ICE_KEESE.get(), ctx -> new KeeseRenderer(ctx, KeeseRenderer.ICE_TEXTURE));

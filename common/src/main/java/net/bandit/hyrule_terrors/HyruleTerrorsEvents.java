@@ -4,6 +4,7 @@ import dev.architectury.event.EventResult;
 import dev.architectury.event.events.common.EntityEvent;
 import dev.architectury.event.events.common.LootEvent;
 import dev.architectury.event.events.common.TickEvent;
+import net.bandit.hyrule_terrors.item.item.BottledFairyItem;
 import net.bandit.hyrule_terrors.item.item.HylianShieldItem;
 import net.bandit.hyrule_terrors.item.item.MasterSword;
 import net.bandit.hyrule_terrors.registry.EffectRegistry;
@@ -29,6 +30,7 @@ public final class HyruleTerrorsEvents {
     public static void init() {
         TickEvent.PLAYER_POST.register(HyruleTerrorsEvents::onPlayerTick);
         EntityEvent.LIVING_HURT.register(HyruleTerrorsEvents::onLivingHurt);
+        EntityEvent.LIVING_DEATH.register(HyruleTerrorsEvents::onLivingDeath);
         LootEvent.MODIFY_LOOT_TABLE.register(HyruleTerrorsEvents::onModifyLootTable);
     }
 
@@ -51,6 +53,13 @@ public final class HyruleTerrorsEvents {
             return EventResult.interruptFalse();
         }
         if (source.is(DamageTypes.FREEZE) && entity.hasEffect(EffectRegistry.FROST_RESISTANCE)) {
+            return EventResult.interruptFalse();
+        }
+        return EventResult.pass();
+    }
+
+    private static EventResult onLivingDeath(LivingEntity entity, DamageSource source) {
+        if (entity instanceof Player player && BottledFairyItem.tryAutoRevive(player, source)) {
             return EventResult.interruptFalse();
         }
         return EventResult.pass();
@@ -86,6 +95,7 @@ public final class HyruleTerrorsEvents {
                     .add(LootItem.lootTableItem(ItemRegistry.RUPEE_RED.get()).setWeight(3))
                     .add(LootItem.lootTableItem(ItemRegistry.HEARTY_ELIXIR.get()).setWeight(5))
                     .add(LootItem.lootTableItem(ItemRegistry.MIGHTY_ELIXIR.get()).setWeight(5))
+                    .add(LootItem.lootTableItem(ItemRegistry.MUSIC_DISC_GREAT_FAIRY_FOUNTAIN.get()).setWeight(4))
                     .add(EmptyLootItem.emptyItem().setWeight(45))
             );
         }

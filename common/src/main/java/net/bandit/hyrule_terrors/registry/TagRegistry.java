@@ -51,4 +51,8 @@ public class TagRegistry {
     );
 
     public static TagKey<Biome> STALMOBLIN_BIOMES = biome("stalmoblin_spawn_in");
+
+    public static TagKey<Biome> HINOX_BIOMES = biome("hinox_spawn_in");
+
+    public static final TagKey<Biome> FAIRY_BIOMES = biome("fairy_spawn_in");
 }

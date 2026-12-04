@@ -1,0 +1,15 @@
+{
+  "name": "hyrule_terrors:great_fairy_fountain",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "hyrule_terrors:great_fairy_fountain",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

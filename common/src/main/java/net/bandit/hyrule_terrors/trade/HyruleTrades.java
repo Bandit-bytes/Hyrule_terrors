@@ -29,7 +29,10 @@ public final class HyruleTrades {
             sell(ItemRegistry.SNEAKY_ELIXIR, cost(ItemRegistry.RUPEE, 6), 4),
             buy(ItemRegistry.BOKOBLIN_HORN, 4, ItemRegistry.RUPEE, 1),
             buy(ItemRegistry.LIZALFOS_HORN, 3, ItemRegistry.RUPEE, 1),
-            buy(ItemRegistry.CHUCHU_JELLY, 6, ItemRegistry.RUPEE, 1)
+            buy(ItemRegistry.CHUCHU_JELLY, 6, ItemRegistry.RUPEE, 1),
+            buy(ItemRegistry.HINOX_TOENAIL, 2, ItemRegistry.RUPEE_BLUE, 1),
+            buy(ItemRegistry.HINOX_TOOTH, 2, ItemRegistry.RUPEE_BLUE, 1),
+            buy(ItemRegistry.HINOX_GUTS, 1, ItemRegistry.RUPEE_RED, 1)
         );
     }
 
@@ -46,6 +49,11 @@ public final class HyruleTrades {
                 ItemRegistry.HYLIAN_SHIELD,
                 cost(ItemRegistry.RUPEE_RED, 3),
                 Optional.of(cost(ItemRegistry.RUPEE, 4)),
+                1
+            ),
+            sell(
+                ItemRegistry.MUSIC_DISC_GREAT_FAIRY_FOUNTAIN,
+                cost(ItemRegistry.RUPEE_RED, 2),
                 1
             )
         );

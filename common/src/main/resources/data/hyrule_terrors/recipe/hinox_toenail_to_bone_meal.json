@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "hyrule_terrors:hinox_toenail"
+    }
+  ],
+  "result": {
+    "id": "minecraft:bone_meal",
+    "count": 4
+  }
+}

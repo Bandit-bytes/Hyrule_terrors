@@ -13,6 +13,7 @@ import net.bandit.hyrule_terrors.item.weapon.weapons.KnightsClaymore;
 import net.bandit.hyrule_terrors.item.weapon.weapons.SilverLongsword;
 import net.bandit.hyrule_terrors.item.weapon.weapons.SpikedMoblinClub;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.*;
@@ -149,6 +150,16 @@ public class ItemRegistry {
         )
     );
 
+    public static final RegistrySupplier<Item> HINOX_SPAWN_EGG = ITEMS.register(
+        "hinox_spawn_egg",
+        () -> new ArchitecturySpawnEggItem(
+            EntityRegistry.HINOX,
+            0x823131,
+            0xF2D43C,
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.RARE)
+        )
+    ); // Reddish-maroon skin / yellow cyclops eye
+
     // Items
 
     public static final RegistrySupplier<Item> BOKOBLIN_FANG = ITEMS.register(
@@ -201,6 +212,30 @@ public class ItemRegistry {
     public static final RegistrySupplier<Item> LIZALFOS_TALON = ITEMS.register(
         "lizalfos_talon",
         () -> new LizalfosTalon(new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.RARE))
+    );
+
+    public static final RegistrySupplier<Item> HINOX_TOENAIL = ITEMS.register(
+        "hinox_toenail",
+        () -> new HinoxPartItem(
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.UNCOMMON),
+            "hinox_toenail"
+        )
+    );
+
+    public static final RegistrySupplier<Item> HINOX_TOOTH = ITEMS.register(
+        "hinox_tooth",
+        () -> new HinoxPartItem(
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.RARE),
+            "hinox_tooth"
+        )
+    );
+
+    public static final RegistrySupplier<Item> HINOX_GUTS = ITEMS.register(
+        "hinox_guts",
+        () -> new HinoxPartItem(
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.EPIC),
+            "hinox_guts"
+        )
     );
 
     public static final RegistrySupplier<Item> CHUCHU_JELLY = ITEMS.register(
@@ -283,6 +318,42 @@ public class ItemRegistry {
     public static final RegistrySupplier<Item> CHILLY_ELIXIR = elixir(
         "chilly_elixir",
         () -> List.of(new MobEffectInstance(EffectRegistry.FROST_RESISTANCE, ELIXIR_MINUTES_5, 0))
+    );
+
+    public static final ResourceKey<JukeboxSong> GREAT_FAIRY_FOUNTAIN_SONG = ResourceKey.create(
+        Registries.JUKEBOX_SONG,
+        HyruleTerrorsMod.modResource("great_fairy_fountain")
+    );
+
+    public static final RegistrySupplier<Item> MUSIC_DISC_GREAT_FAIRY_FOUNTAIN = ITEMS.register(
+        "music_disc_great_fairy_fountain",
+        () -> new Item(
+            new Item.Properties()
+                .stacksTo(1)
+                .rarity(Rarity.RARE)
+                .jukeboxPlayable(GREAT_FAIRY_FOUNTAIN_SONG)
+                .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+        )
+    );
+
+    public static final RegistrySupplier<Item> BOTTLED_FAIRY = ITEMS.register(
+        "bottled_fairy",
+        () -> new BottledFairyItem(
+            new Item.Properties()
+                .stacksTo(1)
+                .rarity(Rarity.RARE)
+                .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+        )
+    );
+
+    public static final RegistrySupplier<Item> FAIRY_SPAWN_EGG = ITEMS.register(
+        "fairy_spawn_egg",
+        () -> new ArchitecturySpawnEggItem(
+            EntityRegistry.FAIRY,
+            0xFF88CC,
+            0xFFF2B8,
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+        )
     );
 
     /** Render-only item used by the Master Sword's beam projectile. Not shown in the creative tab. */

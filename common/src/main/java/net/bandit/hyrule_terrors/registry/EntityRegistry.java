@@ -8,6 +8,7 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import net.bandit.hyrule_terrors.HyruleTerrorsConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
 import net.bandit.hyrule_terrors.entity.mobs.*;
+import net.bandit.hyrule_terrors.entity.projectile.HinoxBoulder;
 import net.bandit.hyrule_terrors.entity.projectile.SwordBeam;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
@@ -103,6 +104,33 @@ public class EntityRegistry {
         () -> EntityType.Builder.of(ElementalKeese::electric, MobCategory.MONSTER)
             .sized(0.55f, 0.75f)
             .build(HyruleTerrorsMod.modResource("electric_keese").toString())
+    );
+
+    public static final RegistrySupplier<EntityType<Hinox>> HINOX = ENTITIES.register(
+        "hinox",
+        () -> EntityType.Builder.of(Hinox::new, MobCategory.MONSTER)
+            .sized(3.2f, 6.1f)
+            .eyeHeight(4.8f)
+            .clientTrackingRange(12)
+            .build(HyruleTerrorsMod.modResource("hinox").toString())
+    );
+
+    public static final RegistrySupplier<EntityType<HinoxBoulder>> HINOX_BOULDER = ENTITIES.register(
+        "hinox_boulder",
+        () -> EntityType.Builder.<HinoxBoulder>of(HinoxBoulder::new, MobCategory.MISC)
+            .sized(1.1f, 1.1f)
+            .clientTrackingRange(8)
+            .updateInterval(5)
+            .build(HyruleTerrorsMod.modResource("hinox_boulder").toString())
+    );
+
+    public static final RegistrySupplier<EntityType<FairyEntity>> FAIRY = ENTITIES.register(
+        "fairy",
+        () -> EntityType.Builder.of(FairyEntity::new, MobCategory.AMBIENT)
+            .sized(0.48f, 0.48f)
+            .eyeHeight(0.32f)
+            .clientTrackingRange(8)
+            .build(HyruleTerrorsMod.modResource("fairy").toString())
     );
 
     public static final RegistrySupplier<EntityType<SwordBeam>> SWORD_BEAM = ENTITIES.register(
@@ -235,6 +263,31 @@ public class EntityRegistry {
             1,
             3
         );
+        addSpawn(
+            HINOX,
+            SpawnPlacementTypes.ON_GROUND,
+            Hinox::checkMobSpawnRules,
+            TagRegistry.HINOX_BIOMES,
+            cfg.hinoxSpawnWeight,
+            1,
+            1
+        );
+        SpawnPlacementsRegistry.register(
+            FAIRY,
+            SpawnPlacementTypes.NO_RESTRICTIONS,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            FairyEntity::checkFairySpawnRules
+        );
+        if (cfg.fairyNaturalSpawnWeight > 0) {
+            BiomeModifications.addProperties(
+                b -> b.hasTag(TagRegistry.FAIRY_BIOMES),
+                (ctx, b) -> b.getSpawnProperties()
+                    .addSpawn(
+                        MobCategory.AMBIENT,
+                        new MobSpawnSettings.SpawnerData(FAIRY.get(), cfg.fairyNaturalSpawnWeight, 1, 2)
+                    )
+            );
+        }
     }
 
     private static void initAttributes() {
@@ -249,6 +302,8 @@ public class EntityRegistry {
         EntityAttributeRegistry.register(FIRE_KEESE, ElementalKeese::createElementalAttributes);
         EntityAttributeRegistry.register(ICE_KEESE, ElementalKeese::createElementalAttributes);
         EntityAttributeRegistry.register(ELECTRIC_KEESE, ElementalKeese::createElementalAttributes);
+        EntityAttributeRegistry.register(HINOX, Hinox::createAttributes);
+        EntityAttributeRegistry.register(FAIRY, FairyEntity::createAttributes);
     }
 
     public static void init() {

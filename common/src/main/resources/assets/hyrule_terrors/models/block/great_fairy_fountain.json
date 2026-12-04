@@ -1,0 +1,106 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "hyrule_terrors:block/great_fairy_petal",
+    "base": "hyrule_terrors:block/great_fairy_base",
+    "petal": "hyrule_terrors:block/great_fairy_petal",
+    "crown": "hyrule_terrors:block/great_fairy_crown"
+  },
+  "elements": [
+    {
+      "name": "pedestal_base",
+      "from": [1, 0, 1],
+      "to": [15, 5, 15],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#base" },
+        "east": { "uv": [0, 0, 16, 16], "texture": "#base" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#base" },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#base" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#base" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#base" }
+      }
+    },
+    {
+      "name": "lotus_core",
+      "from": [3, 5, 3],
+      "to": [13, 13, 13],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#petal" },
+        "east": { "uv": [0, 0, 16, 16], "texture": "#petal" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#petal" },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#petal" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#crown" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#petal" }
+      }
+    },
+    {
+      "name": "petal_north",
+      "from": [2, 5, 2],
+      "to": [14, 14, 3],
+      "rotation": { "angle": -22.5, "axis": "x", "origin": [8, 5, 3] },
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#petal" },
+        "east": { "uv": [0, 0, 2, 16], "texture": "#petal" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#petal" },
+        "west": { "uv": [14, 0, 16, 16], "texture": "#petal" },
+        "up": { "uv": [0, 0, 16, 2], "texture": "#petal" },
+        "down": { "uv": [0, 14, 16, 16], "texture": "#petal" }
+      }
+    },
+    {
+      "name": "petal_south",
+      "from": [2, 5, 13],
+      "to": [14, 14, 14],
+      "rotation": { "angle": 22.5, "axis": "x", "origin": [8, 5, 13] },
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#petal" },
+        "east": { "uv": [0, 0, 2, 16], "texture": "#petal" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#petal" },
+        "west": { "uv": [14, 0, 16, 16], "texture": "#petal" },
+        "up": { "uv": [0, 0, 16, 2], "texture": "#petal" },
+        "down": { "uv": [0, 14, 16, 16], "texture": "#petal" }
+      }
+    },
+    {
+      "name": "petal_west",
+      "from": [2, 5, 2],
+      "to": [3, 14, 14],
+      "rotation": { "angle": 22.5, "axis": "z", "origin": [3, 5, 8] },
+      "faces": {
+        "north": { "uv": [0, 0, 2, 16], "texture": "#petal" },
+        "east": { "uv": [0, 0, 16, 16], "texture": "#petal" },
+        "south": { "uv": [14, 0, 16, 16], "texture": "#petal" },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#petal" },
+        "up": { "uv": [0, 0, 2, 16], "texture": "#petal" },
+        "down": { "uv": [0, 0, 2, 16], "texture": "#petal" }
+      }
+    },
+    {
+      "name": "petal_east",
+      "from": [13, 5, 2],
+      "to": [14, 14, 14],
+      "rotation": { "angle": -22.5, "axis": "z", "origin": [13, 5, 8] },
+      "faces": {
+        "north": { "uv": [0, 0, 2, 16], "texture": "#petal" },
+        "east": { "uv": [0, 0, 16, 16], "texture": "#petal" },
+        "south": { "uv": [14, 0, 16, 16], "texture": "#petal" },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#petal" },
+        "up": { "uv": [0, 0, 2, 16], "texture": "#petal" },
+        "down": { "uv": [0, 0, 2, 16], "texture": "#petal" }
+      }
+    },
+    {
+      "name": "fairy_heart_crown",
+      "from": [5, 13, 5],
+      "to": [11, 16, 11],
+      "faces": {
+        "north": { "uv": [2, 2, 14, 14], "texture": "#crown" },
+        "east": { "uv": [2, 2, 14, 14], "texture": "#crown" },
+        "south": { "uv": [2, 2, 14, 14], "texture": "#crown" },
+        "west": { "uv": [2, 2, 14, 14], "texture": "#crown" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#crown" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#crown" }
+      }
+    }
+  ]
+}

@@ -28,6 +28,7 @@ public final class HyruleTerrorsNeoForgeSpawns {
         ground(event, EntityRegistry.BOKOBLIN.get(), Bokoblin::checkMobSpawnRules);
         ground(event, EntityRegistry.LIZALFOS.get(), Lizalfos::checkMobSpawnRules);
         ground(event, EntityRegistry.STALMOBLIN.get(), Monster::checkMonsterSpawnRules);
+        ground(event, EntityRegistry.HINOX.get(), Hinox::checkMobSpawnRules);
         ground(event, EntityRegistry.CHUCHU.get(), Chuchu::checkMobSpawnRules);
         ground(event, EntityRegistry.CHUCHU_RED.get(), ChuchuRed::checkMobSpawnRules);
         ground(event, EntityRegistry.CHUCHU_YELLOW.get(), ChuchuYellow::checkMobSpawnRules);
@@ -36,6 +37,7 @@ public final class HyruleTerrorsNeoForgeSpawns {
         air(event, EntityRegistry.FIRE_KEESE.get(), Keese::checkMobSpawnRules);
         air(event, EntityRegistry.ICE_KEESE.get(), Keese::checkMobSpawnRules);
         air(event, EntityRegistry.ELECTRIC_KEESE.get(), Keese::checkMobSpawnRules);
+        air(event, EntityRegistry.FAIRY.get(), FairyEntity::checkFairySpawnRules);
     }
 
     private static <T extends Mob> void ground(

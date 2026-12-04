@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "hyrule_terrors:hinox_guts"
+    },
+    "title": {
+      "translate": "advancements.hyrule_terrors.hinox_slayer.title"
+    },
+    "description": {
+      "translate": "advancements.hyrule_terrors.hinox_slayer.description"
+    },
+    "announce_to_chat": true,
+    "show_toast": true,
+    "frame": "challenge"
+  },
+  "parent": "hyrule_terrors:hyrule_terrors",
+  "criteria": {
+    "killed_hinox": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "hyrule_terrors:hinox"
+        }
+      }
+    }
+  }
+}
