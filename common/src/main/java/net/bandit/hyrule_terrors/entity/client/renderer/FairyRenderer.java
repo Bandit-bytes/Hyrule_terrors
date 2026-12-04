@@ -13,11 +13,9 @@ public class FairyRenderer extends AzEntityRenderer<FairyEntity> {
 
     private static final ResourceLocation MODEL = HyruleTerrorsMod.modResource("geo/entity/fairy.geo.json");
 
-    private static final ResourceLocation TEXTURE = HyruleTerrorsMod.modResource("textures/entity/fairy.png");
-
     public FairyRenderer(EntityRendererProvider.Context context) {
         super(
-            AzEntityRendererConfig.<FairyEntity>builder(MODEL, TEXTURE)
+            AzEntityRendererConfig.<FairyEntity>builder(fairy -> MODEL, fairy -> fairy.getVariant().texture())
                 .setAnimatorProvider(FairyAnimator::new)
                 .addRenderLayer(new AzAutoGlowingLayer<>())
                 .setScale(0.75F)

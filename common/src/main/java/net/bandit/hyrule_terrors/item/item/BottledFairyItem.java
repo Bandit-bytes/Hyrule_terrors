@@ -3,8 +3,8 @@ package net.bandit.hyrule_terrors.item.item;
 import net.bandit.hyrule_terrors.HyruleTerrorsConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
 import net.bandit.hyrule_terrors.entity.mobs.FairyEntity;
+import net.bandit.hyrule_terrors.entity.mobs.FairyVariant;
 import net.bandit.hyrule_terrors.registry.EntityRegistry;
-import net.bandit.hyrule_terrors.registry.ItemRegistry;
 import net.bandit.hyrule_terrors.registry.SoundRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -40,8 +40,15 @@ import java.util.List;
  */
 public class BottledFairyItem extends Item {
 
-    public BottledFairyItem(Properties properties) {
+    private final FairyVariant variant;
+
+    public BottledFairyItem(FairyVariant variant, Properties properties) {
         super(properties);
+        this.variant = variant != null ? variant : FairyVariant.PINK;
+    }
+
+    public FairyVariant getVariant() {
+        return this.variant;
     }
 
     @Override
@@ -55,6 +62,7 @@ public class BottledFairyItem extends Item {
                 Vec3 spawnPos = player.getEyePosition().add(look.scale(1.35D));
                 FairyEntity fairy = EntityRegistry.FAIRY.get().create(sl);
                 if (fairy != null) {
+                    fairy.setVariant(this.variant);
                     fairy.moveTo(spawnPos.x, spawnPos.y, spawnPos.z, player.getYRot(), 0.0F);
                     fairy.setHomePos(BlockPos.containing(spawnPos));
                     fairy.setPersistenceRequired();
@@ -71,7 +79,7 @@ public class BottledFairyItem extends Item {
                     1.18F
                 );
                 sl.sendParticles(
-                    ParticleTypes.END_ROD,
+                    this.variant.dustParticle(1.0F),
                     spawnPos.x,
                     spawnPos.y + 0.2D,
                     spawnPos.z,
@@ -79,11 +87,22 @@ public class BottledFairyItem extends Item {
                     0.3D,
                     0.3D,
                     0.3D,
+                    0.04D
+                );
+                sl.sendParticles(
+                    ParticleTypes.END_ROD,
+                    spawnPos.x,
+                    spawnPos.y + 0.2D,
+                    spawnPos.z,
+                    12,
+                    0.3D,
+                    0.3D,
+                    0.3D,
                     0.05D
                 );
                 player.displayClientMessage(
                     Component.translatable("message.hyrule_terrors.fairy_released")
-                        .withStyle(ChatFormatting.LIGHT_PURPLE),
+                        .withStyle(this.variant.chatColor()),
                     true
                 );
                 if (!player.getAbilities().instabuild) {
@@ -99,10 +118,10 @@ public class BottledFairyItem extends Item {
                 float healAmount = getReviveHealth();
                 player.heal(healAmount);
                 player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0));
-                spawnFairyBlessingBurst(sl, player);
+                spawnFairyBlessingBurst(sl, player, this.variant);
                 player.displayClientMessage(
                     Component.translatable("message.hyrule_terrors.fairy_healed")
-                        .withStyle(ChatFormatting.LIGHT_PURPLE),
+                        .withStyle(this.variant.chatColor()),
                     true
                 );
                 if (!player.getAbilities().instabuild) {
@@ -116,7 +135,7 @@ public class BottledFairyItem extends Item {
         if (!level.isClientSide) {
             player.displayClientMessage(
                 Component.translatable("message.hyrule_terrors.fairy_full_health")
-                    .withStyle(ChatFormatting.LIGHT_PURPLE),
+                    .withStyle(this.variant.chatColor()),
                 true
             );
         }
@@ -143,6 +162,9 @@ public class BottledFairyItem extends Item {
         if (fairyStack.isEmpty()) {
             return false;
         }
+        FairyVariant variant = fairyStack.getItem() instanceof BottledFairyItem bfi
+            ? bfi.getVariant()
+            : FairyVariant.PINK;
 
         // Consume 1 Bottled Fairy and return an empty Glass Bottle
         fairyStack.shrink(1);
@@ -161,10 +183,10 @@ public class BottledFairyItem extends Item {
         player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 160, 0));
         player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 120, 0));
 
-        spawnFairyBlessingBurst(sl, player);
+        spawnFairyBlessingBurst(sl, player, variant);
         player.displayClientMessage(
             Component.translatable("message.hyrule_terrors.fairy_revived")
-                .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD),
+                .withStyle(variant.chatColor(), ChatFormatting.BOLD),
             true
         );
         return true;
@@ -176,28 +198,27 @@ public class BottledFairyItem extends Item {
     }
 
     private static ItemStack findFairyInInventory(Player player) {
-        Item fairyItem = ItemRegistry.BOTTLED_FAIRY.get();
-        if (player.getOffhandItem().is(fairyItem)) {
+        if (player.getOffhandItem().getItem() instanceof BottledFairyItem) {
             return player.getOffhandItem();
         }
         Inventory inv = player.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack s = inv.getItem(i);
-            if (s.is(fairyItem)) {
+            if (s.getItem() instanceof BottledFairyItem) {
                 return s;
             }
         }
         return ItemStack.EMPTY;
     }
 
-    private static void spawnFairyBlessingBurst(ServerLevel sl, Player player) {
+    private static void spawnFairyBlessingBurst(ServerLevel sl, Player player, FairyVariant variant) {
         double cx = player.getX();
         double cy = player.getY() + 1.0D;
         double cz = player.getZ();
         sl.playSound(null, cx, cy, cz, SoundRegistry.FAIRY_REVIVE.get(), SoundSource.PLAYERS, 1.15F, 1.0F);
-        sl.sendParticles(ParticleTypes.END_ROD, cx, cy, cz, 32, 0.7D, 0.9D, 0.7D, 0.08D);
+        sl.sendParticles(variant.dustParticle(1.35F), cx, cy, cz, 36, 0.75D, 0.9D, 0.75D, 0.05D);
+        sl.sendParticles(ParticleTypes.END_ROD, cx, cy, cz, 28, 0.7D, 0.9D, 0.7D, 0.08D);
         sl.sendParticles(ParticleTypes.HEART, cx, cy + 0.3D, cz, 14, 0.65D, 0.6D, 0.65D, 0.04D);
-        sl.sendParticles(ParticleTypes.CHERRY_LEAVES, cx, cy + 0.5D, cz, 22, 0.85D, 0.7D, 0.85D, 0.04D);
     }
 
     @Override
@@ -209,7 +230,7 @@ public class BottledFairyItem extends Item {
     ) {
         tooltip.add(
             Component.translatable("item.hyrule_terrors.bottled_fairy.tooltip")
-                .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC)
+                .withStyle(this.variant.chatColor(), ChatFormatting.ITALIC)
         );
         tooltip.add(
             Component.translatable("item.hyrule_terrors.bottled_fairy.tooltip1")

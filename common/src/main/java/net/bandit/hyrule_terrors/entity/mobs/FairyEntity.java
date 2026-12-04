@@ -3,14 +3,15 @@ package net.bandit.hyrule_terrors.entity.mobs;
 import net.bandit.hyrule_terrors.HyruleTerrorsConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
 import net.bandit.hyrule_terrors.helper.FairyAnimationDispatcher;
-import net.bandit.hyrule_terrors.registry.ItemRegistry;
 import net.bandit.hyrule_terrors.registry.SoundRegistry;
-import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -53,10 +54,17 @@ public class FairyEntity extends PathfinderMob {
 
     private static final ResourceLocation FAIRY_CATCHER_ADVANCEMENT = HyruleTerrorsMod.modResource("fairy_catcher");
 
+    private static final EntityDataAccessor<Integer> DATA_VARIANT = SynchedEntityData.defineId(
+        FairyEntity.class,
+        EntityDataSerializers.INT
+    );
+
     public final FairyAnimationDispatcher animationDispatcher;
 
     @Nullable
     private BlockPos homePos;
+
+    private boolean variantExplicitlySet;
 
     private double orbitAngle;
 
@@ -103,6 +111,21 @@ public class FairyEntity extends PathfinderMob {
         return level.getRawBrightness(pos, 0) > 7 && level.getBlockState(pos).isAir();
     }
 
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_VARIANT, FairyVariant.PINK.id());
+    }
+
+    public FairyVariant getVariant() {
+        return FairyVariant.byId(this.entityData.get(DATA_VARIANT));
+    }
+
+    public void setVariant(FairyVariant variant) {
+        this.entityData.set(DATA_VARIANT, (variant != null ? variant : FairyVariant.PINK).id());
+        this.variantExplicitlySet = true;
+    }
+
     public void setHomePos(@Nullable BlockPos pos) {
         this.homePos = pos != null ? pos.immutable() : null;
     }
@@ -121,6 +144,9 @@ public class FairyEntity extends PathfinderMob {
         @Nullable SpawnGroupData spawnData
     ) {
         SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, spawnData);
+        if (!this.variantExplicitlySet) {
+            this.setVariant(FairyVariant.randomWeighted(level.getRandom()));
+        }
         if (this.homePos == null) {
             this.homePos = this.blockPosition().immutable();
         }
@@ -135,13 +161,26 @@ public class FairyEntity extends PathfinderMob {
                 startedClientAnim = true;
                 animationDispatcher.flutter();
             }
-            if (this.tickCount % 4 == 0) {
+            if (this.tickCount % 3 == 0) {
+                FairyVariant variant = this.getVariant();
+                this.level()
+                    .addParticle(
+                        variant.dustParticle(0.75F),
+                        this.getX() + (this.random.nextDouble() - 0.5D) * 0.3D,
+                        this.getY() + 0.3D + (this.random.nextDouble() - 0.5D) * 0.2D,
+                        this.getZ() + (this.random.nextDouble() - 0.5D) * 0.3D,
+                        0.0D,
+                        0.01D,
+                        0.0D
+                    );
+            }
+            if (this.tickCount % 8 == 0) {
                 this.level()
                     .addParticle(
                         ParticleTypes.END_ROD,
-                        this.getX() + (this.random.nextDouble() - 0.5D) * 0.28D,
-                        this.getY() + 0.28D + (this.random.nextDouble() - 0.5D) * 0.2D,
-                        this.getZ() + (this.random.nextDouble() - 0.5D) * 0.28D,
+                        this.getX() + (this.random.nextDouble() - 0.5D) * 0.24D,
+                        this.getY() + 0.28D + (this.random.nextDouble() - 0.5D) * 0.18D,
+                        this.getZ() + (this.random.nextDouble() - 0.5D) * 0.24D,
                         0.0D,
                         0.01D,
                         0.0D
@@ -234,12 +273,13 @@ public class FairyEntity extends PathfinderMob {
         HyruleTerrorsConfig cfg = HyruleTerrorsMod.config;
         boolean requireBottle = cfg == null || cfg.fairyRequireGlassBottle;
 
+        FairyVariant variant = this.getVariant();
         boolean hasBottle = held.is(Items.GLASS_BOTTLE);
         if (requireBottle && !hasBottle) {
             if (!this.level().isClientSide) {
                 player.displayClientMessage(
                     Component.translatable("message.hyrule_terrors.fairy_need_bottle")
-                        .withStyle(ChatFormatting.LIGHT_PURPLE),
+                        .withStyle(variant.chatColor()),
                     true
                 );
             }
@@ -250,7 +290,7 @@ public class FairyEntity extends PathfinderMob {
             if (hasBottle && !player.getAbilities().instabuild) {
                 held.shrink(1);
             }
-            ItemStack bottled = new ItemStack(ItemRegistry.BOTTLED_FAIRY.get());
+            ItemStack bottled = new ItemStack(variant.bottledItem().get());
             if (!player.addItem(bottled)) {
                 player.drop(bottled, false);
             }
@@ -267,11 +307,22 @@ public class FairyEntity extends PathfinderMob {
                     1.0F
                 );
                 sl.sendParticles(
-                    ParticleTypes.END_ROD,
+                    variant.dustParticle(1.1F),
                     this.getX(),
                     this.getY() + 0.3D,
                     this.getZ(),
                     18,
+                    0.35D,
+                    0.35D,
+                    0.35D,
+                    0.04D
+                );
+                sl.sendParticles(
+                    ParticleTypes.END_ROD,
+                    this.getX(),
+                    this.getY() + 0.3D,
+                    this.getZ(),
+                    14,
                     0.35D,
                     0.35D,
                     0.35D,
@@ -299,7 +350,7 @@ public class FairyEntity extends PathfinderMob {
             }
 
             player.displayClientMessage(
-                Component.translatable("message.hyrule_terrors.fairy_caught").withStyle(ChatFormatting.LIGHT_PURPLE),
+                Component.translatable("message.hyrule_terrors.fairy_caught").withStyle(variant.chatColor()),
                 true
             );
             this.discard();
@@ -344,6 +395,7 @@ public class FairyEntity extends PathfinderMob {
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        tag.putInt("Variant", this.getVariant().id());
         if (this.homePos != null) {
             tag.putInt("HomeX", this.homePos.getX());
             tag.putInt("HomeY", this.homePos.getY());
@@ -354,6 +406,11 @@ public class FairyEntity extends PathfinderMob {
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        if (tag.contains("VariantName")) {
+            this.setVariant(FairyVariant.byName(tag.getString("VariantName")));
+        } else if (tag.contains("Variant")) {
+            this.setVariant(FairyVariant.byId(tag.getInt("Variant")));
+        }
         if (tag.contains("HomeX")) {
             this.homePos = new BlockPos(tag.getInt("HomeX"), tag.getInt("HomeY"), tag.getInt("HomeZ"));
         }

@@ -4,6 +4,7 @@ import dev.architectury.core.item.ArchitecturySpawnEggItem;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
+import net.bandit.hyrule_terrors.entity.mobs.FairyVariant;
 import net.bandit.hyrule_terrors.item.HyruleWeaponMaterials;
 import net.bandit.hyrule_terrors.item.armor.sets.*;
 import net.bandit.hyrule_terrors.item.item.*;
@@ -336,14 +337,39 @@ public class ItemRegistry {
         )
     );
 
-    public static final RegistrySupplier<Item> BOTTLED_FAIRY = ITEMS.register(
-        "bottled_fairy",
-        () -> new BottledFairyItem(
-            new Item.Properties()
-                .stacksTo(1)
-                .rarity(Rarity.RARE)
-                .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
-        )
+    private static RegistrySupplier<Item> bottledFairy(String id, FairyVariant variant) {
+        return ITEMS.register(
+            id,
+            () -> new BottledFairyItem(
+                variant,
+                new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.RARE)
+                    .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+            )
+        );
+    }
+
+    public static final RegistrySupplier<Item> BOTTLED_FAIRY = bottledFairy("bottled_fairy", FairyVariant.PINK);
+
+    public static final RegistrySupplier<Item> BOTTLED_BLUE_FAIRY = bottledFairy(
+        "bottled_blue_fairy",
+        FairyVariant.BLUE
+    );
+
+    public static final RegistrySupplier<Item> BOTTLED_YELLOW_FAIRY = bottledFairy(
+        "bottled_yellow_fairy",
+        FairyVariant.YELLOW
+    );
+
+    public static final RegistrySupplier<Item> BOTTLED_GREEN_FAIRY = bottledFairy(
+        "bottled_green_fairy",
+        FairyVariant.GREEN
+    );
+
+    public static final RegistrySupplier<Item> BOTTLED_PURPLE_FAIRY = bottledFairy(
+        "bottled_purple_fairy",
+        FairyVariant.PURPLE
     );
 
     public static final RegistrySupplier<Item> FAIRY_SPAWN_EGG = ITEMS.register(

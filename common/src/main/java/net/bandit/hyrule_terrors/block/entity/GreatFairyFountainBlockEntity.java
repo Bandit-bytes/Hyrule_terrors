@@ -3,6 +3,7 @@ package net.bandit.hyrule_terrors.block.entity;
 import net.bandit.hyrule_terrors.HyruleTerrorsConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
 import net.bandit.hyrule_terrors.entity.mobs.FairyEntity;
+import net.bandit.hyrule_terrors.entity.mobs.FairyVariant;
 import net.bandit.hyrule_terrors.fairy.GreatFairyMusicBridge;
 import net.bandit.hyrule_terrors.registry.BlockRegistry;
 import net.bandit.hyrule_terrors.registry.EntityRegistry;
@@ -139,10 +140,15 @@ public class GreatFairyFountainBlockEntity extends BlockEntity {
             double fz = pos.getZ() + 0.5D + Math.sin(ang) * rad;
             FairyEntity fairy = EntityRegistry.FAIRY.get().create(sl);
             if (fairy != null) {
+                FairyVariant variant = (currentCount == 0 && i == 0)
+                    ? FairyVariant.PINK
+                    : FairyVariant.randomWeighted(rng);
+                fairy.setVariant(variant);
                 fairy.moveTo(fx, fy, fz, rng.nextFloat() * 360.0F, 0.0F);
                 fairy.setHomePos(pos);
                 sl.addFreshEntity(fairy);
-                sl.sendParticles(ParticleTypes.END_ROD, fx, fy + 0.2D, fz, 10, 0.25D, 0.25D, 0.25D, 0.04D);
+                sl.sendParticles(variant.dustParticle(1.0F), fx, fy + 0.2D, fz, 10, 0.25D, 0.25D, 0.25D, 0.03D);
+                sl.sendParticles(ParticleTypes.END_ROD, fx, fy + 0.2D, fz, 8, 0.25D, 0.25D, 0.25D, 0.04D);
             }
         }
         be.fairySpawnCooldown = 600; // 30 seconds between replenishments
