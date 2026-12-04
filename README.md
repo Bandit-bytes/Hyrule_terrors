@@ -20,8 +20,8 @@
 ---
 
 Hyrule Terrors brings the wilds of Hyrule into your world. Bokoblin camps dot the plains, Stalmoblins rise after dark,
-Chuchus take on the elements around them, Keese swarm the caves, and the legendary Master Sword waits in the deep dark
-for a worthy hero.
+Chuchus take on the elements around them, Keese swarm the caves, towering Hinoxes snore in hidden clearings, Blood Moons
+stain the Overworld sky crimson, and Great Fairy Fountains shelter glowing fairies and ancient armor blessings.
 
 > This is the **1.21.1** version (Fabric & NeoForge), on `master`. The 1.20.1 version (Fabric & Forge) with the same
 > content is on the [`1.20.1`](https://github.com/Bandit-bytes/Hyrule_terrors/tree/1.20.1) branch.
@@ -30,6 +30,7 @@ for a worthy hero.
 
 | Monster | Where | What to know |
 |---|---|---|
+| **Red Hinox** *(Boss)* | Hinox Clearings (forests, jungles, meadows, taigas) | A towering Overworld cyclops boss that spawns asleep. Sneak up to steal weapons off its necklace, fight through its 5-attack moveset (hand slam, clap smash, stomp, belly flop, boulder/log throw), or shoot its glowing eye to stun it for bonus melee damage. Drops **Hinox Toenails**, **Teeth**, **Guts**, Rupees, fruits, and occasionally the **Great Fairy Fountain Music Disc**. |
 | **Bokoblin** | Plains, forests, Bokoblin forts | Carries crude weapons. Horn-blowers alert the whole camp; wear a **Bokoblin Head** to walk among them unnoticed. |
 | **Stalmoblin** | Plains, forests, savannas and taigas, at night | A skeletal Moblin, usually swinging a **Spiked Moblin Club**. Undead, so Smite hurts it and healing harms it, and it burns in daylight. |
 | **Lizalfos** | Mountains, forests | Fast and tough. Sometimes wields a **Lizal Spear**, and scrambles away when badly hurt. |
@@ -39,6 +40,12 @@ for a worthy hero.
 | **White Chuchu** | Snowy and icy biomes | Its touch freezes. It bursts into a frost cloud when killed, and fire melts it back to Blue. |
 | **Keese** | Caves across the Overworld | Swooping cave bats. |
 | **Fire / Ice / Electric Keese** | Nether & badlands / snowy biomes / deserts & savannas | Every bite burns, freezes, or shocks, and they burst with their element on death. |
+
+## Blood Moon, Great Fairy Fountains & Fairies
+
+- **Blood Moon**: a configurable Overworld night event (default every 8 nights) that turns the moon, sky, clouds, and fog deep crimson with drifting embers. Spawns extra Hyrule monster packs, grants bonus Rupee drops, and resurrects defeated Hinoxes asleep in their clearings. Admins can control it with `/hyruleterrors bloodmoon start|stop|status`.
+- **Great Fairy Fountain**: a glowing sanctuary structure generating in forests, meadows, cherry groves, and flower forests. Plays proximity note-block fountain music, grants Regeneration near the spring, spawns wild Fairies, and enhances any Hyrule armor set piece from `★` up to `★★★★` for extra Armor and Armor Toughness. Maxing a piece to `★★★★` also gifts the **Great Fairy Fountain Music Disc**. Mineable with a pickaxe so you can relocate it.
+- **Catchable Fairies & Bottled Fairies**: glowing fairies in 5 colors (**Pink**, **Blue**, **Yellow**, **Green**, **Purple**) flutter around Great Fairy Fountains and rarely in Cherry Groves, Flower Forests, and Meadows. Fairies flee running players — crouch or drink a Sneaky Elixir and right-click with a **Glass Bottle** to catch a matching **Bottled Fairy**. Keep any Bottled Fairy in your inventory to automatically revive from fatal damage, right-click while injured to heal, or Sneak + Right-Click to release it.
 
 ## Weapons & Shields
 
@@ -50,7 +57,7 @@ for a worthy hero.
 
 ## Armor Sets
 
-Every set has a full-set bonus.
+Every set has a full-set bonus and can be upgraded from `★` up to `★★★★` at a **Great Fairy Fountain** using Rupees and Hyrule monster parts.
 
 | Set | Bonus |
 |---|---|
@@ -76,7 +83,8 @@ Brew elixirs at a crafting table from a **glass bottle + Chuchu jelly + a monste
 | Electro | **Shock Resistance**: immune to lightning and electric attacks |
 | Chilly | **Frost Resistance**: immune to freezing |
 
-- **Rupees**: Green (1), Blue (5) and Red (20). Monsters drop them and they convert at a crafting table. Wandering Traders buy monster parts for Rupees and sell elixirs, the Hylian Shield and the Master Sword.
+- **Hinox Parts**: **Hinox Guts**, **Teeth**, and **Toenails** craft double-yield Hearty, Mighty, and Tough Elixirs (and Toenails also craft into Bone Meal), power high-tier Great Fairy armor upgrades, and sell to Wandering Traders for Blue and Red Rupees.
+- **Rupees**: Green (1), Blue (5) and Red (20). Monsters drop them and they convert at a crafting table. Wandering Traders buy monster parts for Rupees and sell elixirs, the Hylian Shield, the Master Sword, and the **Great Fairy Fountain Music Disc**.
 
 ## Installation
 
@@ -93,8 +101,9 @@ Hyrule Terrors must be installed on **both the client and the server**.
 
 ## Configuration
 
-Mob health, damage, movement speed and spawn weights, plus every Master Sword option and legendary chest loot, can be
-changed in `config/hyrule_terrors.json5` or in-game (Mod Menu on Fabric, the Mods screen on NeoForge).
+Mob health, damage, movement speed and spawn weights, plus Hinox, Blood Moon, Great Fairy Fountain, Catchable Fairies,
+Master Sword, and legendary chest loot options, can all be changed in `config/hyrule_terrors.json5` or in-game (Mod Menu
+on Fabric, the Mods screen on NeoForge).
 
 Biome spawns are data-driven through biome tags (`data/hyrule_terrors/tags/worldgen/biome/*_spawn_in.json`), and the
 Master Sword's "evil" list is the `hyrule_terrors:evil_mobs` entity tag, so modpacks can tweak both with a datapack.
