@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "hyrule_terrors:great_fairy_fountain",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 20,
+    "frequency": 0.45,
+    "salt": 519472831
+  }
+}

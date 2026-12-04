@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "hyrule_terrors:rupee_red"
+    },
+    "title": {
+      "translate": "advancements.hyrule_terrors.blood_moon.title"
+    },
+    "description": {
+      "translate": "advancements.hyrule_terrors.blood_moon.description"
+    },
+    "announce_to_chat": true,
+    "show_toast": true,
+    "frame": "goal"
+  },
+  "parent": "hyrule_terrors:hyrule_terrors",
+  "criteria": {
+    "witnessed_blood_moon": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

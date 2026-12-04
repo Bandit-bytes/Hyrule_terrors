@@ -32,6 +32,7 @@ public final class HyruleTerrorsForgeClient {
         event.enqueueWork(() -> {
             ItemBlockRenderTypes.setRenderLayer(BlockRegistry.BOKOBLIN_HEAD.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(BlockRegistry.BOKOBLIN_WALL_HEAD.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(BlockRegistry.GREAT_FAIRY_FOUNTAIN.get(), RenderType.cutout());
         });
     }
 

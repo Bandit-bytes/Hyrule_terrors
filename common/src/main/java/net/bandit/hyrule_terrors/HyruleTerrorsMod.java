@@ -3,6 +3,7 @@ package net.bandit.hyrule_terrors;
 import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.serializer.JanksonConfigSerializer;
 import mod.azure.azurelib.animation.cache.AzIdentityRegistry;
+import net.bandit.hyrule_terrors.bloodmoon.BloodMoonManager;
 import net.bandit.hyrule_terrors.registry.*;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
@@ -21,11 +22,13 @@ public final class HyruleTerrorsMod {
         config = AutoConfig.getConfigHolder(HyruleTerrorsConfig.class).getConfig();
 
         EffectRegistry.register();
+        SoundRegistry.register();
         ItemRegistry.register();
         BlockRegistry.register();
         EntityRegistry.init();
         TabRegistry.init();
         HyruleTerrorsEvents.init();
+        BloodMoonManager.init();
     }
 
     public static void initAzIdentityRegistry() {

@@ -158,6 +158,66 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.Gui.NoTooltip
     public boolean stalmoblinBurnsInDaylight = true;
 
+    // Hinox (Overworld Boss)
+    @ConfigEntry.Category("hinox")
+    @ConfigEntry.Gui.NoTooltip
+    @ConfigEntry.BoundedDiscrete(min = 20, max = 1000)
+    public int hinoxHealth = 260;
+
+    @ConfigEntry.Category("hinox")
+    @ConfigEntry.Gui.NoTooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 50)
+    public int hinoxAttackDamage = 14;
+
+    @ConfigEntry.Category("hinox")
+    @ConfigEntry.Gui.NoTooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 30)
+    public int hinoxArmor = 6;
+
+    @ConfigEntry.Category("hinox")
+    @ConfigEntry.Gui.NoTooltip
+    public double hinoxMovementSpeed = 0.24;
+
+    @ConfigEntry.Category("hinox")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 500)
+    public int hinoxXpReward = 75;
+
+    @ConfigEntry.Category("hinox")
+    @ConfigEntry.Gui.Tooltip
+    public boolean hinoxShowBossBar = true;
+
+    @ConfigEntry.Category("hinox")
+    @ConfigEntry.Gui.Tooltip
+    public boolean hinoxSpawnsSleeping = true;
+
+    @ConfigEntry.Category("hinox")
+    @ConfigEntry.Gui.Tooltip
+    public boolean hinoxAllowNecklaceStealing = true;
+
+    @ConfigEntry.Category("hinox")
+    @ConfigEntry.Gui.Tooltip
+    public boolean hinoxThrowBoulders = true;
+
+    @ConfigEntry.Category("hinox")
+    @ConfigEntry.Gui.Tooltip
+    public float hinoxEyeCritMultiplier = 2.0f;
+
+    @ConfigEntry.Category("hinox")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 200)
+    public int hinoxEyeStunDurationTicks = 64;
+
+    @ConfigEntry.Category("hinox")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 20, max = 600)
+    public int hinoxEyeStunCooldownTicks = 180;
+
+    @ConfigEntry.Category("hinox")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(max = 100)
+    public int hinoxSpawnWeight = 0;
+
     // Master Sword
     @ConfigEntry.Category("master_sword")
     @ConfigEntry.Gui.Tooltip
@@ -218,6 +278,103 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 5, max = 200)
     public int masterSwordBeamCooldownTicks = 20;
+
+    // Blood Moon
+    @ConfigEntry.Category("blood_moon")
+    @ConfigEntry.Gui.Tooltip
+    public boolean bloodMoonEnable = true;
+
+    @ConfigEntry.Category("blood_moon")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 30)
+    public int bloodMoonIntervalDays = 8;
+
+    @ConfigEntry.Category("blood_moon")
+    @ConfigEntry.Gui.Tooltip
+    public float bloodMoonChance = 1.0f;
+
+    @ConfigEntry.Category("blood_moon")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 6)
+    public int bloodMoonExtraSpawnPacks = 2;
+
+    @ConfigEntry.Category("blood_moon")
+    @ConfigEntry.Gui.Tooltip
+    public float bloodMoonBonusDropChance = 0.45f;
+
+    @ConfigEntry.Category("blood_moon")
+    @ConfigEntry.Gui.Tooltip
+    public boolean bloodMoonRespawnHinox = true;
+
+    @ConfigEntry.Category("blood_moon")
+    @ConfigEntry.Gui.Tooltip
+    public boolean bloodMoonVisuals = true;
+
+    @ConfigEntry.Category("blood_moon")
+    @ConfigEntry.Gui.Tooltip
+    public boolean bloodMoonPlaySound = true;
+
+    @ConfigEntry.Category("blood_moon")
+    @ConfigEntry.Gui.Tooltip
+    public boolean bloodMoonShowAnnouncement = true;
+
+    // Great Fairy Fountain
+    @ConfigEntry.Category("great_fairy")
+    @ConfigEntry.Gui.Tooltip
+    public boolean greatFairyPlayMusic = true;
+
+    @ConfigEntry.Category("great_fairy")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 6, max = 48)
+    public int greatFairyMusicRadius = 22;
+
+    @ConfigEntry.Category("great_fairy")
+    @ConfigEntry.Gui.Tooltip
+    public boolean greatFairyHealingSpring = true;
+
+    @ConfigEntry.Category("great_fairy")
+    @ConfigEntry.Gui.Tooltip
+    public boolean greatFairyArmorUpgrades = true;
+
+    @ConfigEntry.Category("great_fairy")
+    @ConfigEntry.Gui.Tooltip
+    public double greatFairyArmorBonusPerStar = 1.0D;
+
+    @ConfigEntry.Category("great_fairy")
+    @ConfigEntry.Gui.Tooltip
+    public double greatFairyToughnessBonusPerStar = 0.5D;
+
+    // Catchable Fairies
+    @ConfigEntry.Category("fairy")
+    @ConfigEntry.Gui.Tooltip
+    public boolean fairySpawningAtFountains = true;
+
+    @ConfigEntry.Category("fairy")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 1, max = 8)
+    public int fairyMaxPerFountain = 4;
+
+    @ConfigEntry.Category("fairy")
+    @ConfigEntry.Gui.Tooltip
+    public boolean fairyFleesUnlessSneaking = true;
+
+    @ConfigEntry.Category("fairy")
+    @ConfigEntry.Gui.Tooltip
+    public boolean fairyRequireGlassBottle = true;
+
+    @ConfigEntry.Category("fairy")
+    @ConfigEntry.Gui.Tooltip
+    public boolean fairyAutoRevive = true;
+
+    @ConfigEntry.Category("fairy")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 2, max = 20)
+    public int fairyReviveHalfHearts = 10;
+
+    @ConfigEntry.Category("fairy")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 20)
+    public int fairyNaturalSpawnWeight = 2;
 
     // Loot
     @ConfigEntry.Category("loot")

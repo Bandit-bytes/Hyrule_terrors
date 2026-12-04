@@ -3,6 +3,7 @@ package net.bandit.hyrule_terrors.item.item;
 import net.bandit.hyrule_terrors.HyruleTerrorsConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
 import net.bandit.hyrule_terrors.entity.projectile.SwordBeam;
+import net.bandit.hyrule_terrors.registry.EntityRegistry;
 import net.bandit.hyrule_terrors.util.CombatHelper;
 import net.bandit.hyrule_terrors.util.TooltipHelper;
 import net.minecraft.ChatFormatting;
@@ -319,7 +320,12 @@ public class MasterSword extends SwordItem {
             EntityType<?> type = e.getType();
             ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(type);
 
-            if (type == EntityType.WARDEN || type == EntityType.WITHER || type == EntityType.ENDER_DRAGON) {
+            if (
+                type == EntityType.WARDEN
+                    || type == EntityType.WITHER
+                    || type == EntityType.ENDER_DRAGON
+                    || type == EntityRegistry.HINOX.get()
+            ) {
                 return true;
             }
 
@@ -342,7 +348,12 @@ public class MasterSword extends SwordItem {
     public static boolean isEvilTarget(LivingEntity target, HyruleTerrorsConfig cfg) {
         EntityType<?> type = target.getType();
 
-        if (type == EntityType.WARDEN || type == EntityType.WITHER || type == EntityType.ENDER_DRAGON)
+        if (
+            type == EntityType.WARDEN
+                || type == EntityType.WITHER
+                || type == EntityType.ENDER_DRAGON
+                || type == EntityRegistry.HINOX.get()
+        )
             return true;
         if (type.is(EVIL_MOBS_TAG))
             return true;

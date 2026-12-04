@@ -1,5 +1,6 @@
 package net.bandit.hyrule_terrors.item.armor.sets;
 
+import net.bandit.hyrule_terrors.fairy.FairyUpgradeHelper;
 import net.bandit.hyrule_terrors.util.ArmorSetHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -57,6 +58,10 @@ public abstract class ZeldaSetArmorItem extends ArmorItem {
         List<Component> tooltip,
         TooltipFlag flag
     ) {
+        int stars = FairyUpgradeHelper.getStars(stack);
+        if (stars > 0) {
+            tooltip.add(FairyUpgradeHelper.buildStarTooltip(stars));
+        }
         tooltip.add(
             Component.translatable(getDescriptionId() + ".tooltip")
                 .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC)

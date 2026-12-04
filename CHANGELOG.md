@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.5.0 - Hinox & Great Fairy Update
+
+### New
+- **Red Hinox boss**: a towering ~6.4-block Overworld cyclops boss that sleeps in newly generated **Hinox Clearings** across forests, jungles, meadows, and taigas. Sneak past or steal weapons off its necklace while it snores, wake it for a full boss fight (hand slam, clap smash, stomp, belly flop, and boulder/log throws), or shoot its glowing eye with a projectile to stun it for critical melee punishes. Counts as an evil mob for Master Sword awakening.
+- **Hinox monster parts & recipes**: drops **Hinox Toenails**, **Hinox Teeth**, and **Hinox Guts** (plus fruits, Rupees, and its necklace weapons). Craft double-yield Hearty, Mighty, and Tough Elixirs or Bone Meal, sell parts to the Wandering Trader, or spend them on armor upgrades.
+- **Blood Moon**: configurable crimson night event in the Overworld with a tinted red moon, crimson sky/clouds/fog, and drifting embers. Spawns extra Hyrule ambush packs, grants bonus Rupee drops, and resurrects defeated Hinoxes asleep in their clearings. Includes `/hyruleterrors bloodmoon start|stop|status` and full AutoConfig controls.
+- **Great Fairy Fountain**: new sanctuary structure generating in forests, meadows, cherry groves, and flower forests. Rest near the spring for gentle Regeneration and proximity note-block fountain music, and right-click with any Hyrule armor set piece (Zora, Hero, Barbarian, Knight, Evil Spirit, or Phantom) to upgrade it from `★` up to `★★★★` for extra Armor and Toughness. Pickaxe-mineable so you can relocate it.
+- **Great Fairy Fountain Music Disc**: 54-second jukebox disc obtainable as a rare Hinox drop, from the Wandering Trader, or gifted on your first `★★★★` armor upgrade.
+- **Catchable Fairies & Bottled Fairies**: glowing fairies in 5 colors (**Pink**, **Blue**, **Yellow**, **Green**, **Purple**) spawn around Great Fairy Fountains and rarely in Cherry Groves, Flower Forests, and Meadows. Fairies dart away unless you sneak or use a Sneaky Elixir; right-click with a Glass Bottle to catch their matching **Bottled Fairy**. Keep any Bottled Fairy in your inventory to passively auto-revive from fatal damage, right-click while injured to heal, or Sneak + Right-Click to release it back into the world.
+- **4 new advancements**: *Hinox Slayer*, *Crimson Night*, *Great Fairy's Blessing*, and *Fairy in a Bottle*.
+- **Full Cloth Config options** for the Hinox, Blood Moon, Great Fairy Fountain, and Catchable Fairies, plus English and Simplified Chinese translations.
+
 ## 2.4.1
 
 ### Fixed

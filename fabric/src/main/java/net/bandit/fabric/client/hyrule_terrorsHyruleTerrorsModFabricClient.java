@@ -17,5 +17,6 @@ public final class hyrule_terrorsHyruleTerrorsModFabricClient implements ClientM
         HyruleTerrorsClientMod.registerItemProperties();
         BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.BOKOBLIN_HEAD.get(), RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.BOKOBLIN_WALL_HEAD.get(), RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.GREAT_FAIRY_FOUNTAIN.get(), RenderType.cutout());
     }
 }

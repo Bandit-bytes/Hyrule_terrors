@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "hyrule_terrors:hinox_clearing",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 16,
+    "frequency": 0.45,
+    "salt": 841930527
+  }
+}

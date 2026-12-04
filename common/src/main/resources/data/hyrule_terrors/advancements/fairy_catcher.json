@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "hyrule_terrors:bottled_fairy"
+    },
+    "title": {
+      "translate": "advancements.hyrule_terrors.fairy_catcher.title"
+    },
+    "description": {
+      "translate": "advancements.hyrule_terrors.fairy_catcher.description"
+    },
+    "announce_to_chat": true,
+    "show_toast": true,
+    "frame": "task"
+  },
+  "parent": "hyrule_terrors:hyrule_terrors",
+  "criteria": {
+    "caught_fairy": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,137 @@
+package net.bandit.hyrule_terrors.bloodmoon;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.saveddata.SavedData;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Per-Overworld persistent state for Blood Moon nights and cleared Hinox Clearing glades awaiting Blood Moon
+ * resurrection.
+ */
+public class BloodMoonSavedData extends SavedData {
+
+    private static final String DATA_NAME = "hyrule_terrors_blood_moon";
+
+    private static final int MAX_TRACKED_GLADES = 64;
+
+    private boolean active = false;
+
+    private long lastBloodMoonDay = -1L;
+
+    private long lastCheckedDay = -1L;
+
+    private final List<GladeEntry> hinoxGlades = new ArrayList<>();
+
+    public static final class GladeEntry {
+
+        public final BlockPos pos;
+
+        public boolean pendingRespawn;
+
+        public GladeEntry(BlockPos pos, boolean pendingRespawn) {
+            this.pos = pos.immutable();
+            this.pendingRespawn = pendingRespawn;
+        }
+    }
+
+    public static BloodMoonSavedData get(ServerLevel level) {
+        return level.getDataStorage()
+            .computeIfAbsent(BloodMoonSavedData::load, BloodMoonSavedData::new, DATA_NAME);
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        if (this.active != active) {
+            this.active = active;
+            setDirty();
+        }
+    }
+
+    public long getLastBloodMoonDay() {
+        return lastBloodMoonDay;
+    }
+
+    public void setLastBloodMoonDay(long day) {
+        this.lastBloodMoonDay = day;
+        setDirty();
+    }
+
+    public long getLastCheckedDay() {
+        return lastCheckedDay;
+    }
+
+    public void setLastCheckedDay(long day) {
+        this.lastCheckedDay = day;
+        setDirty();
+    }
+
+    public List<GladeEntry> getHinoxGlades() {
+        return hinoxGlades;
+    }
+
+    public void recordClearedHinoxGlade(BlockPos homePos) {
+        for (GladeEntry entry : hinoxGlades) {
+            if (entry.pos.closerThan(homePos, 24.0D)) {
+                return;
+            }
+        }
+        if (hinoxGlades.size() >= MAX_TRACKED_GLADES) {
+            hinoxGlades.remove(0);
+        }
+        hinoxGlades.add(new GladeEntry(homePos, false));
+        setDirty();
+    }
+
+    public void queueAllGladesForRespawn() {
+        if (hinoxGlades.isEmpty()) {
+            return;
+        }
+        for (GladeEntry entry : hinoxGlades) {
+            entry.pendingRespawn = true;
+        }
+        setDirty();
+    }
+
+    @Override
+    public CompoundTag save(CompoundTag tag) {
+        tag.putBoolean("Active", active);
+        tag.putLong("LastBloodMoonDay", lastBloodMoonDay);
+        tag.putLong("LastCheckedDay", lastCheckedDay);
+
+        ListTag gladesTag = new ListTag();
+        for (GladeEntry entry : hinoxGlades) {
+            CompoundTag g = new CompoundTag();
+            g.putInt("X", entry.pos.getX());
+            g.putInt("Y", entry.pos.getY());
+            g.putInt("Z", entry.pos.getZ());
+            g.putBoolean("Pending", entry.pendingRespawn);
+            gladesTag.add(g);
+        }
+        tag.put("HinoxGlades", gladesTag);
+        return tag;
+    }
+
+    private static BloodMoonSavedData load(CompoundTag tag) {
+        BloodMoonSavedData data = new BloodMoonSavedData();
+        data.active = tag.getBoolean("Active");
+        data.lastBloodMoonDay = tag.contains("LastBloodMoonDay") ? tag.getLong("LastBloodMoonDay") : -1L;
+        data.lastCheckedDay = tag.contains("LastCheckedDay") ? tag.getLong("LastCheckedDay") : -1L;
+
+        ListTag gladesTag = tag.getList("HinoxGlades", Tag.TAG_COMPOUND);
+        for (int i = 0; i < gladesTag.size(); i++) {
+            CompoundTag g = gladesTag.getCompound(i);
+            BlockPos pos = new BlockPos(g.getInt("X"), g.getInt("Y"), g.getInt("Z"));
+            data.hinoxGlades.add(new GladeEntry(pos, g.getBoolean("Pending")));
+        }
+        return data;
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "hyrule_terrors:great_fairy_fountain"
+    },
+    "title": {
+      "translate": "advancements.hyrule_terrors.great_fairy_blessing.title"
+    },
+    "description": {
+      "translate": "advancements.hyrule_terrors.great_fairy_blessing.description"
+    },
+    "announce_to_chat": true,
+    "show_toast": true,
+    "frame": "goal"
+  },
+  "parent": "hyrule_terrors:hyrule_terrors",
+  "criteria": {
+    "upgraded_armor": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

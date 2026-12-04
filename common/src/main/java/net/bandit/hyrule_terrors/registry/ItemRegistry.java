@@ -1,9 +1,11 @@
 package net.bandit.hyrule_terrors.registry;
 
+import dev.architectury.core.item.ArchitecturyRecordItem;
 import dev.architectury.core.item.ArchitecturySpawnEggItem;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
+import net.bandit.hyrule_terrors.entity.mobs.FairyVariant;
 import net.bandit.hyrule_terrors.item.HyruleWeaponMaterials;
 import net.bandit.hyrule_terrors.item.armor.sets.*;
 import net.bandit.hyrule_terrors.item.item.*;
@@ -149,6 +151,16 @@ public class ItemRegistry {
         )
     );
 
+    public static final RegistrySupplier<Item> HINOX_SPAWN_EGG = ITEMS.register(
+        "hinox_spawn_egg",
+        () -> new ArchitecturySpawnEggItem(
+            EntityRegistry.HINOX,
+            0xA64B41,
+            0xE8C846,
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+        )
+    );
+
     // Items
 
     public static final RegistrySupplier<Item> BOKOBLIN_FANG = ITEMS.register(
@@ -201,6 +213,30 @@ public class ItemRegistry {
     public static final RegistrySupplier<Item> LIZALFOS_TALON = ITEMS.register(
         "lizalfos_talon",
         () -> new LizalfosTalon(new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.RARE))
+    );
+
+    public static final RegistrySupplier<Item> HINOX_TOENAIL = ITEMS.register(
+        "hinox_toenail",
+        () -> new HinoxPartItem(
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.UNCOMMON),
+            "hinox_toenail"
+        )
+    );
+
+    public static final RegistrySupplier<Item> HINOX_TOOTH = ITEMS.register(
+        "hinox_tooth",
+        () -> new HinoxPartItem(
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.RARE),
+            "hinox_tooth"
+        )
+    );
+
+    public static final RegistrySupplier<Item> HINOX_GUTS = ITEMS.register(
+        "hinox_guts",
+        () -> new HinoxPartItem(
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.EPIC),
+            "hinox_guts"
+        )
     );
 
     public static final RegistrySupplier<Item> CHUCHU_JELLY = ITEMS.register(
@@ -283,6 +319,64 @@ public class ItemRegistry {
     public static final RegistrySupplier<Item> CHILLY_ELIXIR = elixir(
         "chilly_elixir",
         () -> List.of(new MobEffectInstance(EffectRegistry.FROST_RESISTANCE.get(), ELIXIR_MINUTES_5, 0))
+    );
+
+    public static final RegistrySupplier<Item> MUSIC_DISC_GREAT_FAIRY_FOUNTAIN = ITEMS.register(
+        "music_disc_great_fairy_fountain",
+        () -> new ArchitecturyRecordItem(
+            11,
+            SoundRegistry.MUSIC_DISC_GREAT_FAIRY,
+            new Item.Properties()
+                .stacksTo(1)
+                .rarity(Rarity.RARE)
+                .arch$tab(TabRegistry.HYRULE_TERRORS_TAB),
+            54
+        )
+    );
+
+    private static RegistrySupplier<Item> bottledFairy(String id, FairyVariant variant) {
+        return ITEMS.register(
+            id,
+            () -> new BottledFairyItem(
+                variant,
+                new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.RARE)
+                    .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+            )
+        );
+    }
+
+    public static final RegistrySupplier<Item> BOTTLED_FAIRY = bottledFairy("bottled_fairy", FairyVariant.PINK);
+
+    public static final RegistrySupplier<Item> BOTTLED_BLUE_FAIRY = bottledFairy(
+        "bottled_blue_fairy",
+        FairyVariant.BLUE
+    );
+
+    public static final RegistrySupplier<Item> BOTTLED_YELLOW_FAIRY = bottledFairy(
+        "bottled_yellow_fairy",
+        FairyVariant.YELLOW
+    );
+
+    public static final RegistrySupplier<Item> BOTTLED_GREEN_FAIRY = bottledFairy(
+        "bottled_green_fairy",
+        FairyVariant.GREEN
+    );
+
+    public static final RegistrySupplier<Item> BOTTLED_PURPLE_FAIRY = bottledFairy(
+        "bottled_purple_fairy",
+        FairyVariant.PURPLE
+    );
+
+    public static final RegistrySupplier<Item> FAIRY_SPAWN_EGG = ITEMS.register(
+        "fairy_spawn_egg",
+        () -> new ArchitecturySpawnEggItem(
+            EntityRegistry.FAIRY,
+            0xFF88CC,
+            0xFFF2B8,
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+        )
     );
 
     /** Render-only item used by the Master Sword's beam projectile. Not shown in the creative tab. */
