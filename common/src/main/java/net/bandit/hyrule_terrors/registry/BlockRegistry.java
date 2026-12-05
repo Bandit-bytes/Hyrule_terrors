@@ -5,7 +5,9 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
 import net.bandit.hyrule_terrors.block.BokoblinHeadBlock;
 import net.bandit.hyrule_terrors.block.BokoblinWallHeadBlock;
+import net.bandit.hyrule_terrors.block.CookingPotBlock;
 import net.bandit.hyrule_terrors.block.GreatFairyFountainBlock;
+import net.bandit.hyrule_terrors.block.entity.CookingPotBlockEntity;
 import net.bandit.hyrule_terrors.block.entity.GreatFairyFountainBlockEntity;
 import net.bandit.hyrule_terrors.item.item.BokoblinHeadItem;
 import net.minecraft.core.registries.Registries;
@@ -76,6 +78,35 @@ public class BlockRegistry {
         BLOCK_ENTITIES.register(
             "great_fairy_fountain",
             () -> BlockEntityType.Builder.of(GreatFairyFountainBlockEntity::new, GREAT_FAIRY_FOUNTAIN.get()).build(null)
+        );
+
+    public static final RegistrySupplier<Block> COOKING_POT = BLOCKS.register(
+        "cooking_pot",
+        () -> new CookingPotBlock(
+            BlockBehaviour.Properties.of()
+                .strength(3.5F, 6.0F)
+                .sound(SoundType.LANTERN)
+                .lightLevel(state -> state.getValue(CookingPotBlock.LIT) ? 13 : 0)
+                .requiresCorrectToolForDrops()
+                .noOcclusion()
+        )
+    );
+
+    public static final RegistrySupplier<Item> COOKING_POT_ITEM = ITEMS.register(
+        "cooking_pot",
+        () -> new BlockItem(
+            COOKING_POT.get(),
+            new Item.Properties()
+                .stacksTo(16)
+                .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+                .rarity(Rarity.UNCOMMON)
+        )
+    );
+
+    public static final RegistrySupplier<BlockEntityType<CookingPotBlockEntity>> COOKING_POT_BE =
+        BLOCK_ENTITIES.register(
+            "cooking_pot",
+            () -> BlockEntityType.Builder.of(CookingPotBlockEntity::new, COOKING_POT.get()).build(null)
         );
 
     public static void register() {

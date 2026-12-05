@@ -5,7 +5,8 @@
     "hyrule_terrors:knight_chestplate",
     "hyrule_terrors:zora_chestplate",
     "hyrule_terrors:hero_chestplate",
-    "hyrule_terrors:phantom_chestplate"
+    "hyrule_terrors:phantom_chestplate",
+    "hyrule_terrors:stealth_chestplate"
   ],
   "replace": false
 }

@@ -114,4 +114,21 @@ public class ZeldaArmorMaterials {
         0.6F,
         () -> Ingredient.of(Items.DIAMOND)
     );
+
+    public static final Holder<ArmorMaterial> STEALTH_ARMOR = ZeldaArmorMaterialsRegister.registerArmorMaterial(
+        HyruleTerrorsMod.MOD_ID,
+        "stealth_armor",
+        Util.make(new EnumMap<ArmorItem.Type, Integer>(ArmorItem.Type.class), enumMap -> {
+            enumMap.put(ArmorItem.Type.BOOTS, 2);
+            enumMap.put(ArmorItem.Type.LEGGINGS, 4);
+            enumMap.put(ArmorItem.Type.CHESTPLATE, 5);
+            enumMap.put(ArmorItem.Type.HELMET, 2);
+            enumMap.put(ArmorItem.Type.BODY, 4);
+        }),
+        16,
+        SoundEvents.ARMOR_EQUIP_LEATHER,
+        0.5F,
+        0.0F,
+        () -> Ingredient.of(Items.LEATHER)
+    );
 }

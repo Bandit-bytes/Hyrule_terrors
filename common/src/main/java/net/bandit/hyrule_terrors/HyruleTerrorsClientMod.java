@@ -3,21 +3,26 @@ package net.bandit.hyrule_terrors;
 import dev.architectury.registry.item.ItemPropertiesRegistry;
 import mod.azure.azurelib.common.render.armor.AzArmorRendererRegistry;
 import mod.azure.azurelib.common.render.item.AzItemRendererRegistry;
+import net.bandit.hyrule_terrors.block.client.CookingPotRenderer;
 import net.bandit.hyrule_terrors.bloodmoon.BloodMoonClientState;
 import net.bandit.hyrule_terrors.entity.client.renderer.*;
 import net.bandit.hyrule_terrors.fairy.GreatFairyMusicController;
 import net.bandit.hyrule_terrors.item.armor.client.renderer.*;
 import net.bandit.hyrule_terrors.item.weapon.client.renderer.BokoblinArmRenderer;
 import net.bandit.hyrule_terrors.item.weapon.client.renderer.SpikedMoblinClubRenderer;
+import net.bandit.hyrule_terrors.registry.BlockRegistry;
 import net.bandit.hyrule_terrors.registry.EntityRegistry;
 import net.bandit.hyrule_terrors.registry.ItemRegistry;
 import net.bandit.hyrule_terrors.util.TooltipHelper;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public class HyruleTerrorsClientMod {
 
@@ -54,6 +59,19 @@ public class HyruleTerrorsClientMod {
     public interface EntityRendererSink {
 
         <T extends Entity> void register(EntityType<? extends T> type, EntityRendererProvider<T> provider);
+    }
+
+    public static void registerBlockEntityRenderers(BlockEntityRendererSink sink) {
+        sink.register(BlockRegistry.COOKING_POT_BE.get(), CookingPotRenderer::new);
+    }
+
+    @FunctionalInterface
+    public interface BlockEntityRendererSink {
+
+        <T extends BlockEntity> void register(
+            BlockEntityType<? extends T> type,
+            BlockEntityRendererProvider<T> provider
+        );
     }
 
     public static void initClientAzRenders() {
@@ -100,6 +118,13 @@ public class HyruleTerrorsClientMod {
             ItemRegistry.HERO_CHESTPLATE.get(),
             ItemRegistry.HERO_LEGGINGS.get(),
             ItemRegistry.HERO_BOOTS.get()
+        );
+        AzArmorRendererRegistry.register(
+            StealthArmorRenderer::new,
+            ItemRegistry.STEALTH_HELMET.get(),
+            ItemRegistry.STEALTH_CHESTPLATE.get(),
+            ItemRegistry.STEALTH_LEGGINGS.get(),
+            ItemRegistry.STEALTH_BOOTS.get()
         );
     }
 

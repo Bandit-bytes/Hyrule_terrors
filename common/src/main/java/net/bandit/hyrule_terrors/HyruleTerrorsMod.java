@@ -57,7 +57,11 @@ public final class HyruleTerrorsMod {
             ItemRegistry.PHANTOM_HELMET.get(),
             ItemRegistry.PHANTOM_CHESTPLATE.get(),
             ItemRegistry.PHANTOM_LEGGINGS.get(),
-            ItemRegistry.PHANTOM_BOOTS.get()
+            ItemRegistry.PHANTOM_BOOTS.get(),
+            ItemRegistry.STEALTH_HELMET.get(),
+            ItemRegistry.STEALTH_CHESTPLATE.get(),
+            ItemRegistry.STEALTH_LEGGINGS.get(),
+            ItemRegistry.STEALTH_BOOTS.get()
         );
     }
 

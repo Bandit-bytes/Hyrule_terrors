@@ -26,6 +26,12 @@ public final class SoundRegistry {
         "music_disc.great_fairy_fountain"
     );
 
+    public static final RegistrySupplier<SoundEvent> COOKING_JINGLE = register("block.cooking_pot.jingle");
+
+    public static final RegistrySupplier<SoundEvent> COOKING_SUCCESS = register("block.cooking_pot.success");
+
+    public static final RegistrySupplier<SoundEvent> COOKING_DUBIOUS = register("block.cooking_pot.dubious");
+
     private SoundRegistry() {}
 
     private static RegistrySupplier<SoundEvent> register(String name) {

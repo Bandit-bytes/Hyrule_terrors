@@ -31,12 +31,14 @@ public class HyruleTerrorsNeoForgeClient {
             ItemBlockRenderTypes.setRenderLayer(BlockRegistry.BOKOBLIN_HEAD.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(BlockRegistry.BOKOBLIN_WALL_HEAD.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(BlockRegistry.GREAT_FAIRY_FOUNTAIN.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(BlockRegistry.COOKING_POT.get(), RenderType.cutout());
         });
     }
 
     @SubscribeEvent
     public static void registerRenderers(final EntityRenderersEvent.RegisterRenderers event) {
         HyruleTerrorsClientMod.registerEntityRenderers(event::registerEntityRenderer);
+        HyruleTerrorsClientMod.registerBlockEntityRenderers(event::registerBlockEntityRenderer);
         HyruleTerrorsClientMod.initClientAzRenders();
     }
 }

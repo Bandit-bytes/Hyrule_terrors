@@ -376,6 +376,11 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 20)
     public int fairyNaturalSpawnWeight = 2;
 
+    // Cooking Pot
+    @ConfigEntry.Category("cooking")
+    @ConfigEntry.Gui.Tooltip
+    public boolean cookingBloodMoonCritical = true;
+
     // Loot
     @ConfigEntry.Category("loot")
     @ConfigEntry.Gui.Tooltip

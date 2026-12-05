@@ -34,6 +34,10 @@ repositories {
     maven {
         url "https://cursemaven.com"
     }
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com/'
+    }
 }
 
 dependencies {
@@ -46,6 +50,8 @@ dependencies {
     implementation "mod.azure.azurelib:azurelib-neo-${minecraft_version}:${azurelib_version}"
     implementation "curse.maven:worldedit-225608:5830452"
     modApi "me.shedaniel.cloth:cloth-config-neoforge:${rootProject.cloth_config_version}"
+    compileOnly "mezz.jei:jei-1.21.1-common-api:${rootProject.jei_version}"
+    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:${rootProject.jei_version}"
 }
 
 processResources {

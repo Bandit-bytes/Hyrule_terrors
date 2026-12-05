@@ -582,6 +582,188 @@ public class ItemRegistry {
         )
     );
 
+    // Sheikah Stealth Armor
+    private static final int STEALTH_DURABILITY = 26;
+
+    public static final RegistrySupplier<Item> STEALTH_HELMET = ITEMS.register(
+        "stealth_helmet",
+        () -> new StealthArmorItem(
+            ArmorItem.Type.HELMET,
+            armorProps(ArmorItem.Type.HELMET, STEALTH_DURABILITY, Rarity.RARE)
+        )
+    );
+
+    public static final RegistrySupplier<Item> STEALTH_CHESTPLATE = ITEMS.register(
+        "stealth_chestplate",
+        () -> new StealthArmorItem(
+            ArmorItem.Type.CHESTPLATE,
+            armorProps(ArmorItem.Type.CHESTPLATE, STEALTH_DURABILITY, Rarity.RARE)
+        )
+    );
+
+    public static final RegistrySupplier<Item> STEALTH_LEGGINGS = ITEMS.register(
+        "stealth_leggings",
+        () -> new StealthArmorItem(
+            ArmorItem.Type.LEGGINGS,
+            armorProps(ArmorItem.Type.LEGGINGS, STEALTH_DURABILITY, Rarity.RARE)
+        )
+    );
+
+    public static final RegistrySupplier<Item> STEALTH_BOOTS = ITEMS.register(
+        "stealth_boots",
+        () -> new StealthArmorItem(
+            ArmorItem.Type.BOOTS,
+            armorProps(ArmorItem.Type.BOOTS, STEALTH_DURABILITY, Rarity.RARE)
+        )
+    );
+
+    // BotW 3D Cooked Foods
+    private static RegistrySupplier<Item> cookedFood(
+        String id,
+        Rarity rarity,
+        int nutrition,
+        float saturation,
+        boolean alwaysEdible,
+        float healHp,
+        boolean drinkable,
+        boolean returnBottle,
+        Supplier<List<MobEffectInstance>> effects
+    ) {
+        return ITEMS.register(
+            id,
+            () -> new HyruleFoodItem(
+                new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(rarity),
+                nutrition,
+                saturation,
+                alwaysEdible,
+                healHp,
+                drinkable,
+                returnBottle,
+                effects
+            )
+        );
+    }
+
+    public static final RegistrySupplier<Item> SIMMERED_FRUIT = cookedFood(
+        "simmered_fruit",
+        Rarity.COMMON,
+        8,
+        0.85F,
+        false,
+        4.0F,
+        false,
+        false,
+        List::of
+    );
+
+    public static final RegistrySupplier<Item> MEAT_SKEWER = cookedFood(
+        "meat_skewer",
+        Rarity.COMMON,
+        10,
+        1.0F,
+        false,
+        5.0F,
+        false,
+        false,
+        List::of
+    );
+
+    public static final RegistrySupplier<Item> SEAFOOD_SKEWER = cookedFood(
+        "seafood_skewer",
+        Rarity.UNCOMMON,
+        9,
+        0.9F,
+        false,
+        4.0F,
+        false,
+        false,
+        () -> List.of(
+            new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 20 * 45, 0),
+            new MobEffectInstance(MobEffects.WATER_BREATHING, 20 * 45, 0)
+        )
+    );
+
+    public static final RegistrySupplier<Item> MUSHROOM_SKEWER = cookedFood(
+        "mushroom_skewer",
+        Rarity.UNCOMMON,
+        7,
+        0.8F,
+        false,
+        3.0F,
+        false,
+        false,
+        () -> List.of(
+            new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 60, 0),
+            new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 60, 0)
+        )
+    );
+
+    public static final RegistrySupplier<Item> HEARTY_SIMMERED_FRUIT = cookedFood(
+        "hearty_simmered_fruit",
+        Rarity.RARE,
+        10,
+        1.1F,
+        true,
+        10.0F,
+        false,
+        false,
+        () -> List.of(
+            new MobEffectInstance(MobEffects.HEAL, 1, 1),
+            new MobEffectInstance(MobEffects.ABSORPTION, 20 * 180, 2)
+        )
+    );
+
+    public static final RegistrySupplier<Item> MIGHTY_MEAT_SKEWER = cookedFood(
+        "mighty_meat_skewer",
+        Rarity.UNCOMMON,
+        10,
+        1.0F,
+        true,
+        4.0F,
+        false,
+        false,
+        () -> List.of(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 150, 1))
+    );
+
+    public static final RegistrySupplier<Item> TOUGH_MEAT_SKEWER = cookedFood(
+        "tough_meat_skewer",
+        Rarity.UNCOMMON,
+        10,
+        1.0F,
+        true,
+        4.0F,
+        false,
+        false,
+        () -> List.of(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 150, 1))
+    );
+
+    public static final RegistrySupplier<Item> FAIRY_TONIC = cookedFood(
+        "fairy_tonic",
+        Rarity.RARE,
+        4,
+        0.5F,
+        true,
+        14.0F,
+        true,
+        true,
+        () -> List.of(
+            new MobEffectInstance(MobEffects.REGENERATION, 20 * 20, 1),
+            new MobEffectInstance(MobEffects.ABSORPTION, 20 * 120, 0)
+        )
+    );
+
+    public static final RegistrySupplier<Item> DUBIOUS_FOOD = cookedFood(
+        "dubious_food",
+        Rarity.COMMON,
+        2,
+        0.2F,
+        true,
+        1.0F,
+        false,
+        false,
+        List::of
+    );
+
     public static final RegistrySupplier<Item> HYLIAN_SHIELD = ITEMS.register(
         "hylian_shield",
         () -> new HylianShieldItem(

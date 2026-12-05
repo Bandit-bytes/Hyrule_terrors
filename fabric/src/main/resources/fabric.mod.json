@@ -24,6 +24,9 @@
     ],
     "modmenu": [
       "net.bandit.hyrule_terrors.fabric.ModMenuIntegration"
+    ],
+    "emi": [
+      "net.bandit.hyrule_terrors.fabric.compat.emi.HyruleTerrorsEmiPlugin"
     ]
   },
   "mixins": [
