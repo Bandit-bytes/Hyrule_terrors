@@ -32,6 +32,20 @@ public final class SoundRegistry {
 
     public static final RegistrySupplier<SoundEvent> COOKING_DUBIOUS = register("block.cooking_pot.dubious");
 
+    public static final RegistrySupplier<SoundEvent> GUARDIAN_AWAKEN = register("entity.guardian_stalker.awaken");
+
+    public static final RegistrySupplier<SoundEvent> GUARDIAN_LOCK = register("entity.guardian_stalker.lock");
+
+    public static final RegistrySupplier<SoundEvent> GUARDIAN_LASER = register("entity.guardian_stalker.laser");
+
+    public static final RegistrySupplier<SoundEvent> GUARDIAN_PARRY = register("entity.guardian_stalker.parry");
+
+    public static final RegistrySupplier<SoundEvent> GUARDIAN_LEG_BREAK = register("entity.guardian_stalker.leg_break");
+
+    public static final RegistrySupplier<SoundEvent> ANCIENT_ARROW_HIT = register("entity.ancient_arrow.hit");
+
+    public static final RegistrySupplier<SoundEvent> ANCIENT_WHISTLE = register("item.ancient_whistle.call");
+
     private SoundRegistry() {}
 
     private static RegistrySupplier<SoundEvent> register(String name) {

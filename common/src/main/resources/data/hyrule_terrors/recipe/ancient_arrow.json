@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " G ",
+    "SAS",
+    " A "
+  ],
+  "key": {
+    "G": {
+      "item": "hyrule_terrors:ancient_gear"
+    },
+    "S": {
+      "item": "hyrule_terrors:ancient_screw"
+    },
+    "A": {
+      "item": "minecraft:arrow"
+    }
+  },
+  "result": {
+    "id": "hyrule_terrors:ancient_arrow",
+    "count": 3
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "hyrule_terrors:ancient_core"
+    },
+    "title": {
+      "translate": "advancements.hyrule_terrors.guardian_slayer.title"
+    },
+    "description": {
+      "translate": "advancements.hyrule_terrors.guardian_slayer.description"
+    },
+    "announce_to_chat": true,
+    "show_toast": true,
+    "frame": "challenge"
+  },
+  "parent": "hyrule_terrors:hyrule_terrors",
+  "criteria": {
+    "killed_guardian": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "hyrule_terrors:guardian_stalker"
+        }
+      }
+    }
+  }
+}

@@ -20,9 +20,10 @@
 ---
 
 Hyrule Terrors brings the wilds of Hyrule into your world. Bokoblin camps dot the plains, Stalmoblins rise after dark,
-Chuchus take on the elements around them, Keese swarm the caves, towering Hinoxes snore in hidden clearings, Blood Moons
-stain the Overworld sky crimson, Great Fairy Fountains shelter glowing fairies and ancient armor blessings, and cozy
-BotW Cooking Pots let you simmer 3D Hyrule meals over an open campfire.
+Chuchus take on the elements around them, Keese swarm the caves, towering Hinoxes snore in hidden clearings, dormant
+Guardian Stalkers keep watch over ancient ruins, Blood Moons stain the Overworld sky crimson, Great Fairy Fountains
+shelter glowing fairies and ancient armor blessings, and cozy BotW Cooking Pots let you simmer 3D Hyrule meals over an
+open campfire.
 
 > This is the **1.21.1** version (Fabric & NeoForge), on `master`. The 1.20.1 version (Fabric & Forge) with the same
 > content is on the [`1.20.1`](https://github.com/Bandit-bytes/Hyrule_terrors/tree/1.20.1) branch.
@@ -31,6 +32,7 @@ BotW Cooking Pots let you simmer 3D Hyrule meals over an open campfire.
 
 | Monster | Where | What to know |
 |---|---|---|
+| **Guardian Stalker** *(Boss)* | Ancient Guardian Ruins (plains, sunflower plains, meadows, savannas) | A colossal six-legged Sheikah war machine that spawns dormant until approached. Tracks targets with an independent 360° rotating turret and fires a devastating two-stage plasma laser (targeting beam + explosive bolt). **Perfect-Parry** the beam back with any shield (3 parries defeat it), hack off all **6 legs** individually to stagger, immobilize, and pop out bonus parts, or shoot its glowing cyclops eye to stun it (**Ancient Arrows** to the eye vaporize it instantly). Drops **Ancient Screws**, **Springs**, **Gears**, **Ancient Cores**, and Rupees. |
 | **Red Hinox** *(Boss)* | Hinox Clearings (forests, jungles, meadows, taigas) | A towering Overworld cyclops boss that spawns asleep. Sneak up to steal weapons off its necklace, fight through its 5-attack moveset (hand slam, clap smash, stomp, belly flop, boulder/log throw), or shoot its glowing eye to stun it for bonus melee damage. Drops **Hinox Toenails**, **Teeth**, **Guts**, Rupees, fruits, and occasionally the **Great Fairy Fountain Music Disc**. |
 | **Bokoblin** | Plains, forests, Bokoblin forts | Carries crude weapons. Horn-blowers alert the whole camp; wear a **Bokoblin Head** to walk among them unnoticed. |
 | **Stalmoblin** | Plains, forests, savannas and taigas, at night | A skeletal Moblin, usually swinging a **Spiked Moblin Club**. Undead, so Smite hurts it and healing harms it, and it burns in daylight. |
@@ -44,14 +46,18 @@ BotW Cooking Pots let you simmer 3D Hyrule meals over an open campfire.
 
 ## Blood Moon, Great Fairy Fountains & Fairies
 
-- **Blood Moon**: a configurable Overworld night event (default every 8 nights) that turns the moon, sky, clouds, and fog deep crimson with drifting embers. Spawns extra Hyrule monster packs, grants bonus Rupee drops, and resurrects defeated Hinoxes asleep in their clearings. Admins can control it with `/hyruleterrors bloodmoon start|stop|status`.
+- **Blood Moon**: a configurable Overworld night event (default every 8 nights) that turns the moon, sky, clouds, and fog deep crimson with drifting embers. Spawns extra Hyrule monster packs, grants bonus Rupee and Ancient Part drops, and resurrects defeated Hinoxes and Guardian Stalkers at their home structures. Admins can control it with `/hyruleterrors bloodmoon start|stop|status`.
 - **Great Fairy Fountain**: a glowing sanctuary structure generating in forests, meadows, cherry groves, and flower forests. Plays proximity note-block fountain music, grants Regeneration near the spring, spawns wild Fairies, and enhances any Hyrule armor set piece from `★` up to `★★★★` for extra Armor and Armor Toughness. Maxing a piece to `★★★★` also gifts the **Great Fairy Fountain Music Disc**. Mineable with a pickaxe so you can relocate it.
 - **Catchable Fairies & Bottled Fairies**: glowing fairies in 5 colors (**Pink**, **Blue**, **Yellow**, **Green**, **Purple**) flutter around Great Fairy Fountains and rarely in Cherry Groves, Flower Forests, and Meadows. Fairies flee running players — crouch or drink a Sneaky Elixir and right-click with a **Glass Bottle** to catch a matching **Bottled Fairy**. Keep any Bottled Fairy in your inventory to automatically revive from fatal damage, right-click while injured to heal, or Sneak + Right-Click to release it.
 
 ## Weapons & Shields
 
 - **Master Sword**: awakens near sculk, bosses, evil mobs, or in the Nether/End, dealing bonus damage to evil foes. **At full health, right-click to fire a Sword Beam.** Sleeps in Ancient City chests.
-- **Hylian Shield**: enormous durability, fireproof while held, and when raised in a thunderstorm it calls lightning down on nearby monsters.
+- **Hylian Shield**: enormous durability, fireproof while held, and when raised in a thunderstorm it calls lightning down on nearby monsters. Also withstands Guardian lasers with minimal durability loss and grants a wider Perfect Parry window.
+- **Ancient Shield**: hard-light Sheikah shield crafted from Guardian parts (repaired with **Ancient Gears**). Automatically reflects incoming Guardian lasers straight back into the Guardian's eye whenever held up — with zero durability cost on a timed Perfect Parry.
+- **Ancient Bow**: 3D Sheikah compound recurve bow with sculpted cam housings, swept wing blades, sniper sight rod, and electric-blue hard-light bowstring (repaired with **Ancient Gears**). Fires arrows faster, flatter, and with +35% base damage and pinpoint accuracy, supporting all vanilla bow enchantments.
+- **Ancient Arrow**: high-velocity Sheikah energy arrow with reduced gravity. Deals heavy burst damage to normal mobs and bosses, deals massive damage to Guardian bodies, and **instantly vaporizes Guardian Stalkers on a direct eye shot**.
+- **Ancient Horse Armor** *(Ancient Bridle & Ancient Saddle)*: crafted from all four Ancient Parts (`+14` Armor, 3D carved brow horn & mane crests, glowing cyan neck cores & fiery-orange saddle runes). Grants `+22%` mounted speed, `+18%` jump strength, `+0.5` step height, and fall resilience. Mount your Ancient-armored horse to attune it, then press the configurable whistle keybind (default `H`, rebindable under *Options → Controls → Key Binds → Hyrule Terrors*) to whistle and **warp your steed right beside you from anywhere** (even from unloaded chunks or across dimensions).
 - **Boulder Breaker**: a two-handed Goron crusher that also mines stone like a pickaxe.
 - **Spiked Moblin Club**: slow, crushing swings that knock foes back and can briefly slow them. Dropped by Stalmoblins.
 - **Knight's Claymore**, **Silver Longsword**, **Lizal Spear** (right-click lunge), **Lizalfos Horn Dagger**, and the not-entirely-dead **Bokoblin Arm**.
@@ -68,7 +74,7 @@ Every set has a full-set bonus and can be upgraded from `★` up to `★★★�
 | Knight | Resistance, plus extra Knight's Claymore damage |
 | Evil Spirit | Strength II and Night Vision |
 | Phantom | Strength and Resistance |
-| Sheikah Stealth | **Shadow Step**: Night Speed Up (Speed II after sunset), nimble crouching, and silent approach around Fairies and sleeping Hinoxes (including silent necklace steals) |
+| Sheikah Stealth | **Shadow Step**: Night Speed Up (Speed II after sunset), nimble crouching, and silent approach around Fairies, sleeping Hinoxes (including silent necklace steals), and dormant Guardian Stalkers |
 
 ## Cooking Pot & 3D BotW Meals
 
@@ -103,8 +109,13 @@ Brew elixirs at a crafting table from a **glass bottle + Chuchu jelly + a monste
 | Electro | **Shock Resistance**: immune to lightning and electric attacks |
 | Chilly | **Frost Resistance**: immune to freezing |
 
+- **Ancient Parts**: salvaged from **Guardian Stalkers** (kills, severed legs, and Blood Moon bonuses) and **Ancient Guardian Ruins** chests.
+  - **Ancient Screw**: crafts **Ancient Arrows** (both the standard 3× gear recipe and the 8× core recipe) and **Ancient Horse Armor**, and sells to Wandering Traders (3 → 1 Blue Rupee).
+  - **Ancient Spring**: crafts the **Ancient Bow**, **Ancient Shield**, and **Ancient Horse Armor**, drops from severed Guardian legs, and sells to Wandering Traders (3 → 1 Blue Rupee).
+  - **Ancient Gear**: crafts **Ancient Arrows** (3×), the **Ancient Bow**, **Ancient Shield**, and **Ancient Horse Armor**, **repairs the Ancient Bow and Ancient Shield** on an anvil, buys 3× Ancient Arrows from Wandering Traders (with 1 Red Rupee), and sells for Blue Rupees (2 → 2 Blue Rupees).
+  - **Ancient Core**: rare Guardian core used to craft the **Ancient Bow**, **Ancient Shield**, **Ancient Horse Armor**, and bulk **Ancient Arrows** (8× per core), or sold to Wandering Traders (1 → 2 Red Rupees).
 - **Hinox Parts**: **Hinox Guts**, **Teeth**, and **Toenails** craft double-yield Hearty, Mighty, and Tough Elixirs (and Toenails also craft into Bone Meal), power high-tier Great Fairy armor upgrades, and sell to Wandering Traders for Blue and Red Rupees.
-- **Rupees**: Green (1), Blue (5) and Red (20). Monsters drop them and they convert at a crafting table. Wandering Traders buy monster parts for Rupees and sell elixirs, the Hylian Shield, the Master Sword, and the **Great Fairy Fountain Music Disc**.
+- **Rupees**: Green (1), Blue (5) and Red (20). Monsters drop them and they convert at a crafting table. Wandering Traders buy monster and Ancient parts for Rupees and sell elixirs, Ancient Arrows, the Hylian Shield, the Master Sword, and the **Great Fairy Fountain Music Disc**.
 
 ## Installation
 
@@ -121,9 +132,10 @@ Hyrule Terrors must be installed on **both the client and the server**.
 
 ## Configuration
 
-Mob health, damage, movement speed and spawn weights, plus Hinox, Blood Moon, Great Fairy Fountain, Catchable Fairies,
-Cooking Pot, Master Sword, and legendary chest loot options, can all be changed in `config/hyrule_terrors.json5` or in-game (Mod Menu
-on Fabric, the Mods screen on NeoForge).
+Mob health, damage, movement speed and spawn weights, plus Guardian Stalker, Hinox, Blood Moon, Great Fairy Fountain,
+Catchable Fairies, Cooking Pot, Master Sword, and legendary chest loot options, can all be changed in
+`config/hyrule_terrors.json5` or in-game (Mod Menu on Fabric, the Mods screen on NeoForge). The Ancient Horse whistle
+keybind defaults to `H` and can be rebound under **Options → Controls → Key Binds → Hyrule Terrors**.
 
 Biome spawns are data-driven through biome tags (`data/hyrule_terrors/tags/worldgen/biome/*_spawn_in.json`), and the
 Master Sword's "evil" list is the `hyrule_terrors:evil_mobs` entity tag, so modpacks can tweak both with a datapack.

@@ -8,6 +8,8 @@ import dev.architectury.registry.registries.RegistrySupplier;
 import net.bandit.hyrule_terrors.HyruleTerrorsConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
 import net.bandit.hyrule_terrors.entity.mobs.*;
+import net.bandit.hyrule_terrors.entity.projectile.AncientArrowEntity;
+import net.bandit.hyrule_terrors.entity.projectile.GuardianLaserEntity;
 import net.bandit.hyrule_terrors.entity.projectile.HinoxBoulder;
 import net.bandit.hyrule_terrors.entity.projectile.SwordBeam;
 import net.minecraft.core.registries.Registries;
@@ -142,6 +144,35 @@ public class EntityRegistry {
             .build(HyruleTerrorsMod.modResource("sword_beam").toString())
     );
 
+    public static final RegistrySupplier<EntityType<GuardianStalker>> GUARDIAN_STALKER = ENTITIES.register(
+        "guardian_stalker",
+        () -> EntityType.Builder.of(GuardianStalker::new, MobCategory.MONSTER)
+            .sized(4.1f, 6.2f)
+            .eyeHeight(5.20f)
+            .fireImmune()
+            .clientTrackingRange(12)
+            .build(HyruleTerrorsMod.modResource("guardian_stalker").toString())
+    );
+
+    public static final RegistrySupplier<EntityType<GuardianLaserEntity>> GUARDIAN_LASER = ENTITIES.register(
+        "guardian_laser",
+        () -> EntityType.Builder.<GuardianLaserEntity>of(GuardianLaserEntity::new, MobCategory.MISC)
+            .sized(0.55f, 0.55f)
+            .clientTrackingRange(10)
+            .updateInterval(1)
+            .build(HyruleTerrorsMod.modResource("guardian_laser").toString())
+    );
+
+    public static final RegistrySupplier<EntityType<AncientArrowEntity>> ANCIENT_ARROW = ENTITIES.register(
+        "ancient_arrow",
+        () -> EntityType.Builder.<AncientArrowEntity>of(AncientArrowEntity::new, MobCategory.MISC)
+            .sized(0.5f, 0.5f)
+            .eyeHeight(0.13f)
+            .clientTrackingRange(6)
+            .updateInterval(5)
+            .build(HyruleTerrorsMod.modResource("ancient_arrow").toString())
+    );
+
     private static <T extends Mob> void addSpawn(
         RegistrySupplier<EntityType<T>> type,
         SpawnPlacementType placement,
@@ -272,6 +303,15 @@ public class EntityRegistry {
             1,
             1
         );
+        addSpawn(
+            GUARDIAN_STALKER,
+            SpawnPlacementTypes.ON_GROUND,
+            GuardianStalker::checkMobSpawnRules,
+            TagRegistry.GUARDIAN_BIOMES,
+            cfg.guardianSpawnWeight,
+            1,
+            1
+        );
         SpawnPlacementsRegistry.register(
             FAIRY,
             SpawnPlacementTypes.NO_RESTRICTIONS,
@@ -303,6 +343,7 @@ public class EntityRegistry {
         EntityAttributeRegistry.register(ICE_KEESE, ElementalKeese::createElementalAttributes);
         EntityAttributeRegistry.register(ELECTRIC_KEESE, ElementalKeese::createElementalAttributes);
         EntityAttributeRegistry.register(HINOX, Hinox::createAttributes);
+        EntityAttributeRegistry.register(GUARDIAN_STALKER, GuardianStalker::createAttributes);
         EntityAttributeRegistry.register(FAIRY, FairyEntity::createAttributes);
     }
 

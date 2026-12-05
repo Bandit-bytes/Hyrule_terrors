@@ -6,9 +6,12 @@
   "client": [
     "ClientLevelBloodMoonMixin",
     "FogRendererBloodMoonMixin",
+    "HorseArmorLayerAncientMixin",
+    "HorseModelAccessor",
     "LevelRendererBloodMoonMixin"
   ],
   "mixins": [
+    "AbstractHorseAncientMixin"
   ],
   "injectors": {
     "defaultRequire": 1

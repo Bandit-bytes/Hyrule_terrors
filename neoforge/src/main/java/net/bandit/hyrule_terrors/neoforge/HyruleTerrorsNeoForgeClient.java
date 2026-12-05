@@ -4,6 +4,7 @@ import me.shedaniel.autoconfig.AutoConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsClientMod;
 import net.bandit.hyrule_terrors.HyruleTerrorsConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
+import net.bandit.hyrule_terrors.horse.AncientHorseClient;
 import net.bandit.hyrule_terrors.registry.BlockRegistry;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
@@ -13,6 +14,7 @@ import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
 @EventBusSubscriber(modid = HyruleTerrorsMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -40,5 +42,10 @@ public class HyruleTerrorsNeoForgeClient {
         HyruleTerrorsClientMod.registerEntityRenderers(event::registerEntityRenderer);
         HyruleTerrorsClientMod.registerBlockEntityRenderers(event::registerBlockEntityRenderer);
         HyruleTerrorsClientMod.initClientAzRenders();
+    }
+
+    @SubscribeEvent
+    public static void registerKeyMappings(final RegisterKeyMappingsEvent event) {
+        event.register(AncientHorseClient.SUMMON_KEY);
     }
 }

@@ -14,6 +14,7 @@ import net.bandit.hyrule_terrors.HyruleTerrorsConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
 import net.bandit.hyrule_terrors.entity.mobs.AbstractFlyTerrorMob;
 import net.bandit.hyrule_terrors.entity.mobs.AbstractTerrorMob;
+import net.bandit.hyrule_terrors.entity.mobs.GuardianStalker;
 import net.bandit.hyrule_terrors.entity.mobs.Hinox;
 import net.bandit.hyrule_terrors.registry.EntityRegistry;
 import net.bandit.hyrule_terrors.registry.ItemRegistry;
@@ -153,9 +154,14 @@ public final class BloodMoonManager {
             spawnAmbushPacks(level);
         }
 
-        // Periodically resurrect any pending cleared Hinox glades once their chunks load!
-        if (gameTime % 60L == 0L && (cfg == null || cfg.bloodMoonRespawnHinox)) {
-            processPendingHinoxRespawns(level, data);
+        // Periodically resurrect any pending cleared Hinox glades & Guardian ruins once their chunks load!
+        if (gameTime % 60L == 0L) {
+            if (cfg == null || cfg.bloodMoonRespawnHinox) {
+                processPendingHinoxRespawns(level, data);
+            }
+            if (cfg == null || cfg.bloodMoonRespawnGuardians) {
+                processPendingGuardianRespawns(level, data);
+            }
         }
     }
 
@@ -184,6 +190,10 @@ public final class BloodMoonManager {
         if (cfg == null || cfg.bloodMoonRespawnHinox) {
             data.queueAllGladesForRespawn();
             processPendingHinoxRespawns(level, data);
+        }
+        if (cfg == null || cfg.bloodMoonRespawnGuardians) {
+            data.queueAllGuardianRuinsForRespawn();
+            processPendingGuardianRespawns(level, data);
         }
 
         syncOverworldPlayers(level, true);
@@ -385,15 +395,73 @@ public final class BloodMoonManager {
         }
     }
 
+    private static void processPendingGuardianRespawns(ServerLevel level, BloodMoonSavedData data) {
+        List<BloodMoonSavedData.GladeEntry> ruins = data.getGuardianRuins();
+        if (ruins.isEmpty()) {
+            return;
+        }
+        boolean modified = false;
+        for (BloodMoonSavedData.GladeEntry entry : ruins) {
+            if (!entry.pendingRespawn || !level.isLoaded(entry.pos)) {
+                continue;
+            }
+            List<GuardianStalker> existing = level.getEntitiesOfClass(
+                GuardianStalker.class,
+                new AABB(entry.pos).inflate(26.0D),
+                Entity::isAlive
+            );
+            if (!existing.isEmpty()) {
+                entry.pendingRespawn = false;
+                modified = true;
+                continue;
+            }
+            int sy = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, entry.pos.getX(), entry.pos.getZ());
+            BlockPos spawnPos = new BlockPos(entry.pos.getX(), Math.max(entry.pos.getY(), sy), entry.pos.getZ());
+            GuardianStalker guardian = EntityRegistry.GUARDIAN_STALKER.get().create(level);
+            if (guardian != null) {
+                guardian.moveTo(
+                    spawnPos.getX() + 0.5D,
+                    spawnPos.getY(),
+                    spawnPos.getZ() + 0.5D,
+                    level.random.nextFloat() * 360.0F,
+                    0.0F
+                );
+                guardian.setHomeRuin(entry.pos);
+                guardian.finalizeSpawn(level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.STRUCTURE, null);
+                level.addFreshEntity(guardian);
+                level.sendParticles(
+                    ParticleTypes.CRIMSON_SPORE,
+                    spawnPos.getX() + 0.5D,
+                    spawnPos.getY() + 1.5D,
+                    spawnPos.getZ() + 0.5D,
+                    36,
+                    1.6D,
+                    1.2D,
+                    1.6D,
+                    0.08D
+                );
+            }
+            entry.pendingRespawn = false;
+            modified = true;
+        }
+        if (modified) {
+            data.setDirty();
+        }
+    }
+
     private static EventResult onLivingDeath(LivingEntity entity, DamageSource source) {
         if (!(entity.level() instanceof ServerLevel level) || !level.dimension().equals(Level.OVERWORLD)) {
             return EventResult.pass();
         }
 
-        // Track cleared Hinox Clearing homes so future Blood Moons resurrect them!
+        // Track cleared Hinox Clearing & Guardian Ruin homes so future Blood Moons resurrect them!
         if (entity instanceof Hinox hinox && hinox.isPersistenceRequired()) {
             BlockPos home = hinox.getHomeGlade() != null ? hinox.getHomeGlade() : hinox.blockPosition();
             BloodMoonSavedData.get(level).recordClearedHinoxGlade(home);
+        }
+        if (entity instanceof GuardianStalker guardian && guardian.isPersistenceRequired()) {
+            BlockPos home = guardian.getHomeRuin() != null ? guardian.getHomeRuin() : guardian.blockPosition();
+            BloodMoonSavedData.get(level).recordClearedGuardianRuin(home);
         }
 
         // Blood Moon bonus drops on Hyrule monster kills by players!
@@ -401,13 +469,17 @@ public final class BloodMoonManager {
             isBloodMoonActive(level)
                 && source.getEntity() instanceof Player
                 && (entity instanceof AbstractTerrorMob || entity instanceof AbstractFlyTerrorMob
-                    || entity instanceof Hinox)
+                    || entity instanceof Hinox || entity instanceof GuardianStalker)
         ) {
             HyruleTerrorsConfig cfg = HyruleTerrorsMod.config;
             float chance = cfg != null ? Math.max(0.0F, Math.min(1.0F, cfg.bloodMoonBonusDropChance)) : 0.45F;
             if (level.random.nextFloat() < chance) {
                 ItemStack bonus;
-                if (entity instanceof Hinox) {
+                if (entity instanceof GuardianStalker) {
+                    bonus = level.random.nextFloat() < 0.45F
+                        ? new ItemStack(ItemRegistry.ANCIENT_CORE.get(), 1)
+                        : new ItemStack(ItemRegistry.ANCIENT_GEAR.get(), 2 + level.random.nextInt(2));
+                } else if (entity instanceof Hinox) {
                     bonus = new ItemStack(ItemRegistry.RUPEE_RED.get(), 2 + level.random.nextInt(3));
                 } else {
                     int roll = level.random.nextInt(100);

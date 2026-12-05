@@ -1,7 +1,9 @@
 {
   "values": [
     "#minecraft:enchantable/armor",
-    "hyrule_terrors:hylian_shield"
+    "hyrule_terrors:hylian_shield",
+    "hyrule_terrors:ancient_shield",
+    "hyrule_terrors:ancient_bow"
   ],
   "replace": false
 }

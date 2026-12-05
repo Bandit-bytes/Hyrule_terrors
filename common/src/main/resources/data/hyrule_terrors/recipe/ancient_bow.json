@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " GS",
+    "CB ",
+    " GS"
+  ],
+  "key": {
+    "G": {
+      "item": "hyrule_terrors:ancient_gear"
+    },
+    "S": {
+      "item": "hyrule_terrors:ancient_spring"
+    },
+    "C": {
+      "item": "hyrule_terrors:ancient_core"
+    },
+    "B": {
+      "item": "minecraft:bow"
+    }
+  },
+  "result": {
+    "id": "hyrule_terrors:ancient_bow",
+    "count": 1
+  }
+}

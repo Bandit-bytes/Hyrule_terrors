@@ -1,6 +1,8 @@
 package net.bandit.hyrule_terrors.fabric.client;
 
+import dev.architectury.registry.client.keymappings.KeyMappingRegistry;
 import net.bandit.hyrule_terrors.HyruleTerrorsClientMod;
+import net.bandit.hyrule_terrors.horse.AncientHorseClient;
 import net.bandit.hyrule_terrors.registry.BlockRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
@@ -12,6 +14,7 @@ public final class HyruleTerrorsFabricClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        KeyMappingRegistry.register(AncientHorseClient.SUMMON_KEY);
         HyruleTerrorsClientMod.initClient();
         HyruleTerrorsClientMod.registerEntityRenderers(EntityRendererRegistry::register);
         HyruleTerrorsClientMod.registerBlockEntityRenderers(BlockEntityRenderers::register);

@@ -29,6 +29,7 @@ public final class HyruleTerrorsNeoForgeSpawns {
         ground(event, EntityRegistry.LIZALFOS.get(), Lizalfos::checkMobSpawnRules);
         ground(event, EntityRegistry.STALMOBLIN.get(), Monster::checkMonsterSpawnRules);
         ground(event, EntityRegistry.HINOX.get(), Hinox::checkMobSpawnRules);
+        ground(event, EntityRegistry.GUARDIAN_STALKER.get(), GuardianStalker::checkMobSpawnRules);
         ground(event, EntityRegistry.CHUCHU.get(), Chuchu::checkMobSpawnRules);
         ground(event, EntityRegistry.CHUCHU_RED.get(), ChuchuRed::checkMobSpawnRules);
         ground(event, EntityRegistry.CHUCHU_YELLOW.get(), ChuchuYellow::checkMobSpawnRules);

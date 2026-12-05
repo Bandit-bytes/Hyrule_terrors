@@ -29,6 +29,8 @@ public class BloodMoonSavedData extends SavedData {
 
     private final List<GladeEntry> hinoxGlades = new ArrayList<>();
 
+    private final List<GladeEntry> guardianRuins = new ArrayList<>();
+
     public static final class GladeEntry {
 
         public final BlockPos pos;
@@ -79,16 +81,28 @@ public class BloodMoonSavedData extends SavedData {
         return hinoxGlades;
     }
 
+    public List<GladeEntry> getGuardianRuins() {
+        return guardianRuins;
+    }
+
     public void recordClearedHinoxGlade(BlockPos homePos) {
-        for (GladeEntry entry : hinoxGlades) {
+        recordSite(hinoxGlades, homePos);
+    }
+
+    public void recordClearedGuardianRuin(BlockPos homePos) {
+        recordSite(guardianRuins, homePos);
+    }
+
+    private void recordSite(List<GladeEntry> list, BlockPos homePos) {
+        for (GladeEntry entry : list) {
             if (entry.pos.closerThan(homePos, 24.0D)) {
                 return;
             }
         }
-        if (hinoxGlades.size() >= MAX_TRACKED_GLADES) {
-            hinoxGlades.removeFirst();
+        if (list.size() >= MAX_TRACKED_GLADES) {
+            list.removeFirst();
         }
-        hinoxGlades.add(new GladeEntry(homePos, false));
+        list.add(new GladeEntry(homePos, false));
         setDirty();
     }
 
@@ -97,6 +111,16 @@ public class BloodMoonSavedData extends SavedData {
             return;
         }
         for (GladeEntry entry : hinoxGlades) {
+            entry.pendingRespawn = true;
+        }
+        setDirty();
+    }
+
+    public void queueAllGuardianRuinsForRespawn() {
+        if (guardianRuins.isEmpty()) {
+            return;
+        }
+        for (GladeEntry entry : guardianRuins) {
             entry.pendingRespawn = true;
         }
         setDirty();
@@ -118,6 +142,17 @@ public class BloodMoonSavedData extends SavedData {
             gladesTag.add(g);
         }
         tag.put("HinoxGlades", gladesTag);
+
+        ListTag ruinsTag = new ListTag();
+        for (GladeEntry entry : guardianRuins) {
+            CompoundTag g = new CompoundTag();
+            g.putInt("X", entry.pos.getX());
+            g.putInt("Y", entry.pos.getY());
+            g.putInt("Z", entry.pos.getZ());
+            g.putBoolean("Pending", entry.pendingRespawn);
+            ruinsTag.add(g);
+        }
+        tag.put("GuardianRuins", ruinsTag);
         return tag;
     }
 
@@ -132,6 +167,13 @@ public class BloodMoonSavedData extends SavedData {
             CompoundTag g = gladesTag.getCompound(i);
             BlockPos pos = new BlockPos(g.getInt("X"), g.getInt("Y"), g.getInt("Z"));
             data.hinoxGlades.add(new GladeEntry(pos, g.getBoolean("Pending")));
+        }
+
+        ListTag ruinsTag = tag.getList("GuardianRuins", Tag.TAG_COMPOUND);
+        for (int i = 0; i < ruinsTag.size(); i++) {
+            CompoundTag g = ruinsTag.getCompound(i);
+            BlockPos pos = new BlockPos(g.getInt("X"), g.getInt("Y"), g.getInt("Z"));
+            data.guardianRuins.add(new GladeEntry(pos, g.getBoolean("Pending")));
         }
         return data;
     }

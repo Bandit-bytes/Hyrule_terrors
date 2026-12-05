@@ -4,6 +4,7 @@ import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.serializer.JanksonConfigSerializer;
 import mod.azure.azurelib.common.animation.cache.AzIdentityRegistry;
 import net.bandit.hyrule_terrors.bloodmoon.BloodMoonManager;
+import net.bandit.hyrule_terrors.horse.AncientHorseManager;
 import net.bandit.hyrule_terrors.registry.*;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
@@ -29,6 +30,7 @@ public final class HyruleTerrorsMod {
         TabRegistry.init();
         HyruleTerrorsEvents.init();
         BloodMoonManager.init();
+        AncientHorseManager.init();
     }
 
     public static void initAzIdentityRegistry() {

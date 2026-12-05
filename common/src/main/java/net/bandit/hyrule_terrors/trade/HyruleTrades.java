@@ -32,7 +32,11 @@ public final class HyruleTrades {
             buy(ItemRegistry.CHUCHU_JELLY, 6, ItemRegistry.RUPEE, 1),
             buy(ItemRegistry.HINOX_TOENAIL, 2, ItemRegistry.RUPEE_BLUE, 1),
             buy(ItemRegistry.HINOX_TOOTH, 2, ItemRegistry.RUPEE_BLUE, 1),
-            buy(ItemRegistry.HINOX_GUTS, 1, ItemRegistry.RUPEE_RED, 1)
+            buy(ItemRegistry.HINOX_GUTS, 1, ItemRegistry.RUPEE_RED, 1),
+            buy(ItemRegistry.ANCIENT_SCREW, 3, ItemRegistry.RUPEE_BLUE, 1),
+            buy(ItemRegistry.ANCIENT_SPRING, 3, ItemRegistry.RUPEE_BLUE, 1),
+            buy(ItemRegistry.ANCIENT_GEAR, 2, ItemRegistry.RUPEE_BLUE, 2),
+            buy(ItemRegistry.ANCIENT_CORE, 1, ItemRegistry.RUPEE_RED, 2)
         );
     }
 
@@ -55,6 +59,13 @@ public final class HyruleTrades {
                 ItemRegistry.MUSIC_DISC_GREAT_FAIRY_FOUNTAIN,
                 cost(ItemRegistry.RUPEE_RED, 2),
                 1
+            ),
+            sellCount(
+                ItemRegistry.ANCIENT_ARROW,
+                3,
+                cost(ItemRegistry.RUPEE_RED, 1),
+                Optional.of(cost(ItemRegistry.ANCIENT_GEAR, 1)),
+                4
             )
         );
     }
@@ -73,10 +84,20 @@ public final class HyruleTrades {
         Optional<ItemCost> secondPrice,
         int maxUses
     ) {
+        return sellCount(result, 1, price, secondPrice, maxUses);
+    }
+
+    private static VillagerTrades.ItemListing sellCount(
+        Supplier<Item> result,
+        int count,
+        ItemCost price,
+        Optional<ItemCost> secondPrice,
+        int maxUses
+    ) {
         return (trader, random) -> new MerchantOffer(
             price,
             secondPrice,
-            new ItemStack(result.get()),
+            new ItemStack(result.get(), count),
             maxUses,
             1,
             0.05F

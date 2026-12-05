@@ -1,6 +1,7 @@
 package net.bandit.hyrule_terrors.item.armor;
 
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
+import net.bandit.hyrule_terrors.registry.ItemRegistry;
 import net.minecraft.Util;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
@@ -130,5 +131,22 @@ public class ZeldaArmorMaterials {
         0.5F,
         0.0F,
         () -> Ingredient.of(Items.LEATHER)
+    );
+
+    public static final Holder<ArmorMaterial> ANCIENT_HORSE_ARMOR = ZeldaArmorMaterialsRegister.registerArmorMaterial(
+        HyruleTerrorsMod.MOD_ID,
+        "ancient_horse_armor",
+        Util.make(new EnumMap<ArmorItem.Type, Integer>(ArmorItem.Type.class), enumMap -> {
+            enumMap.put(ArmorItem.Type.BOOTS, 3);
+            enumMap.put(ArmorItem.Type.LEGGINGS, 6);
+            enumMap.put(ArmorItem.Type.CHESTPLATE, 8);
+            enumMap.put(ArmorItem.Type.HELMET, 3);
+            enumMap.put(ArmorItem.Type.BODY, 14);
+        }),
+        15,
+        SoundEvents.ARMOR_EQUIP_NETHERITE,
+        3.0F,
+        0.3F,
+        () -> Ingredient.of(ItemRegistry.ANCIENT_GEAR.get())
     );
 }

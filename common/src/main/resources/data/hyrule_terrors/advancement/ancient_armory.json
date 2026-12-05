@@ -1,0 +1,67 @@
+{
+  "display": {
+    "icon": {
+      "id": "hyrule_terrors:ancient_arrow"
+    },
+    "title": {
+      "translate": "advancements.hyrule_terrors.ancient_armory.title"
+    },
+    "description": {
+      "translate": "advancements.hyrule_terrors.ancient_armory.description"
+    },
+    "announce_to_chat": true,
+    "show_toast": true,
+    "frame": "goal"
+  },
+  "parent": "hyrule_terrors:guardian_slayer",
+  "criteria": {
+    "has_ancient_shield": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hyrule_terrors:ancient_shield"
+          }
+        ]
+      }
+    },
+    "has_ancient_arrow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hyrule_terrors:ancient_arrow"
+          }
+        ]
+      }
+    },
+    "has_ancient_bow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hyrule_terrors:ancient_bow"
+          }
+        ]
+      }
+    },
+    "has_ancient_horse_armor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "hyrule_terrors:ancient_horse_armor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_ancient_shield",
+      "has_ancient_arrow",
+      "has_ancient_bow",
+      "has_ancient_horse_armor"
+    ]
+  ]
+}
