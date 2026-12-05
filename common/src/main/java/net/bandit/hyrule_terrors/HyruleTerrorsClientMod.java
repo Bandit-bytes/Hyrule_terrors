@@ -7,6 +7,7 @@ import net.bandit.hyrule_terrors.block.client.CookingPotRenderer;
 import net.bandit.hyrule_terrors.bloodmoon.BloodMoonClientState;
 import net.bandit.hyrule_terrors.entity.client.renderer.*;
 import net.bandit.hyrule_terrors.fairy.GreatFairyMusicController;
+import net.bandit.hyrule_terrors.horse.AncientHorseClient;
 import net.bandit.hyrule_terrors.item.armor.client.renderer.*;
 import net.bandit.hyrule_terrors.item.weapon.client.renderer.BokoblinArmRenderer;
 import net.bandit.hyrule_terrors.item.weapon.client.renderer.SpikedMoblinClubRenderer;
@@ -31,6 +32,7 @@ public class HyruleTerrorsClientMod {
         TooltipHelper.setShiftSupplier(Screen::hasShiftDown);
         BloodMoonClientState.initClient();
         GreatFairyMusicController.initClient();
+        AncientHorseClient.initClient();
     }
 
     /** Entity renderers shared by both loaders; each loader passes its own registration callback. */
@@ -43,6 +45,9 @@ public class HyruleTerrorsClientMod {
         sink.register(EntityRegistry.LIZALFOS.get(), LizalfosRenderer::new);
         sink.register(EntityRegistry.STALMOBLIN.get(), StalmoblinRenderer::new);
         sink.register(EntityRegistry.HINOX.get(), HinoxRenderer::new);
+        sink.register(EntityRegistry.GUARDIAN_STALKER.get(), GuardianStalkerRenderer::new);
+        sink.register(EntityRegistry.GUARDIAN_LASER.get(), GuardianLaserRenderer::new);
+        sink.register(EntityRegistry.ANCIENT_ARROW.get(), AncientArrowRenderer::new);
         sink.register(EntityRegistry.HINOX_BOULDER.get(), ctx -> new ThrownItemRenderer<>(ctx, 2.2F, true));
         sink.register(EntityRegistry.FAIRY.get(), FairyRenderer::new);
         sink.register(EntityRegistry.KEESE.get(), KeeseRenderer::new);
@@ -132,6 +137,30 @@ public class HyruleTerrorsClientMod {
         ItemPropertiesRegistry.register(
             ItemRegistry.HYLIAN_SHIELD.get(),
             new ResourceLocation("blocking"),
+            (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack
+                ? 1.0F
+                : 0.0F
+        );
+        ItemPropertiesRegistry.register(
+            ItemRegistry.ANCIENT_SHIELD.get(),
+            new ResourceLocation("blocking"),
+            (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack
+                ? 1.0F
+                : 0.0F
+        );
+        ItemPropertiesRegistry.register(
+            ItemRegistry.ANCIENT_BOW.get(),
+            new ResourceLocation("pull"),
+            (stack, level, entity, seed) -> {
+                if (entity == null || entity.getUseItem() != stack) {
+                    return 0.0F;
+                }
+                return (stack.getUseDuration() - entity.getUseItemRemainingTicks()) / 20.0F;
+            }
+        );
+        ItemPropertiesRegistry.register(
+            ItemRegistry.ANCIENT_BOW.get(),
+            new ResourceLocation("pulling"),
             (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack
                 ? 1.0F
                 : 0.0F

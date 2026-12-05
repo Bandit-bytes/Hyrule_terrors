@@ -161,6 +161,16 @@ public class ItemRegistry {
         )
     );
 
+    public static final RegistrySupplier<Item> GUARDIAN_STALKER_SPAWN_EGG = ITEMS.register(
+        "guardian_stalker_spawn_egg",
+        () -> new ArchitecturySpawnEggItem(
+            EntityRegistry.GUARDIAN_STALKER,
+            0x3E3B3E,
+            0xFF288C,
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.EPIC)
+        )
+    );
+
     // Items
 
     public static final RegistrySupplier<Item> BOKOBLIN_FANG = ITEMS.register(
@@ -236,6 +246,39 @@ public class ItemRegistry {
         () -> new HinoxPartItem(
             new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.EPIC),
             "hinox_guts"
+        )
+    );
+
+    // Ancient Sheikah Parts
+    public static final RegistrySupplier<Item> ANCIENT_SCREW = ITEMS.register(
+        "ancient_screw",
+        () -> new AncientPartItem(
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.UNCOMMON),
+            "ancient_screw"
+        )
+    );
+
+    public static final RegistrySupplier<Item> ANCIENT_SPRING = ITEMS.register(
+        "ancient_spring",
+        () -> new AncientPartItem(
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.UNCOMMON),
+            "ancient_spring"
+        )
+    );
+
+    public static final RegistrySupplier<Item> ANCIENT_GEAR = ITEMS.register(
+        "ancient_gear",
+        () -> new AncientPartItem(
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.RARE),
+            "ancient_gear"
+        )
+    );
+
+    public static final RegistrySupplier<Item> ANCIENT_CORE = ITEMS.register(
+        "ancient_core",
+        () -> new AncientPartItem(
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.EPIC),
+            "ancient_core"
         )
     );
 
@@ -765,6 +808,34 @@ public class ItemRegistry {
         "hylian_shield",
         () -> new HylianShieldItem(
             new Item.Properties().durability(1936).arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.EPIC)
+        )
+    );
+
+    public static final RegistrySupplier<Item> ANCIENT_SHIELD = ITEMS.register(
+        "ancient_shield",
+        () -> new AncientShieldItem(
+            new Item.Properties().durability(720).arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.EPIC)
+        )
+    );
+
+    public static final RegistrySupplier<Item> ANCIENT_BOW = ITEMS.register(
+        "ancient_bow",
+        () -> new AncientBowItem(
+            new Item.Properties().durability(1200).arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.EPIC)
+        )
+    );
+
+    public static final RegistrySupplier<Item> ANCIENT_ARROW = ITEMS.register(
+        "ancient_arrow",
+        () -> new AncientArrowItem(
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.RARE)
+        )
+    );
+
+    public static final RegistrySupplier<Item> ANCIENT_HORSE_ARMOR = ITEMS.register(
+        "ancient_horse_armor",
+        () -> new AncientHorseArmorItem(
+            new Item.Properties().stacksTo(1).arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.EPIC)
         )
     );
 

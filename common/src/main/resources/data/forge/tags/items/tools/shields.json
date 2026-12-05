@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "hyrule_terrors:hylian_shield"
+    "hyrule_terrors:hylian_shield",
+    "hyrule_terrors:ancient_shield"
   ]
 }

@@ -54,5 +54,47 @@
     "sounds": [
       "hyrule_terrors:block/cooking_dubious"
     ]
+  },
+  "entity.guardian_stalker.awaken": {
+    "subtitle": "subtitles.hyrule_terrors.guardian_awaken",
+    "sounds": [
+      "hyrule_terrors:entity/guardian_awaken"
+    ]
+  },
+  "entity.guardian_stalker.lock": {
+    "subtitle": "subtitles.hyrule_terrors.guardian_lock",
+    "sounds": [
+      "hyrule_terrors:entity/guardian_lock"
+    ]
+  },
+  "entity.guardian_stalker.laser": {
+    "subtitle": "subtitles.hyrule_terrors.guardian_laser",
+    "sounds": [
+      "hyrule_terrors:entity/guardian_laser"
+    ]
+  },
+  "entity.guardian_stalker.parry": {
+    "subtitle": "subtitles.hyrule_terrors.guardian_parry",
+    "sounds": [
+      "hyrule_terrors:entity/guardian_parry"
+    ]
+  },
+  "entity.guardian_stalker.leg_break": {
+    "subtitle": "subtitles.hyrule_terrors.guardian_leg_break",
+    "sounds": [
+      "hyrule_terrors:entity/guardian_leg_break"
+    ]
+  },
+  "entity.ancient_arrow.hit": {
+    "subtitle": "subtitles.hyrule_terrors.ancient_arrow_hit",
+    "sounds": [
+      "hyrule_terrors:entity/ancient_arrow_hit"
+    ]
+  },
+  "item.ancient_whistle.call": {
+    "subtitle": "subtitles.hyrule_terrors.ancient_whistle",
+    "sounds": [
+      "hyrule_terrors:item/ancient_whistle"
+    ]
   }
 }

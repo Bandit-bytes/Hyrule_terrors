@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.7.0 - Guardian Stalker & Ancient Armory Update
+
+### New
+- **Guardian Stalker Boss & Ancient Guardian Ruins**: a towering 6.5-block six-legged Sheikah war machine that generates dormant inside newly added **Ancient Guardian Ruins** (plains, sunflower plains, meadows, and savannas) with ruin loot chests. Awakens when approached or struck, tracks targets with an independent 360° rotating head/eye turret, and fires a two-stage plasma laser (targeting lock-on beam followed by an explosive laser bolt).
+  - **Perfect Shield Parry**: raising a shield right before impact reflects the Guardian's laser straight back into its eye with zero durability loss (3 reflected shots defeat it; Hylian Shield grants a wider parry window).
+  - **6 Severable Legs & Eye Stun**: damage each spider leg individually to sever it with sparks, stagger the Guardian, pop out bonus Ancient Parts, and immobilize it once all 6 legs are gone. Shooting its glowing eye stuns it — or vaporizes it instantly with an Ancient Arrow.
+  - **Blood Moon Resurrection & Custom Audio**: defeated ruin Guardians respawn dormant during Blood Moons; includes custom awakening, targeting, laser firing, parry reflection, leg break, Ancient Arrow discharge, and horse whistle audio.
+- **Ancient Parts & Wandering Trader Integration**: **Ancient Screw**, **Ancient Spring**, **Ancient Gear**, and **Ancient Core** drop from Guardian Stalkers, severed legs, and ruin chests, power all Ancient crafting and repairs, and trade with Wandering Traders for Rupees and Ancient Arrows.
+- **3D Ancient Shield**: zero-mixel Sheikah hard-light shield crafted from Ancient Parts (repaired with Ancient Gears). Automatically reflects Guardian lasers straight back into the Guardian's eye while raised (zero durability on a timed Perfect Parry).
+- **3D Ancient Bow & Reworked Ancient Arrows**: sculpted compound recurve Sheikah bow with a smooth electric-blue hard-light bowstring and 3 draw stages (+35% base damage, faster flatter trajectory, pinpoint accuracy, full bow enchantment support, repaired with Ancient Gears), paired with high-velocity **Ancient Arrows** that instantly vaporize Guardian Stalkers on a direct eye hit.
+- **Ancient Horse Armor (Ancient Bridle & Ancient Saddle)**: `+14` Armor barding with 3D carved brow horn and mane crests, fullbright glowing cyan neck cores and fiery-orange saddle runes, `+22%` mounted speed, `+18%` jump strength, `+0.5` step height, and fall resilience. Mount your Ancient-armored steed to attune it, then press the configurable whistle keybind (default `H`, rebindable under *Options → Controls → Key Binds → Hyrule Terrors*) to play the whistle call and warp your horse right beside you from anywhere (even unloaded chunks or across dimensions).
+- **3 new advancements**: *Calamity Scrapper*, *Right Back At You*, and *Akkala Tech Lab*, plus full **Guardian Stalker** Cloth Config options and English/Simplified Chinese translations.
+
 ## 2.6.0 - Sheikah Stealth & Cooking Update
 
 ### New

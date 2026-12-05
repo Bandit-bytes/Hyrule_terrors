@@ -218,6 +218,70 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(max = 100)
     public int hinoxSpawnWeight = 0;
 
+    // Guardian Stalker
+    @ConfigEntry.Category("guardian")
+    @ConfigEntry.Gui.NoTooltip
+    @ConfigEntry.BoundedDiscrete(min = 40, max = 1000)
+    public int guardianHealth = 360;
+
+    @ConfigEntry.Category("guardian")
+    @ConfigEntry.Gui.NoTooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 30)
+    public int guardianArmor = 14;
+
+    @ConfigEntry.Category("guardian")
+    @ConfigEntry.Gui.NoTooltip
+    public double guardianMovementSpeed = 0.34;
+
+    @ConfigEntry.Category("guardian")
+    @ConfigEntry.Gui.Tooltip
+    public float guardianLegHealth = 36.0f;
+
+    @ConfigEntry.Category("guardian")
+    @ConfigEntry.Gui.Tooltip
+    public float guardianLaserDamage = 28.0f;
+
+    @ConfigEntry.Category("guardian")
+    @ConfigEntry.Gui.Tooltip
+    public float guardianLaserSpeed = 2.70f;
+
+    @ConfigEntry.Category("guardian")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 10, max = 200)
+    public int guardianLockOnTicks = 22;
+
+    @ConfigEntry.Category("guardian")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 10, max = 200)
+    public int guardianLaserCooldownTicks = 22;
+
+    @ConfigEntry.Category("guardian")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 2, max = 30)
+    public int guardianPerfectParryWindowTicks = 8;
+
+    @ConfigEntry.Category("guardian")
+    @ConfigEntry.Gui.Tooltip
+    public boolean guardianLaserBlockDamage = false;
+
+    @ConfigEntry.Category("guardian")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 500)
+    public int guardianXpReward = 120;
+
+    @ConfigEntry.Category("guardian")
+    @ConfigEntry.Gui.Tooltip
+    public boolean guardianShowBossBar = true;
+
+    @ConfigEntry.Category("guardian")
+    @ConfigEntry.Gui.Tooltip
+    public boolean guardianSpawnsDormant = true;
+
+    @ConfigEntry.Category("guardian")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(max = 100)
+    public int guardianSpawnWeight = 0;
+
     // Master Sword
     @ConfigEntry.Category("master_sword")
     @ConfigEntry.Gui.Tooltip
@@ -305,6 +369,10 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.Category("blood_moon")
     @ConfigEntry.Gui.Tooltip
     public boolean bloodMoonRespawnHinox = true;
+
+    @ConfigEntry.Category("blood_moon")
+    @ConfigEntry.Gui.Tooltip
+    public boolean bloodMoonRespawnGuardians = true;
 
     @ConfigEntry.Category("blood_moon")
     @ConfigEntry.Gui.Tooltip

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GCG",
+    "SPS",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "hyrule_terrors:ancient_gear"
+    },
+    "C": {
+      "item": "hyrule_terrors:ancient_core"
+    },
+    "S": {
+      "item": "hyrule_terrors:ancient_spring"
+    },
+    "P": {
+      "item": "hyrule_terrors:steel"
+    }
+  },
+  "result": {
+    "item": "hyrule_terrors:ancient_shield",
+    "count": 1
+  }
+}

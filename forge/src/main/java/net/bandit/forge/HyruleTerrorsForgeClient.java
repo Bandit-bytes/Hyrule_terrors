@@ -4,12 +4,14 @@ import me.shedaniel.autoconfig.AutoConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsClientMod;
 import net.bandit.hyrule_terrors.HyruleTerrorsConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
+import net.bandit.hyrule_terrors.horse.AncientHorseClient;
 import net.bandit.hyrule_terrors.registry.BlockRegistry;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -42,5 +44,10 @@ public final class HyruleTerrorsForgeClient {
         HyruleTerrorsClientMod.registerEntityRenderers(event::registerEntityRenderer);
         HyruleTerrorsClientMod.registerBlockEntityRenderers(event::registerBlockEntityRenderer);
         HyruleTerrorsClientMod.initClientAzRenders();
+    }
+
+    @SubscribeEvent
+    public static void registerKeyMappings(final RegisterKeyMappingsEvent event) {
+        event.register(AncientHorseClient.SUMMON_KEY);
     }
 }

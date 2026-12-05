@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "hyrule_terrors:guardian_ruins",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 44,
+    "separation": 18,
+    "frequency": 0.45,
+    "salt": 617429803
+  }
+}

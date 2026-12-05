@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GCG",
+    "PSP",
+    "W W"
+  ],
+  "key": {
+    "C": {
+      "item": "hyrule_terrors:ancient_core"
+    },
+    "G": {
+      "item": "hyrule_terrors:ancient_gear"
+    },
+    "P": {
+      "item": "hyrule_terrors:ancient_spring"
+    },
+    "S": {
+      "item": "hyrule_terrors:steel"
+    },
+    "W": {
+      "item": "hyrule_terrors:ancient_screw"
+    }
+  },
+  "result": {
+    "item": "hyrule_terrors:ancient_horse_armor",
+    "count": 1
+  }
+}
