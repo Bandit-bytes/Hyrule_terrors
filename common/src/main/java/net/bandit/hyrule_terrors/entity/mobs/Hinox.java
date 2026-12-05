@@ -5,6 +5,7 @@ import net.bandit.hyrule_terrors.HyruleTerrorsMod;
 import net.bandit.hyrule_terrors.entity.ai.TerrorTargeting;
 import net.bandit.hyrule_terrors.entity.projectile.HinoxBoulder;
 import net.bandit.hyrule_terrors.helper.HinoxAnimationDispatcher;
+import net.bandit.hyrule_terrors.item.armor.sets.StealthArmorItem;
 import net.bandit.hyrule_terrors.registry.ItemRegistry;
 import net.bandit.hyrule_terrors.registry.SoundRegistry;
 import net.minecraft.ChatFormatting;
@@ -416,7 +417,7 @@ public class Hinox extends Monster {
         if (hand != InteractionHand.MAIN_HAND || !this.isHinoxSleeping() || !this.isAlive()) {
             return super.mobInteract(player, hand);
         }
-        boolean sneaky = player.isCrouching() || player.hasEffect(MobEffects.INVISIBILITY);
+        boolean sneaky = player.isCrouching() || StealthArmorItem.isSilenced(player);
         if (!sneaky || !player.getItemInHand(hand).isEmpty()) {
             return super.mobInteract(player, hand);
         }
@@ -445,8 +446,8 @@ public class Hinox extends Monster {
                             .withStyle(ChatFormatting.YELLOW),
                         true
                     );
-                    // Small chance to stir him awake unless concealed by a Sneaky Elixir!
-                    if (!player.hasEffect(MobEffects.INVISIBILITY) && this.random.nextFloat() < 0.30F) {
+                    // Small chance to stir him awake unless concealed by a Sneaky Elixir or full Sheikah Stealth armor!
+                    if (!StealthArmorItem.isSilenced(player) && this.random.nextFloat() < 0.30F) {
                         wakeUp(player);
                     }
                     return InteractionResult.SUCCESS;
@@ -701,8 +702,8 @@ public class Hinox extends Monster {
                 );
             for (Player player : players) {
                 double distSq = this.distanceToSqr(player);
-                boolean invisible = player.hasEffect(MobEffects.INVISIBILITY);
-                if (!invisible && ((!player.isCrouching() && distSq <= 7.5D * 7.5D) || distSq <= 2.3D * 2.3D)) {
+                boolean silent = StealthArmorItem.isSilenced(player);
+                if (!silent && ((!player.isCrouching() && distSq <= 7.5D * 7.5D) || distSq <= 2.3D * 2.3D)) {
                     wakeUp(player);
                     break;
                 }

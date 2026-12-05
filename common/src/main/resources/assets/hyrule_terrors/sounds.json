@@ -36,5 +36,23 @@
         "stream": true
       }
     ]
+  },
+  "block.cooking_pot.jingle": {
+    "subtitle": "subtitles.hyrule_terrors.cooking_jingle",
+    "sounds": [
+      "hyrule_terrors:block/cooking_jingle"
+    ]
+  },
+  "block.cooking_pot.success": {
+    "subtitle": "subtitles.hyrule_terrors.cooking_success",
+    "sounds": [
+      "hyrule_terrors:block/cooking_success"
+    ]
+  },
+  "block.cooking_pot.dubious": {
+    "subtitle": "subtitles.hyrule_terrors.cooking_dubious",
+    "sounds": [
+      "hyrule_terrors:block/cooking_dubious"
+    ]
   }
 }

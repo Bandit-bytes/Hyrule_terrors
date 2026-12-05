@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.6.0 - Sheikah Stealth & Cooking Update
+
+### New
+- **Sheikah Stealth Armor Set** (*Stealth Mask*, *Stealth Chest Guard*, *Stealth Tights*, *Stealth Boots*): lightweight shinobi armor with glowing cyan Sheikah Eye accents, fully enchantable and upgradeable up to `★★★★` at a Great Fairy Fountain. Wearing the full set grants **Shadow Step** — **Night Speed Up** (Speed II after sunset, plus nimble Speed I while crouching during the day) and **silent footsteps** so you can walk right up to shy Fairies and sleeping Hinoxes (and pilfer Hinox necklace weapons with zero chance to stir them awake).
+- **BotW Cooking Pot**: craftable cast-iron pot hung over a cozy stone-ring campfire. Right-click to toss in **1–5 ingredients** (fruits, meats, seafood, mushrooms, Golden Apples, Chuchu Jellies, Hinox/monster parts, or Bottled Fairies), watch them bounce and swirl with steam, note particles, and custom cooking chimes, and collect hot 3D cooked dishes. Larger batches yield bonus servings (3–4 items = 2×, 5 items = 3×), and meals cooked during a **Blood Moon** always trigger a **Critical Cook** for extra output (configurable).
+- **9 3D BotW Cooked Foods**: every dish renders as a full 3D model in-hand, in the inventory, and on the ground — **Simmered Fruit**, **Meat Skewer**, **Seafood Skewer**, **Mushroom Skewer**, **Hearty Simmered Fruit**, **Mighty Meat Skewer**, **Tough Meat & Mushroom Skewer**, **Fairy Tonic**, and **Dubious Food**.
+- **Recipe Viewer Integration**: optional built-in **JEI** support on Forge and **EMI** support on Fabric for the Hyrule Cooking Pot (with animated cooking timer, flame, workstation catalyst, and ingredient group cycling).
+- **2 new advancements**: *Shadow of Kakariko* (collect the full Sheikah Stealth Set) and *Wilderness Chef* (cook a hot meal in a Cooking Pot), plus English and Simplified Chinese translations.
+
 ## 2.5.0 - Hinox & Great Fairy Update
 
 ### New

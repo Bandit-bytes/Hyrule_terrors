@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "hyrule_terrors:stealth_helmet"
+    },
+    "title": {
+      "translate": "advancements.hyrule_terrors.sheikah_stealth.title"
+    },
+    "description": {
+      "translate": "advancements.hyrule_terrors.sheikah_stealth.description"
+    },
+    "announce_to_chat": true,
+    "show_toast": true,
+    "frame": "goal"
+  },
+  "parent": "hyrule_terrors:hyrule_terrors",
+  "criteria": {
+    "full_stealth_set": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          { "items": ["hyrule_terrors:stealth_helmet"] },
+          { "items": ["hyrule_terrors:stealth_chestplate"] },
+          { "items": ["hyrule_terrors:stealth_leggings"] },
+          { "items": ["hyrule_terrors:stealth_boots"] }
+        ]
+      }
+    }
+  }
+}

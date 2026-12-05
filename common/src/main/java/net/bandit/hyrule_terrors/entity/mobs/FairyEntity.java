@@ -3,6 +3,7 @@ package net.bandit.hyrule_terrors.entity.mobs;
 import net.bandit.hyrule_terrors.HyruleTerrorsConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
 import net.bandit.hyrule_terrors.helper.FairyAnimationDispatcher;
+import net.bandit.hyrule_terrors.item.armor.sets.StealthArmorItem;
 import net.bandit.hyrule_terrors.registry.SoundRegistry;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.BlockPos;
@@ -209,7 +210,7 @@ public class FairyEntity extends PathfinderMob {
                     if (!(e instanceof Player p) || !p.isAlive() || p.isCreative() || p.isSpectator()) {
                         return false;
                     }
-                    return !p.isCrouching() && !p.hasEffect(MobEffects.INVISIBILITY);
+                    return !p.isCrouching() && !StealthArmorItem.isSilenced(p);
                 });
             if (noisy != null) {
                 Vec3 away = this.position().subtract(noisy.position());

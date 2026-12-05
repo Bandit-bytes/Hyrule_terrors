@@ -77,6 +77,17 @@ public enum ZeldaArmorMaterials implements ArmorMaterial {
         3.5F,
         0.6F,
         () -> Ingredient.of(Items.DIAMOND)
+    ),
+
+    STEALTH_ARMOR(
+        "stealth_armor",
+        26,
+        new int[] { 2, 4, 5, 2 },
+        16,
+        SoundEvents.ARMOR_EQUIP_LEATHER,
+        0.5F,
+        0.0F,
+        () -> Ingredient.of(Items.LEATHER)
     );
 
     /** Vanilla base durability per slot (BOOTS, LEGGINGS, CHESTPLATE, HELMET). */

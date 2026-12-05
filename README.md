@@ -21,7 +21,8 @@
 
 Hyrule Terrors brings the wilds of Hyrule into your world. Bokoblin camps dot the plains, Stalmoblins rise after dark,
 Chuchus take on the elements around them, Keese swarm the caves, towering Hinoxes snore in hidden clearings, Blood Moons
-stain the Overworld sky crimson, and Great Fairy Fountains shelter glowing fairies and ancient armor blessings.
+stain the Overworld sky crimson, Great Fairy Fountains shelter glowing fairies and ancient armor blessings, and cozy
+BotW Cooking Pots let you simmer 3D Hyrule meals over an open campfire.
 
 > This is the **1.20.1** version (Fabric & Forge), on the `1.20.1` branch. The 1.21.1 version (Fabric & NeoForge) is
 > on [`master`](https://github.com/Bandit-bytes/Hyrule_terrors/tree/master). Both get the same content.
@@ -67,6 +68,25 @@ Every set has a full-set bonus and can be upgraded from `★` up to `★★★�
 | Knight | Resistance, plus extra Knight's Claymore damage |
 | Evil Spirit | Strength II and Night Vision |
 | Phantom | Strength and Resistance |
+| Sheikah Stealth | **Shadow Step**: Night Speed Up (Speed II after sunset), nimble crouching, and silent approach around Fairies and sleeping Hinoxes (including silent necklace steals) |
+
+## Cooking Pot & 3D BotW Meals
+
+Craft a cast-iron **Cooking Pot** (Iron Ingots + Campfire + Cobblestone), place it down, and right-click to toss in **1–5 ingredients** (fruits, meats, fish, mushrooms, Golden Apples, Chuchu Jellies, Hinox/monster parts, or Bottled Fairies). Cooking begins automatically on the 5th ingredient, after a short pause, or immediately on **Sneak + Right-Click** — bouncing, simmering, and popping out hot **3D cooked dishes**!
+
+- **Batch Bonus & Blood Moon Critical Cooks**: tossing 3–4 ingredients yields 2× servings, 5 ingredients yields 3×, and cooking during a **Blood Moon** guarantees a **Critical Cook** for bonus output.
+
+| Dish | Ingredients | Effects |
+|---|---|---|
+| **Simmered Fruit** | Apples, berries, melons, veggies | High hunger + restores +2 hearts immediately |
+| **Meat Skewer** | Beef, pork, mutton, chicken, rabbit | High hunger/saturation + restores +2.5 hearts |
+| **Seafood Skewer** | Salmon, cod, tropical fish, kelp | Restores +2 hearts + Dolphin's Grace & Water Breathing |
+| **Mushroom Skewer** | Red/brown mushrooms or Nether fungi | Restores +1.5 hearts + Speed & Night Vision |
+| **Hearty Simmered Fruit** | Golden Apple/Carrot, Glistering Melon, or Hinox Guts + food | Full heal + Absorption III (+6 extra hearts) |
+| **Mighty Meat Skewer** | Red Chuchu Jelly, Lizalfos Tail, Hinox Tooth, or Blaze Powder + food | Restores +2 hearts + Strength II |
+| **Tough Meat & Mushroom Skewer** | White Chuchu Jelly, Hinox Toenail, or Iron Nugget + food | Restores +2 hearts + Resistance II |
+| **Fairy Tonic** | Any Bottled Fairy (returns empty Glass Bottle) | Restores +7 hearts + Regeneration II & Absorption |
+| **Dubious Food** | Monster parts or inedible junk | Classic censored gag meal (+0.5 heart) |
 
 ## Elixirs & Rupees
 
@@ -102,7 +122,7 @@ Hyrule Terrors must be installed on **both the client and the server**.
 ## Configuration
 
 Mob health, damage, movement speed and spawn weights, plus Hinox, Blood Moon, Great Fairy Fountain, Catchable Fairies,
-Master Sword, and legendary chest loot options, can all be changed in `config/hyrule_terrors.json5` or in-game (Mod Menu
+Cooking Pot, Master Sword, and legendary chest loot options, can all be changed in `config/hyrule_terrors.json5` or in-game (Mod Menu
 on Fabric, the Mods screen on Forge).
 
 Biome spawns are data-driven through biome tags (`data/hyrule_terrors/tags/worldgen/biome/*_spawn_in.json`), and the
@@ -110,6 +130,7 @@ Master Sword's "evil" list is the `hyrule_terrors:evil_mobs` entity tag, so modp
 
 ## Compatibility
 
+- **JEI (Forge)** & **EMI (Fabric)**: optional built-in recipe viewer support for the Hyrule Cooking Pot (workstation catalyst, animated cooking timer, cycling ingredient groups, and Blood Moon tips).
 - **Better Combat**: weapon attribute files are included, so Hyrule weapons get proper swing animations and reach.
 
 ## Building from source

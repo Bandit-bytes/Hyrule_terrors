@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "hyrule_terrors:cooking_pot"
+    },
+    "title": {
+      "translate": "advancements.hyrule_terrors.wilderness_chef.title"
+    },
+    "description": {
+      "translate": "advancements.hyrule_terrors.wilderness_chef.description"
+    },
+    "announce_to_chat": true,
+    "show_toast": true,
+    "frame": "task"
+  },
+  "parent": "hyrule_terrors:hyrule_terrors",
+  "criteria": {
+    "cooked_meal": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
