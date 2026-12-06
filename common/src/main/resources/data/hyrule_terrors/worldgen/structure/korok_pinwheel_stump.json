@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:jigsaw",
+  "type": "hyrule_terrors:dry_jigsaw",
   "liquid_settings": "ignore_waterlogging",
   "biomes": "#hyrule_terrors:korok_spawn_in",
   "step": "surface_structures",
