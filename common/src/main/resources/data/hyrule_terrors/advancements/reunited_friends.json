@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "hyrule_terrors:korok_backpack_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.hyrule_terrors.reunited_friends.title"
+    },
+    "description": {
+      "translate": "advancements.hyrule_terrors.reunited_friends.description"
+    },
+    "announce_to_chat": true,
+    "show_toast": true,
+    "frame": "goal"
+  },
+  "parent": "hyrule_terrors:yahaha",
+  "criteria": {
+    "reunited": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

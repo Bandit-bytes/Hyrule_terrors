@@ -7,8 +7,15 @@ import net.bandit.hyrule_terrors.block.BokoblinHeadBlock;
 import net.bandit.hyrule_terrors.block.BokoblinWallHeadBlock;
 import net.bandit.hyrule_terrors.block.CookingPotBlock;
 import net.bandit.hyrule_terrors.block.GreatFairyFountainBlock;
+import net.bandit.hyrule_terrors.block.HestusGiftBlock;
+import net.bandit.hyrule_terrors.block.KorokCampMarkerBlock;
+import net.bandit.hyrule_terrors.block.KorokFlowerBudBlock;
+import net.bandit.hyrule_terrors.block.KorokLeafPileBlock;
+import net.bandit.hyrule_terrors.block.KorokPinwheelStumpBlock;
 import net.bandit.hyrule_terrors.block.entity.CookingPotBlockEntity;
 import net.bandit.hyrule_terrors.block.entity.GreatFairyFountainBlockEntity;
+import net.bandit.hyrule_terrors.block.entity.HestusGiftBlockEntity;
+import net.bandit.hyrule_terrors.block.entity.KorokCampMarkerBlockEntity;
 import net.bandit.hyrule_terrors.item.item.BokoblinHeadItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
@@ -107,6 +114,120 @@ public class BlockRegistry {
         BLOCK_ENTITIES.register(
             "cooking_pot",
             () -> BlockEntityType.Builder.of(CookingPotBlockEntity::new, COOKING_POT.get()).build(null)
+        );
+
+    public static final RegistrySupplier<Block> HESTUS_GIFT = BLOCKS.register(
+        "hestus_gift",
+        () -> new HestusGiftBlock(
+            BlockBehaviour.Properties.of()
+                .strength(1.5F, 6.0F)
+                .sound(SoundType.AMETHYST)
+                .lightLevel(state -> 6)
+                .noOcclusion()
+        )
+    );
+
+    public static final RegistrySupplier<Item> HESTUS_GIFT_ITEM = ITEMS.register(
+        "hestus_gift",
+        () -> new BlockItem(
+            HESTUS_GIFT.get(),
+            new Item.Properties()
+                .stacksTo(1)
+                .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+                .rarity(Rarity.EPIC)
+        )
+    );
+
+    public static final RegistrySupplier<BlockEntityType<HestusGiftBlockEntity>> HESTUS_GIFT_BE =
+        BLOCK_ENTITIES.register(
+            "hestus_gift",
+            () -> BlockEntityType.Builder.of(HestusGiftBlockEntity::new, HESTUS_GIFT.get()).build(null)
+        );
+
+    public static final RegistrySupplier<Block> KOROK_LEAF_PILE = BLOCKS.register(
+        "korok_leaf_pile",
+        () -> new KorokLeafPileBlock(
+            BlockBehaviour.Properties.of()
+                .strength(0.2F)
+                .sound(SoundType.AZALEA_LEAVES)
+                .noOcclusion()
+        )
+    );
+
+    public static final RegistrySupplier<Item> KOROK_LEAF_PILE_ITEM = ITEMS.register(
+        "korok_leaf_pile",
+        () -> new BlockItem(
+            KOROK_LEAF_PILE.get(),
+            new Item.Properties()
+                .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+                .rarity(Rarity.UNCOMMON)
+        )
+    );
+
+    public static final RegistrySupplier<Block> KOROK_FLOWER_BUD = BLOCKS.register(
+        "korok_flower_bud",
+        () -> new KorokFlowerBudBlock(
+            BlockBehaviour.Properties.of()
+                .instabreak()
+                .noCollission()
+                .sound(SoundType.GRASS)
+                .lightLevel(state -> 5)
+                .noOcclusion()
+        )
+    );
+
+    public static final RegistrySupplier<Item> KOROK_FLOWER_BUD_ITEM = ITEMS.register(
+        "korok_flower_bud",
+        () -> new BlockItem(
+            KOROK_FLOWER_BUD.get(),
+            new Item.Properties()
+                .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+                .rarity(Rarity.UNCOMMON)
+        )
+    );
+
+    public static final RegistrySupplier<Block> KOROK_PINWHEEL_STUMP = BLOCKS.register(
+        "korok_pinwheel_stump",
+        () -> new KorokPinwheelStumpBlock(
+            BlockBehaviour.Properties.of()
+                .strength(1.5F, 3.0F)
+                .sound(SoundType.WOOD)
+                .noOcclusion()
+        )
+    );
+
+    public static final RegistrySupplier<Item> KOROK_PINWHEEL_STUMP_ITEM = ITEMS.register(
+        "korok_pinwheel_stump",
+        () -> new BlockItem(
+            KOROK_PINWHEEL_STUMP.get(),
+            new Item.Properties()
+                .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+                .rarity(Rarity.UNCOMMON)
+        )
+    );
+
+    public static final RegistrySupplier<Block> KOROK_CAMP_MARKER = BLOCKS.register(
+        "korok_camp_marker",
+        () -> new KorokCampMarkerBlock(
+            BlockBehaviour.Properties.of()
+                .strength(2.0F, 4.0F)
+                .sound(SoundType.WOOD)
+                .noOcclusion()
+        )
+    );
+
+    public static final RegistrySupplier<Item> KOROK_CAMP_MARKER_ITEM = ITEMS.register(
+        "korok_camp_marker",
+        () -> new BlockItem(
+            KOROK_CAMP_MARKER.get(),
+            new Item.Properties()
+        )
+    );
+
+    public static final RegistrySupplier<BlockEntityType<KorokCampMarkerBlockEntity>> KOROK_CAMP_MARKER_BE =
+        BLOCK_ENTITIES.register(
+            "korok_camp_marker",
+            () -> BlockEntityType.Builder.of(KorokCampMarkerBlockEntity::new, KOROK_CAMP_MARKER.get()).build(null)
         );
 
     public static void register() {

@@ -24,5 +24,9 @@ public final class hyrule_terrorsHyruleTerrorsModFabricClient implements ClientM
         BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.BOKOBLIN_WALL_HEAD.get(), RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.GREAT_FAIRY_FOUNTAIN.get(), RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.COOKING_POT.get(), RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.KOROK_LEAF_PILE.get(), RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.KOROK_FLOWER_BUD.get(), RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.KOROK_PINWHEEL_STUMP.get(), RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(BlockRegistry.KOROK_CAMP_MARKER.get(), RenderType.cutout());
     }
 }

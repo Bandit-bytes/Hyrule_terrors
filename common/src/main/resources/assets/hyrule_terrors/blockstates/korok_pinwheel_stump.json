@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "solved=false": {
+      "model": "hyrule_terrors:block/korok_pinwheel_stump"
+    },
+    "solved=true": {
+      "model": "hyrule_terrors:block/korok_camp_marker"
+    }
+  }
+}

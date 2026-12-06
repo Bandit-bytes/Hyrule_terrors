@@ -2,8 +2,10 @@ package net.bandit.hyrule_terrors;
 
 import dev.architectury.event.EventResult;
 import dev.architectury.event.events.common.EntityEvent;
+import dev.architectury.event.events.common.InteractionEvent;
 import dev.architectury.event.events.common.LootEvent;
 import dev.architectury.event.events.common.TickEvent;
+import net.bandit.hyrule_terrors.entity.mobs.KorokEntity;
 import net.bandit.hyrule_terrors.item.item.BottledFairyItem;
 import net.bandit.hyrule_terrors.item.item.HylianShieldItem;
 import net.bandit.hyrule_terrors.item.item.MasterSword;
@@ -30,6 +32,12 @@ public final class HyruleTerrorsEvents {
         EntityEvent.LIVING_HURT.register(HyruleTerrorsEvents::onLivingHurt);
         EntityEvent.LIVING_DEATH.register(HyruleTerrorsEvents::onLivingDeath);
         LootEvent.MODIFY_LOOT_TABLE.register(HyruleTerrorsEvents::onModifyLootTable);
+        InteractionEvent.RIGHT_CLICK_BLOCK.register((player, hand, pos, face) -> {
+            if (hand == net.minecraft.world.InteractionHand.MAIN_HAND && KorokEntity.tryPlaceCarriedKorok(player, pos, face)) {
+                return EventResult.interruptTrue();
+            }
+            return EventResult.pass();
+        });
     }
 
     private static void onPlayerTick(Player player) {
