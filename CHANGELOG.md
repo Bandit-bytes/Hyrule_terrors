@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.7.1 - Structure Spawning & Biome Tag Fix
+
+### Fixed
+- **Hinox Clearings not spawning on 1.20.1**: `hyrule_terrors:hinox_spawn_in` referenced 1.21-only required tags (`#c:is_forest`, `#c:is_plains`, `#c:is_swamp`), causing the biome tag to fail to load and preventing Hinox Clearings from generating or being found with `/locate`. Replaced with vanilla 1.20.1 biomes/tags plus optional (`required: false`) 1.20.1 Fabric (`#c:*`) and Forge (`#forge:is_*`) modded-biome tags.
+- **Ancient Guardian Ruins & Great Fairy Fountain biome coverage and placement**: added optional 1.20.1 Fabric and Forge modded-biome tags to `guardian_spawn_in`, `great_fairy_spawn_in`, and `fairy_spawn_in`, raised `max_distance_from_center` to `32` on `guardian_ruins` and `hinox_clearing`, and tuned Overworld structure spacing/frequency (`guardian_ruins` 34/14 @ 0.65, `hinox_clearing` 32/14 @ 0.65, `great_fairy_fountain` 36/16 @ 0.65) so all three structures reliably generate and locate during exploration.
+
 ## 2.7.0 - Guardian Stalker & Ancient Armory Update
 
 ### New

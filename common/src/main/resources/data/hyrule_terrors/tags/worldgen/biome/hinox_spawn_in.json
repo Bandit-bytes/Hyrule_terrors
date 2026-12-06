@@ -1,17 +1,51 @@
 {
   "replace": false,
   "values": [
-    "#c:is_forest",
-    "#c:is_plains",
-    "#c:is_swamp",
     "#minecraft:is_forest",
     "#minecraft:is_taiga",
+    "#minecraft:is_jungle",
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:swamp",
+    {
+      "id": "#c:forest",
+      "required": false
+    },
+    {
+      "id": "#c:plains",
+      "required": false
+    },
+    {
+      "id": "#c:swamp",
+      "required": false
+    },
+    {
+      "id": "#c:taiga",
+      "required": false
+    },
+    {
+      "id": "#c:jungle",
+      "required": false
+    },
     {
       "id": "#forge:is_forest",
       "required": false
     },
     {
       "id": "#forge:is_plains",
+      "required": false
+    },
+    {
+      "id": "#forge:is_swamp",
+      "required": false
+    },
+    {
+      "id": "#forge:is_coniferous",
+      "required": false
+    },
+    {
+      "id": "#forge:is_dense",
       "required": false
     }
   ]
