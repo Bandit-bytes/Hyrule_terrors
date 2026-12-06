@@ -1,10 +1,32 @@
 {
   "replace": false,
   "values": [
-    "#c:is_forest",
-    "#c:is_plains",
-    "#c:is_swamp",
     "#minecraft:is_forest",
-    "#minecraft:is_taiga"
+    "#minecraft:is_taiga",
+    "#minecraft:is_jungle",
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:swamp",
+    {
+      "id": "#c:is_forest",
+      "required": false
+    },
+    {
+      "id": "#c:is_plains",
+      "required": false
+    },
+    {
+      "id": "#c:is_swamp",
+      "required": false
+    },
+    {
+      "id": "#c:is_taiga",
+      "required": false
+    },
+    {
+      "id": "#c:is_jungle",
+      "required": false
+    }
   ]
 }

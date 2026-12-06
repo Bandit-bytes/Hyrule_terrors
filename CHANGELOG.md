@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.7.1 - Structure Spawning & Biome Tag Fix
+
+### Fixed
+- **Structure biome coverage and placement**: added missing jungle/savanna/plateau/floral biome entries and marked conventional `#c:is_*` tags as optional (`required: false`) across `hinox_spawn_in`, `guardian_spawn_in`, `great_fairy_spawn_in`, and `fairy_spawn_in`, raised `max_distance_from_center` to `32` on `guardian_ruins` and `hinox_clearing`, and tuned Overworld structure spacing/frequency (`guardian_ruins` 34/14 @ 0.65, `hinox_clearing` 32/14 @ 0.65, `great_fairy_fountain` 36/16 @ 0.65) so all three structures reliably generate and locate during exploration.
+
 ## 2.7.0 - Guardian Stalker & Ancient Armory Update
 
 ### New
