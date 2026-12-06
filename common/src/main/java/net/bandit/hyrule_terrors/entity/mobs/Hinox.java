@@ -8,6 +8,7 @@ import net.bandit.hyrule_terrors.helper.HinoxAnimationDispatcher;
 import net.bandit.hyrule_terrors.item.armor.sets.StealthArmorItem;
 import net.bandit.hyrule_terrors.registry.ItemRegistry;
 import net.bandit.hyrule_terrors.registry.SoundRegistry;
+import net.bandit.hyrule_terrors.world.BossClearingSanitizer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -153,6 +154,8 @@ public class Hinox extends Monster {
 
     @Nullable
     private BlockPos homeGlade;
+
+    private boolean clearingSanitized;
 
     // Client-side animation tracking
     private int lastAnimState = -1;
@@ -385,6 +388,9 @@ public class Hinox extends Monster {
             if (this.homeGlade == null) {
                 this.homeGlade = this.blockPosition().immutable();
             }
+            this.clearingSanitized = false;
+        } else {
+            this.clearingSanitized = true;
         }
         return data;
     }
@@ -632,6 +638,13 @@ public class Hinox extends Monster {
 
         if (!this.necklacePopulated) {
             populateNecklaceLoot();
+        }
+        if (!this.clearingSanitized && this.isPersistenceRequired() && this.level() instanceof ServerLevel sl) {
+            this.clearingSanitized = true;
+            BlockPos center = this.homeGlade != null ? this.homeGlade : this.blockPosition();
+            if (this.isHinoxSleeping() || this.blockPosition().closerThan(center, 5.0D)) {
+                BossClearingSanitizer.sanitize(sl, center, 8, 10, 16, true);
+            }
         }
 
         // Boss bar visibility & progress
@@ -1039,6 +1052,7 @@ public class Hinox extends Monster {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("Sleeping", this.isHinoxSleeping());
         tag.putBoolean("NecklacePopulated", this.necklacePopulated);
+        tag.putBoolean("ClearingSanitized", this.clearingSanitized);
         if (this.homeGlade != null) {
             tag.putInt("HomeGladeX", this.homeGlade.getX());
             tag.putInt("HomeGladeY", this.homeGlade.getY());
@@ -1059,6 +1073,7 @@ public class Hinox extends Monster {
             this.bossEvent.setName(this.getDisplayName());
         }
         this.necklacePopulated = tag.getBoolean("NecklacePopulated");
+        this.clearingSanitized = tag.getBoolean("ClearingSanitized");
         if (tag.contains("HomeGladeX")) {
             this.homeGlade = new BlockPos(tag.getInt("HomeGladeX"), tag.getInt("HomeGladeY"), tag.getInt("HomeGladeZ"));
         } else if (this.isPersistenceRequired() && this.homeGlade == null) {

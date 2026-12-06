@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.7.2 - Boss Clearing Sanitation & Guardian Leg Collapse Physics
+
+### Fixed
+- **Obstructing trees & canopies in boss structures**: moved `hinox_clearing`, `guardian_ruins`, and `great_fairy_fountain` to the `top_layer_modification` generation step so forests can no longer sprout inside newly placed clearings, and added a one-time clearing sanitizer on structure-spawned Hinoxes and Guardian Stalkers that trims overhanging canopies, trunks, vines, and huge mushrooms while preserving decorative fallen logs, rim stumps, and ruin stonework.
+- **Guardian Stalker leg-severing tilt & ground collapse**: Guardians no longer float in mid-air as their legs are severed. Severing 1–2 legs keeps them upright, severing half or more (3–5 legs gone) makes them slump and lean toward the missing legs' side while procedurally flexing surviving legs onto the ground, and severing all 6 legs crashes the hull flush onto the ground with synced hitbox height, eye weak-spot, laser origin, and stump spark particles.
+
 ## 2.7.1 - Structure Spawning & Biome Tag Fix
 
 ### Fixed

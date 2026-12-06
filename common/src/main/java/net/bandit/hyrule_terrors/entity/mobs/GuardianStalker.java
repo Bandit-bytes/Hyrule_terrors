@@ -11,9 +11,11 @@ import net.bandit.hyrule_terrors.item.armor.sets.StealthArmorItem;
 import net.bandit.hyrule_terrors.item.item.MasterSword;
 import net.bandit.hyrule_terrors.registry.ItemRegistry;
 import net.bandit.hyrule_terrors.registry.SoundRegistry;
+import net.bandit.hyrule_terrors.world.BossClearingSanitizer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -55,6 +57,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -97,7 +101,17 @@ public class GuardianStalker extends Monster {
     /** Radial angles (degrees relative to forward) of leg_1..leg_6 matching guardian_stalker.geo.json. */
     private static final float[] LEG_ANGLES_DEG = { 30.0F, 90.0F, 150.0F, -30.0F, -90.0F, -150.0F };
 
+    /** Conversion from guardian_stalker.geo.json pixels (1/16 block * 1.85 render scale) to world blocks. */
+    private static final double MODEL_TO_WORLD = 1.85D / 16.0D;
+
+    /** Floor clamp (model pixels) so combined body drops never sink the hull underground. */
+    public static final float GROUND_FLOOR_DROP = -14.2F;
+
     private static final EntityDimensions DORMANT_DIMENSIONS = EntityDimensions.scalable(4.2F, 4.4F);
+
+    private static final EntityDimensions CRIPPLED_DIMENSIONS = EntityDimensions.scalable(4.2F, 5.2F);
+
+    private static final EntityDimensions COLLAPSED_DIMENSIONS = EntityDimensions.scalable(4.2F, 4.3F);
 
     private static final ResourceLocation PERFECT_PARRY_ADV = HyruleTerrorsMod.modResource("perfect_parry");
 
@@ -166,12 +180,34 @@ public class GuardianStalker extends Monster {
     @Nullable
     private BlockPos homeRuin;
 
+    private boolean clearingSanitized;
+
     // Client-side interpolation & animation state
     private float clientTurretYaw;
 
     private float clientTurretYawO;
 
     private boolean clientYawInit;
+
+    private float clientBodyDrop;
+
+    private float clientBodyDropO;
+
+    private float clientTiltX;
+
+    private float clientTiltXO;
+
+    private float clientTiltZ;
+
+    private float clientTiltZO;
+
+    private boolean clientCollapseInit;
+
+    private int clientPrevLegMask = ALL_LEGS_MASK;
+
+    private int clientLastSeveredLeg = -1;
+
+    private final float[] collapseScratch = new float[5];
 
     private int lastAnimState = -1;
 
@@ -317,6 +353,112 @@ public class GuardianStalker extends Monster {
         return Integer.bitCount(getLegMask() & ALL_LEGS_MASK);
     }
 
+    public static float getLegAngleDeg(int legIndex) {
+        return LEG_ANGLES_DEG[legIndex];
+    }
+
+    /**
+     * Computes target leg-loss body collapse &amp; side-list angles in AzureLib model space:
+     * <ul>
+     * <li>4-6 intact legs (0-2 severed): stands upright (drop = 0, tilt = 0).</li>
+     * <li>1-3 intact legs (half or more severed): slumps and lists heavily toward the missing legs' side.</li>
+     * <li>0 intact legs (all 6 severed): crashes flush onto the ground with a battered resting cant.</li>
+     * </ul>
+     * Writes {@code {dropY (model px), tiltX (rad), tiltZ (rad), dirX, dirZ}} into {@code out}.
+     */
+    public void computeTargetCollapsePose(float[] out, int lastSevered) {
+        int mask = getLegMask() & ALL_LEGS_MASK;
+        int intact = Integer.bitCount(mask);
+        if (intact >= 4) {
+            out[0] = 0.0F;
+            out[1] = 0.0F;
+            out[2] = 0.0F;
+            out[3] = 0.0F;
+            out[4] = 0.0F;
+            return;
+        }
+
+        // Sum model-space unit vectors pointing toward each severed leg: (+sin(deg), -cos(deg))
+        float mx = 0.0F;
+        float mz = 0.0F;
+        for (int i = 0; i < 6; i++) {
+            if ((mask & (1 << i)) == 0) {
+                float rad = LEG_ANGLES_DEG[i] * Mth.DEG_TO_RAD;
+                mx += Mth.sin(rad);
+                mz += -Mth.cos(rad);
+            }
+        }
+
+        float mag = Mth.sqrt(mx * mx + mz * mz);
+        boolean symmetric = mag < 0.15F;
+        float dirX;
+        float dirZ;
+        if (!symmetric) {
+            dirX = mx / mag;
+            dirZ = mz / mag;
+        } else if (lastSevered >= 0 && lastSevered < 6) {
+            float rad = LEG_ANGLES_DEG[lastSevered] * Mth.DEG_TO_RAD;
+            dirX = Mth.sin(rad);
+            dirZ = -Mth.cos(rad);
+        } else {
+            dirX = 0.78F;
+            dirZ = 0.62F;
+        }
+
+        float dropY;
+        float tiltDeg;
+        if (intact == 0) {
+            // All 6 legs gone -> flush on the ground (hull bottom Y=14 -> 0.4px at center, zero floating)
+            dropY = -13.6F;
+            tiltDeg = 9.0F;
+        } else if (intact == 1) {
+            dropY = -8.4F;
+            tiltDeg = 28.0F;
+        } else if (intact == 2) {
+            dropY = -8.8F;
+            tiltDeg = symmetric ? 19.0F : 25.0F;
+        } else {
+            // 3 legs intact (half gone!) -> unmistakable side lean toward the missing legs
+            dropY = symmetric ? -7.2F : -8.5F;
+            tiltDeg = symmetric ? 14.0F : 20.0F;
+        }
+
+        float tiltRad = tiltDeg * Mth.DEG_TO_RAD;
+        // AzBone rotation signs: R_x(+rotX) tilts +Y toward +Z; R_z(+rotZ) tilts +Y toward -X
+        out[0] = dropY;
+        out[1] = tiltRad * dirZ;
+        out[2] = -tiltRad * dirX;
+        out[3] = dirX;
+        out[4] = dirZ;
+    }
+
+    public float getInterpolatedBodyDrop(float partialTick) {
+        if (!this.level().isClientSide || !clientCollapseInit) {
+            float[] pose = new float[5];
+            computeTargetCollapsePose(pose, clientLastSeveredLeg);
+            return pose[0];
+        }
+        return Mth.lerp(partialTick, clientBodyDropO, clientBodyDrop);
+    }
+
+    public float getInterpolatedTiltX(float partialTick) {
+        if (!this.level().isClientSide || !clientCollapseInit) {
+            float[] pose = new float[5];
+            computeTargetCollapsePose(pose, clientLastSeveredLeg);
+            return pose[1];
+        }
+        return Mth.lerp(partialTick, clientTiltXO, clientTiltX);
+    }
+
+    public float getInterpolatedTiltZ(float partialTick) {
+        if (!this.level().isClientSide || !clientCollapseInit) {
+            float[] pose = new float[5];
+            computeTargetCollapsePose(pose, clientLastSeveredLeg);
+            return pose[2];
+        }
+        return Mth.lerp(partialTick, clientTiltZO, clientTiltZ);
+    }
+
     public int getTargetEntityId() {
         return this.entityData.get(DATA_TARGET_ID);
     }
@@ -382,32 +524,92 @@ public class GuardianStalker extends Monster {
         double y = Mth.lerp(partialTick, this.yo, this.getY());
         double z = Mth.lerp(partialTick, this.zo, this.getZ());
         int st = getGuardianState();
-        double eyeHeight = switch (st) {
-            case STATE_DORMANT -> 3.82D;
-            case STATE_EYE_STUN -> 4.45D;
-            case STATE_TARGET_LOCK -> 4.90D;
-            default -> 5.20D;
-        };
+
+        float dropY;
+        float tiltX;
+        float tiltZ;
+        if (st == STATE_DORMANT) {
+            dropY = -12.0F;
+            tiltX = 0.0F;
+            tiltZ = 0.0F;
+        } else {
+            float animDrop = switch (st) {
+                case STATE_EYE_STUN -> -6.5F;
+                case STATE_TARGET_LOCK -> -2.5F;
+                default -> 0.0F;
+            };
+            float legDrop;
+            if (this.level().isClientSide && clientCollapseInit) {
+                legDrop = getInterpolatedBodyDrop(partialTick);
+                tiltX = getInterpolatedTiltX(partialTick);
+                tiltZ = getInterpolatedTiltZ(partialTick);
+            } else {
+                float[] pose = new float[5];
+                computeTargetCollapsePose(pose, -1);
+                legDrop = pose[0];
+                tiltX = pose[1];
+                tiltZ = pose[2];
+            }
+            dropY = Math.max(GROUND_FLOOR_DROP, animDrop + legDrop);
+        }
+
+        // Rotate the eye's vertical offset (+25 model px above body pivot Y=20) by R_z(tiltZ) * R_x(tiltX)
+        float cx = Mth.cos(tiltX);
+        float sx = Mth.sin(tiltX);
+        float cz = Mth.cos(tiltZ);
+        float sz = Mth.sin(tiltZ);
+        double mx = -25.0D * cx * sz;
+        double my = 20.0D + dropY + 25.0D * cx * cz;
+        double mz = 25.0D * sx;
+
+        // Transform model-space (mx, mz) into world space via R_y(180° - yBodyRot)
+        float bodyYawRad = Mth.rotLerp(partialTick, this.yBodyRotO, this.yBodyRot) * Mth.DEG_TO_RAD;
+        double cb = Mth.cos(bodyYawRad);
+        double sb = Mth.sin(bodyYawRad);
+        double tiltWorldX = (-mx * cb + mz * sb) * MODEL_TO_WORLD;
+        double tiltWorldZ = (-mx * sb - mz * cb) * MODEL_TO_WORLD;
+        double eyeHeight = my * MODEL_TO_WORLD;
+
         float yawRad = getInterpolatedTurretYaw(partialTick) * Mth.DEG_TO_RAD;
         double fwdX = -Mth.sin(yawRad) * 1.16D;
         double fwdZ = Mth.cos(yawRad) * 1.16D;
-        return new Vec3(x + fwdX, y + eyeHeight, z + fwdZ);
+        return new Vec3(x + tiltWorldX + fwdX, y + eyeHeight, z + tiltWorldZ + fwdZ);
     }
 
     @Override
     public EntityDimensions getDimensions(Pose pose) {
-        return this.isDormant() ? DORMANT_DIMENSIONS : super.getDimensions(pose);
+        if (this.isDormant()) {
+            return DORMANT_DIMENSIONS;
+        }
+        int legs = intactLegCount();
+        if (legs == 0) {
+            return COLLAPSED_DIMENSIONS;
+        }
+        if (legs <= 3) {
+            return CRIPPLED_DIMENSIONS;
+        }
+        return super.getDimensions(pose);
     }
 
     @Override
     protected float getStandingEyeHeight(Pose pose, EntityDimensions dimensions) {
-        return this.isDormant() ? 3.82F : 5.20F;
+        if (this.isDormant()) {
+            return 3.82F;
+        }
+        int legs = intactLegCount();
+        if (legs == 0) {
+            return 3.60F;
+        }
+        if (legs <= 3) {
+            return 4.25F;
+        }
+        return 5.20F;
     }
 
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
-        if (DATA_STATE.equals(key)) {
+        if (DATA_STATE.equals(key) || DATA_LEG_MASK.equals(key)) {
             this.refreshDimensions();
         }
     }
@@ -437,10 +639,13 @@ public class GuardianStalker extends Monster {
             if (this.homeRuin == null) {
                 this.homeRuin = this.blockPosition().immutable();
             }
+            this.clearingSanitized = false;
         } else if (spawnDormant && reason == MobSpawnType.NATURAL) {
             setGuardianState(STATE_DORMANT, 0);
+            this.clearingSanitized = true;
         } else {
             setGuardianState(STATE_ACTIVE, 0);
+            this.clearingSanitized = true;
         }
         return data;
     }
@@ -657,8 +862,8 @@ public class GuardianStalker extends Monster {
     }
 
     private boolean isEyeHit(Projectile proj) {
-        double relY = proj.getY() - this.getY();
-        if (relY < 4.05D) {
+        Vec3 eyePos = getLaserEyePos(1.0F);
+        if (proj.getY() < eyePos.y - 1.15D) {
             return false;
         }
         float yawRad = getTurretYaw() * Mth.DEG_TO_RAD;
@@ -701,11 +906,17 @@ public class GuardianStalker extends Monster {
         this.entityData.set(DATA_LEG_MASK, mask);
         this.legHealth[legIndex] = 0.0F;
         updateSpeedForLegs();
+        this.refreshDimensions();
+
+        int left = intactLegCount();
+        float[] targetPose = new float[5];
+        computeTargetCollapsePose(targetPose, legIndex);
+        double dropWorld = targetPose[0] * MODEL_TO_WORLD;
 
         // Compute world position of the severed hip socket for particles & bonus part drops
         float worldYawRad = (this.yBodyRot + LEG_ANGLES_DEG[legIndex]) * Mth.DEG_TO_RAD;
         double sx = this.getX() - Mth.sin(worldYawRad) * 1.90D;
-        double sy = this.getY() + 2.05D;
+        double sy = Math.max(this.getY() + 0.45D, this.getY() + 2.05D + dropWorld);
         double sz = this.getZ() + Mth.cos(worldYawRad) * 1.90D;
 
         if (this.level() instanceof ServerLevel serverLevel) {
@@ -722,6 +933,62 @@ public class GuardianStalker extends Monster {
             serverLevel.sendParticles(ParticleTypes.EXPLOSION, sx, sy, sz, 1, 0.15D, 0.15D, 0.15D, 0.0D);
             serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, sx, sy, sz, 24, 0.45D, 0.35D, 0.45D, 0.22D);
             serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, sx, sy, sz, 10, 0.35D, 0.25D, 0.35D, 0.05D);
+
+            // Heavy metallic slam & ground dust when losing half its legs or collapsing completely!
+            if (left == 0 || left == 3) {
+                BlockState ground = this.level().getBlockState(this.blockPosition().below());
+                if (ground.isAir()) {
+                    ground = Blocks.DIRT.defaultBlockState();
+                }
+                BlockParticleOption dust = new BlockParticleOption(ParticleTypes.BLOCK, ground);
+                int count = left == 0 ? 44 : 20;
+                double spread = left == 0 ? 2.4D : 1.5D;
+                serverLevel.sendParticles(dust, this.getX(), this.getY() + 0.3D, this.getZ(), count, spread, 0.25D, spread, 0.18D);
+                serverLevel.sendParticles(
+                    ParticleTypes.CAMPFIRE_COSY_SMOKE,
+                    this.getX(),
+                    this.getY() + 0.25D,
+                    this.getZ(),
+                    left == 0 ? 22 : 10,
+                    spread * 0.85D,
+                    0.2D,
+                    spread * 0.85D,
+                    0.04D
+                );
+                if (left == 0) {
+                    serverLevel.playSound(
+                        null,
+                        this.getX(),
+                        this.getY(),
+                        this.getZ(),
+                        SoundEvents.IRON_GOLEM_DEATH,
+                        SoundSource.HOSTILE,
+                        1.45F,
+                        0.62F
+                    );
+                    serverLevel.playSound(
+                        null,
+                        this.getX(),
+                        this.getY(),
+                        this.getZ(),
+                        SoundEvents.GENERIC_EXPLODE,
+                        SoundSource.HOSTILE,
+                        0.7F,
+                        0.55F
+                    );
+                } else {
+                    serverLevel.playSound(
+                        null,
+                        this.getX(),
+                        this.getY(),
+                        this.getZ(),
+                        SoundEvents.IRON_GOLEM_HURT,
+                        SoundSource.HOSTILE,
+                        1.35F,
+                        0.55F
+                    );
+                }
+            }
 
             // Drop 1-2 bonus Ancient Screws / Springs right from the severed leg (true to BotW!)
             int drops = 1 + (this.random.nextFloat() < 0.45F ? 1 : 0);
@@ -747,7 +1014,6 @@ public class GuardianStalker extends Monster {
             setGuardianState(STATE_EYE_STUN, 22);
         }
         if (attacker instanceof Player player) {
-            int left = intactLegCount();
             player.displayClientMessage(
                 left > 0
                     ? Component.translatable("message.hyrule_terrors.guardian_leg_severed", left)
@@ -841,6 +1107,32 @@ public class GuardianStalker extends Monster {
                 clientTurretYawO = clientTurretYaw;
                 clientTurretYaw = Mth.rotLerp(0.45F, clientTurretYaw, getTurretYaw());
             }
+
+            int curMask = getLegMask() & ALL_LEGS_MASK;
+            int newlySevered = clientPrevLegMask & ~curMask;
+            if (newlySevered != 0) {
+                clientLastSeveredLeg = Integer.numberOfTrailingZeros(newlySevered);
+            }
+            clientPrevLegMask = curMask;
+
+            computeTargetCollapsePose(collapseScratch, clientLastSeveredLeg);
+            if (!clientCollapseInit) {
+                clientBodyDrop = collapseScratch[0];
+                clientBodyDropO = clientBodyDrop;
+                clientTiltX = collapseScratch[1];
+                clientTiltXO = clientTiltX;
+                clientTiltZ = collapseScratch[2];
+                clientTiltZO = clientTiltZ;
+                clientCollapseInit = true;
+            } else {
+                clientBodyDropO = clientBodyDrop;
+                clientTiltXO = clientTiltX;
+                clientTiltZO = clientTiltZ;
+                clientBodyDrop = Mth.lerp(0.28F, clientBodyDrop, collapseScratch[0]);
+                clientTiltX = Mth.lerp(0.28F, clientTiltX, collapseScratch[1]);
+                clientTiltZ = Mth.lerp(0.28F, clientTiltZ, collapseScratch[2]);
+            }
+
             updateClientAnimation();
             spawnClientAmbientParticles();
         }
@@ -891,7 +1183,7 @@ public class GuardianStalker extends Monster {
                 if ((missing & (1 << i)) != 0 && this.random.nextFloat() < 0.45F) {
                     float yawRad = (this.yBodyRot + LEG_ANGLES_DEG[i]) * Mth.DEG_TO_RAD;
                     double sx = this.getX() - Mth.sin(yawRad) * 1.80D;
-                    double sy = this.getY() + 2.05D;
+                    double sy = Math.max(this.getY() + 0.35D, this.getY() + 2.05D + clientBodyDrop * MODEL_TO_WORLD);
                     double sz = this.getZ() + Mth.cos(yawRad) * 1.80D;
                     this.level().addParticle(ParticleTypes.SMOKE, sx, sy, sz, 0.0D, 0.04D, 0.0D);
                     if (this.random.nextFloat() < 0.35F) {
@@ -928,6 +1220,13 @@ public class GuardianStalker extends Monster {
         if (!turretInitialized) {
             this.entityData.set(DATA_TURRET_YAW, this.yBodyRot);
             this.turretInitialized = true;
+        }
+        if (!this.clearingSanitized && this.isPersistenceRequired() && this.level() instanceof ServerLevel sl) {
+            this.clearingSanitized = true;
+            BlockPos center = this.homeRuin != null ? this.homeRuin : this.blockPosition();
+            if (this.isDormant() || this.blockPosition().closerThan(center, 5.0D)) {
+                BossClearingSanitizer.sanitize(sl, center, 9, 11, 16, false);
+            }
         }
 
         boolean allowBar = HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.guardianShowBossBar;
@@ -1165,6 +1464,7 @@ public class GuardianStalker extends Monster {
         tag.putInt("GuardianState", getGuardianState());
         tag.putInt("LegMask", getLegMask());
         tag.putFloat("TurretYaw", getTurretYaw());
+        tag.putBoolean("ClearingSanitized", this.clearingSanitized);
         for (int i = 0; i < 6; i++) {
             tag.putFloat("LegHp_" + i, this.legHealth[i]);
         }
@@ -1197,8 +1497,11 @@ public class GuardianStalker extends Monster {
             int saved = tag.getInt("GuardianState");
             this.entityData.set(DATA_STATE, saved == STATE_DORMANT ? STATE_DORMANT : STATE_ACTIVE);
         }
+        this.clearingSanitized = tag.getBoolean("ClearingSanitized");
         if (tag.contains("HomeX")) {
             this.homeRuin = new BlockPos(tag.getInt("HomeX"), tag.getInt("HomeY"), tag.getInt("HomeZ"));
+        } else if (this.isPersistenceRequired() && this.homeRuin == null) {
+            this.homeRuin = this.blockPosition().immutable();
         }
         if (this.hasCustomName()) {
             this.bossEvent.setName(this.getDisplayName());
