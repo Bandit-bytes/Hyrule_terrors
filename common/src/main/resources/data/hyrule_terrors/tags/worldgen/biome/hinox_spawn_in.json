@@ -4,16 +4,11 @@
     "#minecraft:is_forest",
     "#minecraft:is_taiga",
     "#minecraft:is_jungle",
-    "minecraft:plains",
-    "minecraft:sunflower_plains",
     "minecraft:meadow",
     "minecraft:swamp",
+    "minecraft:mangrove_swamp",
     {
       "id": "#c:forest",
-      "required": false
-    },
-    {
-      "id": "#c:plains",
       "required": false
     },
     {
@@ -30,10 +25,6 @@
     },
     {
       "id": "#forge:is_forest",
-      "required": false
-    },
-    {
-      "id": "#forge:is_plains",
       "required": false
     },
     {

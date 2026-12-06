@@ -2,7 +2,7 @@
   "type": "minecraft:jigsaw",
   "liquid_settings": "ignore_waterlogging",
   "biomes": "#minecraft:is_forest",
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "spawn_overrides": {
     "monster": {
       "bounding_box": "full",
