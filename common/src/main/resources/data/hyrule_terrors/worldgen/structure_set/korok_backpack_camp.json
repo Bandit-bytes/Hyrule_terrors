@@ -10,6 +10,10 @@
     "spacing": 24,
     "separation": 12,
     "frequency": 0.65,
-    "salt": 839104721
+    "salt": 839104721,
+    "exclusion_zone": {
+      "other_set": "hyrule_terrors:korok_grove",
+      "chunk_count": 6
+    }
   }
 }

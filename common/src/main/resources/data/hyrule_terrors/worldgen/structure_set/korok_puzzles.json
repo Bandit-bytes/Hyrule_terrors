@@ -18,6 +18,10 @@
     "spacing": 14,
     "separation": 7,
     "frequency": 0.75,
-    "salt": 741928351
+    "salt": 741928351,
+    "exclusion_zone": {
+      "other_set": "hyrule_terrors:hinox_clearing",
+      "chunk_count": 4
+    }
   }
 }

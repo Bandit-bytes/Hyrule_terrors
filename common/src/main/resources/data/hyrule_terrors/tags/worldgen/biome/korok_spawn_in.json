@@ -25,6 +25,22 @@
     {
       "id": "#c:plains",
       "required": false
+    },
+    {
+      "id": "#c:floral",
+      "required": false
+    },
+    {
+      "id": "#c:taiga",
+      "required": false
+    },
+    {
+      "id": "#forge:is_floral",
+      "required": false
+    },
+    {
+      "id": "#forge:is_coniferous",
+      "required": false
     }
   ]
 }
