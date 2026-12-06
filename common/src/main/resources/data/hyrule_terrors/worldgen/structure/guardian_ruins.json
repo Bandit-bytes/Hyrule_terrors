@@ -2,7 +2,7 @@
   "type": "minecraft:jigsaw",
   "liquid_settings": "ignore_waterlogging",
   "biomes": "#hyrule_terrors:guardian_spawn_in",
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "spawn_overrides": {},
   "start_pool": "hyrule_terrors:guardian_ruins",
   "terrain_adaptation": "beard_thin",
