@@ -5,17 +5,12 @@ import mod.azure.azurelib.render.item.AzItemRendererConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
 import net.minecraft.resources.ResourceLocation;
 
-public class ForestDwellersBowRenderer extends AzItemRenderer {
+public class KorokSatchelRenderer extends AzItemRenderer {
 
-    private static final ResourceLocation MODEL = HyruleTerrorsMod.modResource(
-        "geo/weapon/forest_dwellers_bow.geo.json"
-    );
+    private static final ResourceLocation MODEL = HyruleTerrorsMod.modResource("geo/item/korok_satchel.geo.json");
+    private static final ResourceLocation TEXTURE = HyruleTerrorsMod.modResource("textures/item/korok_satchel_3d.png");
 
-    private static final ResourceLocation TEXTURE = HyruleTerrorsMod.modResource(
-        "textures/weapon/forest_dwellers_bow.png"
-    );
-
-    public ForestDwellersBowRenderer() {
+    public KorokSatchelRenderer() {
         super(
             AzItemRendererConfig.builder(itemStack -> MODEL, itemStack -> TEXTURE)
                 .useEntityGuiLighting()

@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:jigsaw",
+  "type": "hyrule_terrors:dry_jigsaw",
   "biomes": "#hyrule_terrors:korok_spawn_in",
   "step": "surface_structures",
   "spawn_overrides": {},

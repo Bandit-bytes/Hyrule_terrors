@@ -26,6 +26,7 @@ public final class HyruleTerrorsMod {
         SoundRegistry.register();
         ItemRegistry.register();
         BlockRegistry.register();
+        StructureTypeRegistry.register();
         EntityRegistry.init();
         TabRegistry.init();
         HyruleTerrorsEvents.init();

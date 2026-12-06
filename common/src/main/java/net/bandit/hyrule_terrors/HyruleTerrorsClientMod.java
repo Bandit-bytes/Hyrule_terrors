@@ -12,9 +12,9 @@ import net.bandit.hyrule_terrors.fairy.GreatFairyMusicController;
 import net.bandit.hyrule_terrors.horse.AncientHorseClient;
 import net.bandit.hyrule_terrors.item.armor.client.renderer.*;
 import net.bandit.hyrule_terrors.item.weapon.client.renderer.BokoblinArmRenderer;
-import net.bandit.hyrule_terrors.item.weapon.client.renderer.ForestDwellersBowRenderer;
 import net.bandit.hyrule_terrors.item.weapon.client.renderer.ForestDwellersSwordRenderer;
 import net.bandit.hyrule_terrors.item.weapon.client.renderer.HestusGiftItemRenderer;
+import net.bandit.hyrule_terrors.item.weapon.client.renderer.KorokSatchelRenderer;
 import net.bandit.hyrule_terrors.item.weapon.client.renderer.SpikedMoblinClubRenderer;
 import net.bandit.hyrule_terrors.registry.BlockRegistry;
 import net.bandit.hyrule_terrors.registry.EntityRegistry;
@@ -94,7 +94,7 @@ public class HyruleTerrorsClientMod {
         AzItemRendererRegistry.register(ItemRegistry.BOKOBLIN_ARM.get(), BokoblinArmRenderer::new);
         AzItemRendererRegistry.register(ItemRegistry.SPIKED_MOBLIN_CLUB.get(), SpikedMoblinClubRenderer::new);
         AzItemRendererRegistry.register(ItemRegistry.FOREST_DWELLERS_SWORD.get(), ForestDwellersSwordRenderer::new);
-        AzItemRendererRegistry.register(ItemRegistry.FOREST_DWELLERS_BOW.get(), ForestDwellersBowRenderer::new);
+        AzItemRendererRegistry.register(ItemRegistry.KOROK_SATCHEL.get(), KorokSatchelRenderer::new);
         AzItemRendererRegistry.register(BlockRegistry.HESTUS_GIFT_ITEM.get(), HestusGiftItemRenderer::new);
         AzArmorRendererRegistry.register(
             ZoraArmorRenderer::new,
@@ -174,6 +174,23 @@ public class HyruleTerrorsClientMod {
         );
         ItemPropertiesRegistry.register(
             ItemRegistry.ANCIENT_BOW.get(),
+            new ResourceLocation("pulling"),
+            (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack
+                ? 1.0F
+                : 0.0F
+        );
+        ItemPropertiesRegistry.register(
+            ItemRegistry.FOREST_DWELLERS_BOW.get(),
+            new ResourceLocation("pull"),
+            (stack, level, entity, seed) -> {
+                if (entity == null || entity.getUseItem() != stack) {
+                    return 0.0F;
+                }
+                return (stack.getUseDuration() - entity.getUseItemRemainingTicks()) / 20.0F;
+            }
+        );
+        ItemPropertiesRegistry.register(
+            ItemRegistry.FOREST_DWELLERS_BOW.get(),
             new ResourceLocation("pulling"),
             (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack
                 ? 1.0F
