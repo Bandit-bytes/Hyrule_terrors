@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "hyrule_terrors:hestus_gift"
+    },
+    "title": {
+      "translate": "advancements.hyrule_terrors.hestus_gift.title"
+    },
+    "description": {
+      "translate": "advancements.hyrule_terrors.hestus_gift.description"
+    },
+    "announce_to_chat": true,
+    "show_toast": true,
+    "frame": "challenge"
+  },
+  "parent": "hyrule_terrors:shaka_laka",
+  "criteria": {
+    "obtained_gift": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

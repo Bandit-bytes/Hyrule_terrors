@@ -1,0 +1,15 @@
+{
+  "name": "hyrule_terrors:korok_pinwheel_stump",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "hyrule_terrors:korok_pinwheel_stump",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

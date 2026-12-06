@@ -1,0 +1,23 @@
+{
+  "structures": [
+    {
+      "structure": "hyrule_terrors:korok_leaf_pile",
+      "weight": 4
+    },
+    {
+      "structure": "hyrule_terrors:korok_flower_ring",
+      "weight": 3
+    },
+    {
+      "structure": "hyrule_terrors:korok_pinwheel_stump",
+      "weight": 3
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 14,
+    "separation": 7,
+    "frequency": 0.75,
+    "salt": 741928351
+  }
+}

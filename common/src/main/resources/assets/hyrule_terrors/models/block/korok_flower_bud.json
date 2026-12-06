@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "hyrule_terrors:block/korok_flower_bud",
+    "particle": "hyrule_terrors:block/korok_flower_bud"
+  }
+}

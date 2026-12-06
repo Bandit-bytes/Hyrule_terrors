@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "hyrule_terrors:korok_seed"
+    },
+    "title": {
+      "translate": "advancements.hyrule_terrors.yahaha.title"
+    },
+    "description": {
+      "translate": "advancements.hyrule_terrors.yahaha.description"
+    },
+    "announce_to_chat": true,
+    "show_toast": true,
+    "frame": "task"
+  },
+  "parent": "hyrule_terrors:hyrule_terrors",
+  "criteria": {
+    "found_korok": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

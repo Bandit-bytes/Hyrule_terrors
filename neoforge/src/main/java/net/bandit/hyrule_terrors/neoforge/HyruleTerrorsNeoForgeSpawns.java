@@ -39,6 +39,11 @@ public final class HyruleTerrorsNeoForgeSpawns {
         air(event, EntityRegistry.ICE_KEESE.get(), Keese::checkMobSpawnRules);
         air(event, EntityRegistry.ELECTRIC_KEESE.get(), Keese::checkMobSpawnRules);
         air(event, EntityRegistry.FAIRY.get(), FairyEntity::checkFairySpawnRules);
+        ground(event, EntityRegistry.KOROK_MAPLE.get(), KorokEntity::checkKorokSpawnRules);
+        ground(event, EntityRegistry.KOROK_HEART.get(), KorokEntity::checkKorokSpawnRules);
+        ground(event, EntityRegistry.KOROK_TALL.get(), KorokEntity::checkKorokSpawnRules);
+        ground(event, EntityRegistry.KOROK_BACKPACK.get(), KorokEntity::checkKorokSpawnRules);
+        ground(event, EntityRegistry.HESTU.get(), HestuEntity::checkHestuSpawnRules);
     }
 
     private static <T extends Mob> void ground(

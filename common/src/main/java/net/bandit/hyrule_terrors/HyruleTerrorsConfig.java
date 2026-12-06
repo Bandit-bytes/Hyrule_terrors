@@ -449,6 +449,24 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public boolean cookingBloodMoonCritical = true;
 
+    // Koroks & Hestu
+    @ConfigEntry.Category("korok")
+    @ConfigEntry.Gui.Tooltip
+    public boolean korokCompanionCropBoost = true;
+
+    @ConfigEntry.Category("korok")
+    @ConfigEntry.Gui.Tooltip
+    public boolean korokSunriseCelebration = true;
+
+    @ConfigEntry.Category("korok")
+    @ConfigEntry.Gui.Tooltip
+    public boolean korokSeedPuzzleBonusLoot = true;
+
+    @ConfigEntry.Category("korok")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 20)
+    public int hestuNaturalSpawnWeight = 2;
+
     // Loot
     @ConfigEntry.Category("loot")
     @ConfigEntry.Gui.Tooltip

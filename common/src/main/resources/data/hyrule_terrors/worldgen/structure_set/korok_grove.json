@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "hyrule_terrors:korok_grove",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 16,
+    "frequency": 0.7,
+    "salt": 629481037
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "hyrule_terrors:korok_satchel"
+    },
+    "title": {
+      "translate": "advancements.hyrule_terrors.shaka_laka.title"
+    },
+    "description": {
+      "translate": "advancements.hyrule_terrors.shaka_laka.description"
+    },
+    "announce_to_chat": true,
+    "show_toast": true,
+    "frame": "goal"
+  },
+  "parent": "hyrule_terrors:yahaha",
+  "criteria": {
+    "expanded": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

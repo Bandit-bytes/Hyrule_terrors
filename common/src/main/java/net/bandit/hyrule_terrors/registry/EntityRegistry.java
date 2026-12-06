@@ -173,6 +173,51 @@ public class EntityRegistry {
             .build(HyruleTerrorsMod.modResource("ancient_arrow").toString())
     );
 
+    public static final RegistrySupplier<EntityType<KorokEntity>> KOROK_MAPLE = ENTITIES.register(
+        "korok_maple",
+        () -> EntityType.Builder.of(KorokEntity::maple, MobCategory.CREATURE)
+            .sized(0.65f, 0.95f)
+            .eyeHeight(0.68f)
+            .clientTrackingRange(8)
+            .build(HyruleTerrorsMod.modResource("korok_maple").toString())
+    );
+
+    public static final RegistrySupplier<EntityType<KorokEntity>> KOROK_HEART = ENTITIES.register(
+        "korok_heart",
+        () -> EntityType.Builder.of(KorokEntity::heart, MobCategory.CREATURE)
+            .sized(0.65f, 0.95f)
+            .eyeHeight(0.68f)
+            .clientTrackingRange(8)
+            .build(HyruleTerrorsMod.modResource("korok_heart").toString())
+    );
+
+    public static final RegistrySupplier<EntityType<KorokEntity>> KOROK_TALL = ENTITIES.register(
+        "korok_tall",
+        () -> EntityType.Builder.of(KorokEntity::tall, MobCategory.CREATURE)
+            .sized(0.65f, 1.12f)
+            .eyeHeight(0.82f)
+            .clientTrackingRange(8)
+            .build(HyruleTerrorsMod.modResource("korok_tall").toString())
+    );
+
+    public static final RegistrySupplier<EntityType<KorokEntity>> KOROK_BACKPACK = ENTITIES.register(
+        "korok_backpack",
+        () -> EntityType.Builder.of(KorokEntity::backpack, MobCategory.CREATURE)
+            .sized(0.85f, 1.05f)
+            .eyeHeight(0.72f)
+            .clientTrackingRange(10)
+            .build(HyruleTerrorsMod.modResource("korok_backpack").toString())
+    );
+
+    public static final RegistrySupplier<EntityType<HestuEntity>> HESTU = ENTITIES.register(
+        "hestu",
+        () -> EntityType.Builder.of(HestuEntity::new, MobCategory.CREATURE)
+            .sized(1.45f, 2.75f)
+            .eyeHeight(2.05f)
+            .clientTrackingRange(10)
+            .build(HyruleTerrorsMod.modResource("hestu").toString())
+    );
+
     private static <T extends Mob> void addSpawn(
         RegistrySupplier<EntityType<T>> type,
         SpawnPlacementType placement,
@@ -328,6 +373,46 @@ public class EntityRegistry {
                     )
             );
         }
+        SpawnPlacementsRegistry.register(
+            KOROK_MAPLE,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            KorokEntity::checkKorokSpawnRules
+        );
+        SpawnPlacementsRegistry.register(
+            KOROK_HEART,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            KorokEntity::checkKorokSpawnRules
+        );
+        SpawnPlacementsRegistry.register(
+            KOROK_TALL,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            KorokEntity::checkKorokSpawnRules
+        );
+        SpawnPlacementsRegistry.register(
+            KOROK_BACKPACK,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            KorokEntity::checkKorokSpawnRules
+        );
+        SpawnPlacementsRegistry.register(
+            HESTU,
+            SpawnPlacementTypes.ON_GROUND,
+            Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+            HestuEntity::checkHestuSpawnRules
+        );
+        if (cfg.hestuNaturalSpawnWeight > 0) {
+            BiomeModifications.addProperties(
+                b -> b.hasTag(TagRegistry.KOROK_BIOMES),
+                (ctx, b) -> b.getSpawnProperties()
+                    .addSpawn(
+                        MobCategory.CREATURE,
+                        new MobSpawnSettings.SpawnerData(HESTU.get(), cfg.hestuNaturalSpawnWeight, 1, 1)
+                    )
+            );
+        }
     }
 
     private static void initAttributes() {
@@ -345,6 +430,11 @@ public class EntityRegistry {
         EntityAttributeRegistry.register(HINOX, Hinox::createAttributes);
         EntityAttributeRegistry.register(GUARDIAN_STALKER, GuardianStalker::createAttributes);
         EntityAttributeRegistry.register(FAIRY, FairyEntity::createAttributes);
+        EntityAttributeRegistry.register(KOROK_MAPLE, KorokEntity::createAttributes);
+        EntityAttributeRegistry.register(KOROK_HEART, KorokEntity::createAttributes);
+        EntityAttributeRegistry.register(KOROK_TALL, KorokEntity::createAttributes);
+        EntityAttributeRegistry.register(KOROK_BACKPACK, KorokEntity::createAttributes);
+        EntityAttributeRegistry.register(HESTU, HestuEntity::createAttributes);
     }
 
     public static void init() {

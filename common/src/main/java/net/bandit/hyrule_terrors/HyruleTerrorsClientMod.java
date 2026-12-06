@@ -4,12 +4,17 @@ import dev.architectury.registry.item.ItemPropertiesRegistry;
 import mod.azure.azurelib.common.render.armor.AzArmorRendererRegistry;
 import mod.azure.azurelib.common.render.item.AzItemRendererRegistry;
 import net.bandit.hyrule_terrors.block.client.CookingPotRenderer;
+import net.bandit.hyrule_terrors.block.client.HestusGiftBlockRenderer;
 import net.bandit.hyrule_terrors.bloodmoon.BloodMoonClientState;
 import net.bandit.hyrule_terrors.entity.client.renderer.*;
+import net.bandit.hyrule_terrors.entity.mobs.KorokVariant;
 import net.bandit.hyrule_terrors.fairy.GreatFairyMusicController;
 import net.bandit.hyrule_terrors.horse.AncientHorseClient;
 import net.bandit.hyrule_terrors.item.armor.client.renderer.*;
 import net.bandit.hyrule_terrors.item.weapon.client.renderer.BokoblinArmRenderer;
+import net.bandit.hyrule_terrors.item.weapon.client.renderer.ForestDwellersBowRenderer;
+import net.bandit.hyrule_terrors.item.weapon.client.renderer.ForestDwellersSwordRenderer;
+import net.bandit.hyrule_terrors.item.weapon.client.renderer.HestusGiftItemRenderer;
 import net.bandit.hyrule_terrors.item.weapon.client.renderer.SpikedMoblinClubRenderer;
 import net.bandit.hyrule_terrors.registry.BlockRegistry;
 import net.bandit.hyrule_terrors.registry.EntityRegistry;
@@ -58,6 +63,11 @@ public class HyruleTerrorsClientMod {
             ctx -> new KeeseRenderer(ctx, KeeseRenderer.ELECTRIC_TEXTURE)
         );
         sink.register(EntityRegistry.SWORD_BEAM.get(), ctx -> new ThrownItemRenderer<>(ctx, 1.5F, true));
+        sink.register(EntityRegistry.KOROK_MAPLE.get(), ctx -> new KorokRenderer(ctx, KorokVariant.MAPLE));
+        sink.register(EntityRegistry.KOROK_HEART.get(), ctx -> new KorokRenderer(ctx, KorokVariant.HEART));
+        sink.register(EntityRegistry.KOROK_TALL.get(), ctx -> new KorokRenderer(ctx, KorokVariant.TALL));
+        sink.register(EntityRegistry.KOROK_BACKPACK.get(), ctx -> new KorokRenderer(ctx, KorokVariant.BACKPACK));
+        sink.register(EntityRegistry.HESTU.get(), HestuRenderer::new);
     }
 
     @FunctionalInterface
@@ -68,6 +78,7 @@ public class HyruleTerrorsClientMod {
 
     public static void registerBlockEntityRenderers(BlockEntityRendererSink sink) {
         sink.register(BlockRegistry.COOKING_POT_BE.get(), CookingPotRenderer::new);
+        sink.register(BlockRegistry.HESTUS_GIFT_BE.get(), HestusGiftBlockRenderer::new);
     }
 
     @FunctionalInterface
@@ -82,6 +93,9 @@ public class HyruleTerrorsClientMod {
     public static void initClientAzRenders() {
         AzItemRendererRegistry.register(ItemRegistry.BOKOBLIN_ARM.get(), BokoblinArmRenderer::new);
         AzItemRendererRegistry.register(ItemRegistry.SPIKED_MOBLIN_CLUB.get(), SpikedMoblinClubRenderer::new);
+        AzItemRendererRegistry.register(ItemRegistry.FOREST_DWELLERS_SWORD.get(), ForestDwellersSwordRenderer::new);
+        AzItemRendererRegistry.register(ItemRegistry.FOREST_DWELLERS_BOW.get(), ForestDwellersBowRenderer::new);
+        AzItemRendererRegistry.register(BlockRegistry.HESTUS_GIFT_ITEM.get(), HestusGiftItemRenderer::new);
         AzArmorRendererRegistry.register(
             ZoraArmorRenderer::new,
             ItemRegistry.ZORA_HELMET.get(),

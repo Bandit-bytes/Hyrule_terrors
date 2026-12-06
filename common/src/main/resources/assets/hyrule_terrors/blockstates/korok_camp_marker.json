@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "grove=false": {
+      "model": "hyrule_terrors:block/korok_camp_marker"
+    },
+    "grove=true": {
+      "model": "hyrule_terrors:block/korok_camp_marker"
+    }
+  }
+}

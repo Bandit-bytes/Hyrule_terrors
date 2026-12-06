@@ -10,6 +10,7 @@ import net.bandit.hyrule_terrors.item.armor.sets.*;
 import net.bandit.hyrule_terrors.item.item.*;
 import net.bandit.hyrule_terrors.item.weapon.weapons.BokoblinArm;
 import net.bandit.hyrule_terrors.item.weapon.weapons.BoulderBreaker;
+import net.bandit.hyrule_terrors.item.weapon.weapons.ForestDwellersSwordItem;
 import net.bandit.hyrule_terrors.item.weapon.weapons.KnightsClaymore;
 import net.bandit.hyrule_terrors.item.weapon.weapons.SilverLongsword;
 import net.bandit.hyrule_terrors.item.weapon.weapons.SpikedMoblinClub;
@@ -422,6 +423,89 @@ public class ItemRegistry {
             0xFF88CC,
             0xFFF2B8,
             new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+        )
+    );
+
+    public static final RegistrySupplier<Item> KOROK_MAPLE_SPAWN_EGG = ITEMS.register(
+        "korok_maple_spawn_egg",
+        () -> new ArchitecturySpawnEggItem(
+            EntityRegistry.KOROK_MAPLE,
+            0x6E9B3B,
+            0xD99638,
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+        )
+    );
+
+    public static final RegistrySupplier<Item> KOROK_HEART_SPAWN_EGG = ITEMS.register(
+        "korok_heart_spawn_egg",
+        () -> new ArchitecturySpawnEggItem(
+            EntityRegistry.KOROK_HEART,
+            0x568B3C,
+            0xE6C64C,
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+        )
+    );
+
+    public static final RegistrySupplier<Item> KOROK_TALL_SPAWN_EGG = ITEMS.register(
+        "korok_tall_spawn_egg",
+        () -> new ArchitecturySpawnEggItem(
+            EntityRegistry.KOROK_TALL,
+            0x7D603D,
+            0x87C44A,
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+        )
+    );
+
+    public static final RegistrySupplier<Item> KOROK_BACKPACK_SPAWN_EGG = ITEMS.register(
+        "korok_backpack_spawn_egg",
+        () -> new ArchitecturySpawnEggItem(
+            EntityRegistry.KOROK_BACKPACK,
+            0x8B5A2B,
+            0x74BA45,
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+        )
+    );
+
+    public static final RegistrySupplier<Item> HESTU_SPAWN_EGG = ITEMS.register(
+        "hestu_spawn_egg",
+        () -> new ArchitecturySpawnEggItem(
+            EntityRegistry.HESTU,
+            0xD9D4A7,
+            0xD12E28,
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.RARE)
+        )
+    );
+
+    // Korok Rewards & Gear
+    public static final RegistrySupplier<Item> KOROK_SEED = ITEMS.register(
+        "korok_seed",
+        () -> new KorokSeedItem(
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.UNCOMMON)
+        )
+    );
+
+    public static final RegistrySupplier<Item> KOROK_SATCHEL = ITEMS.register(
+        "korok_satchel",
+        () -> new KorokSatchelItem(
+            new Item.Properties().stacksTo(1).arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.RARE)
+        )
+    );
+
+    public static final RegistrySupplier<Item> FOREST_DWELLERS_SWORD = ITEMS.register(
+        "forest_dwellers_sword",
+        () -> new ForestDwellersSwordItem(
+            Tiers.DIAMOND,
+            new Item.Properties().attributes(SwordItem.createAttributes(Tiers.DIAMOND, 3, -2.0F))
+                .durability(850)
+                .rarity(Rarity.RARE)
+                .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+        )
+    );
+
+    public static final RegistrySupplier<Item> FOREST_DWELLERS_BOW = ITEMS.register(
+        "forest_dwellers_bow",
+        () -> new ForestDwellersBowItem(
+            new Item.Properties().durability(640).rarity(Rarity.RARE).arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
         )
     );
 

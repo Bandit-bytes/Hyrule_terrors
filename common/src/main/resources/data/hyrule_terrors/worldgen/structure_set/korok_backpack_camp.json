@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "hyrule_terrors:korok_backpack_camp",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 24,
+    "separation": 12,
+    "frequency": 0.65,
+    "salt": 839104721
+  }
+}
