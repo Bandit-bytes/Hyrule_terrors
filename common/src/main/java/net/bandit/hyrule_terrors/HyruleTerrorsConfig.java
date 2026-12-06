@@ -465,7 +465,7 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.Category("korok")
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 0, max = 20)
-    public int hestuNaturalSpawnWeight = 2;
+    public int hestuNaturalSpawnWeight = 1;
 
     // Loot
     @ConfigEntry.Category("loot")

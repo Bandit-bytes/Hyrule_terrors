@@ -5,9 +5,9 @@
 ### New
 - **Koroks (4 Animated Variants)**: meet the **Maple Korok**, **Heart Korok**, **Tall Korok**, and **Backpack Korok**, each with custom models, leaf masks, animations, and gentle woodland companion behavior. Offer any discovered Korok an Apple, Golden Apple, or Simmered Fruit to befriend it and invite it home, right-click to toggle **Follow / Stay**, let staying Koroks nurture nearby crops and saplings, watch Maple Koroks hover on spinning leaf propellers, and hear them celebrate together at sunrise.
 - **Hidden Woodland Korok Puzzles & Lost Backpack Quest**:
-  - **Suspicious Leaf Pile**: warm autumn leaf heaps topped with a sprouting leaf crest — brush away, dig, or ignite them to uncover a hidden Korok and earn a **Korok Seed**.
-  - **Korok Flower Ring**: chase the shimmering Korok Flower Bud as it hops around a woodland ring until the final bud blooms.
-  - **Korok Pinwheel Stump**: climb onto the mossy pinwheel stump and shoot the floating targets that pop up around you.
+  - **Suspicious Leaf Pile**: warm autumn leaf heaps topped with a sprouting leaf crest — right-click or break them to scatter the leaves, uncover a hidden Korok, and earn a **Korok Seed**.
+  - **Korok Flower Ring**: complete the 8-flower ring around the sparkling Korok Flower Bud (or hand any flower directly to the bud) to bloom it and uncover a Korok.
+  - **Korok Pinwheel Stump**: right-click the mossy pinwheel stump to spin it up or shoot it from afar with any arrow/projectile to pop out a Korok.
   - **Lost Backpack Korok Camp**: spot a smoke signal from a waiting Korok friend, pick up the nearby exhausted Backpack Korok (piggyback or lead it), and reunite them for **2× Korok Seeds** and a Rupee reward.
 - **Hestu & Korok Groves**: find **Hestu** dancing with his red maracas in newly generated **Korok Groves** (or rarely wandering forests and meadows). Trade **Korok Seeds** in **Hestu's Korok Shop**, or hand him your **Korok Satchel** to trigger his celebratory maraca dance and expand its storage tier by tier (**9 → 18 → 27 → 36 → 54 slots**).
 - **3D Korok Satchel**: portable leather-and-leaf woodland pouch rendered in full 3D in hand and inventory, expandable up to 54 slots with Hestu.

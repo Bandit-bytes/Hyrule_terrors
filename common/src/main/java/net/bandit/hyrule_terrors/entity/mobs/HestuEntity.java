@@ -22,6 +22,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
@@ -50,6 +51,8 @@ import net.minecraft.world.item.trading.MerchantOffers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -133,11 +136,29 @@ public class HestuEntity extends PathfinderMob implements Merchant {
     ) {
         if (
             reason == MobSpawnType.SPAWNER || reason == MobSpawnType.COMMAND || reason == MobSpawnType.EVENT
-                || reason == MobSpawnType.STRUCTURE
+                || reason == MobSpawnType.STRUCTURE || reason == MobSpawnType.SPAWN_EGG
         ) {
             return true;
         }
-        return level.getRawBrightness(pos, 0) > 8 && level.getBlockState(pos.below()).isSolid();
+        // Keep wandering Hestu genuinely rare even in low-animal-weight biomes (Meadows, Cherry Groves)
+        if (random.nextInt(12) != 0) {
+            return false;
+        }
+        BlockState below = level.getBlockState(pos.below());
+        if (
+            level.getRawBrightness(pos, 0) <= 8 || !below.isSolid() || !below.getFluidState().isEmpty()
+                || below.is(BlockTags.LEAVES)
+        ) {
+            return false;
+        }
+        if (level instanceof ServerLevel sl) {
+            return sl.getEntitiesOfClass(HestuEntity.class, new AABB(pos).inflate(128.0D)).isEmpty();
+        }
+        return true;
+    }
+
+    public void setHomePos(BlockPos pos) {
+        this.homePos = pos.immutable();
     }
 
     @Override

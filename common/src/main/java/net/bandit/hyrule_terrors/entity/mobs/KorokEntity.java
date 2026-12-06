@@ -320,6 +320,10 @@ public class KorokEntity extends PathfinderMob {
         return this.homePos;
     }
 
+    public void setHomePos(BlockPos pos) {
+        this.homePos = pos.immutable();
+    }
+
     @Nullable
     public Player getOwnerPlayer() {
         if (this.ownerUuid == null || !(this.level() instanceof ServerLevel sl)) {
@@ -340,7 +344,7 @@ public class KorokEntity extends PathfinderMob {
         if (this.homePos == null) {
             this.homePos = this.blockPosition().immutable();
         }
-        if (reason == MobSpawnType.STRUCTURE) {
+        if (reason == MobSpawnType.STRUCTURE || reason == MobSpawnType.SPAWN_EGG) {
             this.setPersistenceRequired();
         }
         return data;

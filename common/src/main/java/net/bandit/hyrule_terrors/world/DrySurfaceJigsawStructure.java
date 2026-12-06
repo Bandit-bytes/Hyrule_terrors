@@ -1,20 +1,23 @@
 package net.bandit.hyrule_terrors.world;
 
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.MapCodec;
 import net.bandit.hyrule_terrors.registry.StructureTypeRegistry;
 import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 
 import java.util.Optional;
 
 /**
- * Dry-land Jigsaw structure wrapper that rejects lakes, rivers, ponds, coastal water, and sheer cliff edges across the
- * structure's footprint before delegating to vanilla {@link JigsawStructure}.
+ * Dry-land Jigsaw structure wrapper that inspects the exact rotated structure bounding box (+ 1-block dry border) and
+ * rejects lakes, rivers, ponds, coastal shorelines, and steep cliff slopes before accepting placement.
  */
 public class DrySurfaceJigsawStructure extends Structure {
 
@@ -23,9 +26,7 @@ public class DrySurfaceJigsawStructure extends Structure {
         s -> s.delegate
     );
 
-    private static final int FOOTPRINT_HALF = 5;
-
-    private static final int MAX_SLOPE_DELTA = 5;
+    private static final int MARGIN = 1;
 
     private final JigsawStructure delegate;
 
@@ -43,18 +44,34 @@ public class DrySurfaceJigsawStructure extends Structure {
 
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext ctx) {
-        int cx = ctx.chunkPos().getMiddleBlockX();
-        int cz = ctx.chunkPos().getMiddleBlockZ();
+        Optional<GenerationStub> maybeStub = this.delegate.findGenerationPoint(ctx);
+        if (maybeStub.isEmpty()) {
+            return Optional.empty();
+        }
+        GenerationStub stub = maybeStub.get();
+        StructurePiecesBuilder builder = stub.getPiecesBuilder();
+        if (builder.isEmpty()) {
+            return Optional.empty();
+        }
+
+        BoundingBox box = builder.getBoundingBox();
         ChunkGenerator gen = ctx.chunkGenerator();
         int seaLevel = gen.getSeaLevel();
 
+        int minX = box.minX() - MARGIN;
+        int maxX = box.maxX() + MARGIN;
+        int minZ = box.minZ() - MARGIN;
+        int maxZ = box.maxZ() + MARGIN;
+
+        int[] xs = sampleAxis(minX, maxX);
+        int[] zs = sampleAxis(minZ, maxZ);
+
+        int maxSlope = (box.getXSpan() >= 10 || box.getZSpan() >= 10) ? 4 : 3;
         int minY = Integer.MAX_VALUE;
         int maxY = Integer.MIN_VALUE;
 
-        for (int ox = -FOOTPRINT_HALF; ox <= FOOTPRINT_HALF; ox += FOOTPRINT_HALF) {
-            for (int oz = -FOOTPRINT_HALF; oz <= FOOTPRINT_HALF; oz += FOOTPRINT_HALF) {
-                int x = cx + ox;
-                int z = cz + oz;
+        for (int x : xs) {
+            for (int z : zs) {
                 int surfaceY = gen.getFirstOccupiedHeight(
                     x,
                     z,
@@ -70,7 +87,7 @@ public class DrySurfaceJigsawStructure extends Structure {
                     ctx.randomState()
                 );
 
-                // Reject if water/liquid sits above the terrain floor or at/below sea level
+                // Reject if water/liquid sits above terrain floor or terrain sits at/below sea level
                 if (surfaceY != floorY || surfaceY <= seaLevel) {
                     return Optional.empty();
                 }
@@ -91,11 +108,22 @@ public class DrySurfaceJigsawStructure extends Structure {
             }
         }
 
-        if (maxY - minY > MAX_SLOPE_DELTA) {
+        if (maxY - minY > maxSlope) {
             return Optional.empty();
         }
 
-        return this.delegate.findGenerationPoint(ctx);
+        return Optional.of(new GenerationStub(stub.position(), Either.right(builder)));
+    }
+
+    /** Samples an axis at ~3-block intervals, always covering both endpoints and the midpoint. */
+    private static int[] sampleAxis(int min, int max) {
+        int span = Math.max(1, max - min);
+        int steps = Math.max(2, (span + 2) / 3);
+        int[] out = new int[steps + 1];
+        for (int i = 0; i <= steps; i++) {
+            out[i] = min + (span * i) / steps;
+        }
+        return out;
     }
 
     @Override
