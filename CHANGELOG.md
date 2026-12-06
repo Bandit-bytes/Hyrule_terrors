@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.7.3 - Bokoblin Camp Spawning & Boss Spacing Fix
+
+### Fixed
+- **Empty Bokoblin camp structures**: updated all embedded Bokoblins in `bokoblin_fort`, `bokoblin_fort_tree_1`, and `bokoblin_fort_tree_2` to `PersistenceRequired: 1b` (and marked `MobSpawnType.STRUCTURE` Bokoblins persistent in `Bokoblin.finalizeSpawn`) so camp defenders no longer immediately despawn before players arrive.
+- **Bokoblin camp campfire respawn block**: allowed Bokoblins spawning inside `#hyrule_terrors:bokoblin_camp` structures to bypass the `blockLight > 4` check so camp `spawn_overrides` work even around lit campfires; also moved Bokoblin forts to `top_layer_modification` so trees no longer grow inside them.
+- **Hinox Clearing & Guardian Ruins separation**: added a 10-chunk (160-block) `exclusion_zone` between `guardian_ruins` and `hinox_clearing` (plus 6 chunks for `great_fairy_fountain`) and focused `hinox_spawn_in` on forests, taigas, jungles, swamps, and meadows while keeping `guardian_spawn_in` on plains, meadows, and savannas so the two bosses don't spawn on top of each other while still allowing occasional encounters in the same region.
+
 ## 2.7.2 - Boss Clearing Sanitation & Guardian Leg Collapse Physics
 
 ### Fixed

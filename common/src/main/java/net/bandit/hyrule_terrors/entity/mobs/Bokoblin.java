@@ -7,6 +7,7 @@ import net.bandit.hyrule_terrors.registry.BlockRegistry;
 import net.bandit.hyrule_terrors.registry.ItemRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -16,6 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
@@ -34,6 +36,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
 
@@ -49,6 +52,11 @@ public class Bokoblin extends AbstractTerrorMob {
 
     private static final ResourceLocation BOKOBLIN_HEAD_ID =
         ResourceLocation.fromNamespaceAndPath("hyrule_terrors", "bokoblin_head");
+
+    private static final TagKey<Structure> BOKOBLIN_CAMP_TAG = TagKey.create(
+        Registries.STRUCTURE,
+        HyruleTerrorsMod.modResource("bokoblin_camp")
+    );
 
     private static final EntityDataAccessor<Boolean> HORN_BLOWER =
         SynchedEntityData.defineId(Bokoblin.class, EntityDataSerializers.BOOLEAN);
@@ -222,13 +230,22 @@ public class Bokoblin extends AbstractTerrorMob {
     public boolean checkSpawnRules(LevelAccessor level, MobSpawnType spawnType) {
         if (level.getDifficulty() == Difficulty.PEACEFUL)
             return false;
+        if (spawnType == MobSpawnType.STRUCTURE || spawnType == MobSpawnType.CHUNK_GENERATION)
+            return true;
 
         BlockPos pos = this.blockPosition();
         int blockLight = level.getBrightness(LightLayer.BLOCK, pos);
-        if (blockLight > 4)
+        if (blockLight > 4 && !isInsideBokoblinCamp(level, pos))
             return false;
 
         return super.checkSpawnRules(level, spawnType);
+    }
+
+    private static boolean isInsideBokoblinCamp(LevelAccessor level, BlockPos pos) {
+        if (level instanceof ServerLevel serverLevel) {
+            return serverLevel.structureManager().getStructureWithPieceAt(pos, BOKOBLIN_CAMP_TAG).isValid();
+        }
+        return false;
     }
 
     @Override
@@ -275,6 +292,9 @@ public class Bokoblin extends AbstractTerrorMob {
         @Nullable SpawnGroupData spawnData
     ) {
         SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, spawnData);
+        if (reason == MobSpawnType.STRUCTURE || reason == MobSpawnType.CHUNK_GENERATION) {
+            this.setPersistenceRequired();
+        }
 
         boolean horn = this.random.nextInt(6) == 0;
         this.setHornBlower(horn);
