@@ -201,7 +201,8 @@ public final class BotwCookingRecipes {
             || item == Items.MELON_SLICE || item == Items.CHORUS_FRUIT || item == Items.CARROT
             || item == Items.POTATO || item == Items.BAKED_POTATO || item == Items.BEETROOT
             || item == Items.PUMPKIN || item == Items.HONEY_BOTTLE || item == Items.SUGAR
-            || item == Items.WHEAT || item == Items.BREAD || item == Items.EGG;
+            || item == Items.WHEAT || item == Items.BREAD || item == Items.EGG
+            || item == ItemRegistry.MIGHTY_BANANAS.get();
     }
 
     private static boolean isHeartyBooster(Item item) {
@@ -211,7 +212,8 @@ public final class BotwCookingRecipes {
     }
 
     private static boolean isMightyBooster(Item item) {
-        return item == ItemRegistry.CHUCHU_JELLY_RED.get()
+        return item == ItemRegistry.MIGHTY_BANANAS.get()
+            || item == ItemRegistry.CHUCHU_JELLY_RED.get()
             || item == ItemRegistry.LIZALFOS_TAIL.get()
             || item == ItemRegistry.HINOX_TOOTH.get()
             || item == Items.BLAZE_POWDER;

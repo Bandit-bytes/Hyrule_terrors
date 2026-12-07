@@ -20,10 +20,11 @@
 ---
 
 Hyrule Terrors brings the wilds of Hyrule into your world. Bokoblin camps dot the plains, Stalmoblins rise after dark,
-Chuchus take on the elements around them, Keese swarm the caves, towering Hinoxes snore in hidden clearings, dormant
-Guardian Stalkers keep watch over ancient ruins, Blood Moons stain the Overworld sky crimson, Great Fairy Fountains
-shelter glowing fairies and ancient armor blessings, and cozy BotW Cooking Pots let you simmer 3D Hyrule meals over an
-open campfire.
+Chuchus take on the elements around them, Keese swarm the caves, hidden Koroks wait under woodland puzzles for you to
+bring their seeds to Hestu, towering Hinoxes snore in hidden clearings, dormant Guardian Stalkers keep watch over
+ancient ruins, Master Kohga challenges intruders inside Yiga Hideout Canyon Arenas, Blood Moons stain the Overworld sky
+crimson, Great Fairy Fountains shelter glowing fairies and ancient armor blessings, and cozy BotW Cooking Pots let you
+simmer 3D Hyrule meals over an open campfire.
 
 > This is the **1.20.1** version (Fabric & Forge), on the `1.20.1` branch. The 1.21.1 version (Fabric & NeoForge) is
 > on [`master`](https://github.com/Bandit-bytes/Hyrule_terrors/tree/master). Both get the same content.
@@ -32,8 +33,9 @@ open campfire.
 
 | Monster | Where | What to know |
 |---|---|---|
-| **Guardian Stalker** *(Boss)* | Ancient Guardian Ruins (plains, sunflower plains, meadows, savannas) | A colossal six-legged Sheikah war machine that spawns dormant until approached. Tracks targets with an independent 360° rotating turret and fires a devastating two-stage plasma laser (targeting beam + explosive bolt). **Perfect-Parry** the beam back with any shield (3 parries defeat it), hack off all **6 legs** individually to stagger, immobilize, and pop out bonus parts, or shoot its glowing cyclops eye to stun it (**Ancient Arrows** to the eye vaporize it instantly). Drops **Ancient Screws**, **Springs**, **Gears**, **Ancient Cores**, and Rupees. |
-| **Red Hinox** *(Boss)* | Hinox Clearings (forests, jungles, meadows, taigas) | A towering Overworld cyclops boss that spawns asleep. Sneak up to steal weapons off its necklace, fight through its 5-attack moveset (hand slam, clap smash, stomp, belly flop, boulder/log throw), or shoot its glowing eye to stun it for bonus melee damage. Drops **Hinox Toenails**, **Teeth**, **Guts**, Rupees, fruits, and occasionally the **Great Fairy Fountain Music Disc**. |
+| **Master Kohga** *(Boss)* | Yiga Hideout Canyon Arenas (deserts, badlands, savannas) | The eccentric Leader of the Yiga Clan in a full **3-phase boss fight** featuring a BotW-style **Boss Title Card**, lower-screen dialogue HUD, and an original streamer-safe **Minecraft Note Block boss theme**. Surrounds himself with an invincible Crimson Yiga Barrier and conjures glowing **Yiga Iron Orbs** — interrupt his cast with an arrow to drop them on his own head, **timed-parry** hurled orbs back with a shield, toss **Mighty Bananas** to bait him out of hiding, and dodge his Phase 3 **Giant Spiked Iron Ball** (*"The Big One!"*). Drops the **Windcleaver**, **Yiga Earthwake Scroll**, **Kohga's Mask**, **Master Kohga Music Disc**, **Mighty Bananas**, and Rupees. |
+| **Guardian Stalker** *(Boss)* | Ancient Guardian Ruins (plains, sunflower plains, meadows, savannas) | A colossal six-legged Sheikah war machine that spawns dormant until approached (triggers a BotW-style **Boss Title Card**). Tracks targets with an independent 360° rotating turret and fires a devastating two-stage plasma laser (targeting beam + explosive bolt). **Perfect-Parry** the beam back with any shield (3 parries defeat it), hack off all **6 legs** individually to stagger, immobilize, and pop out bonus parts, or shoot its glowing cyclops eye to stun it (**Ancient Arrows** to the eye vaporize it instantly). Drops **Ancient Screws**, **Springs**, **Gears**, **Ancient Cores**, and Rupees. |
+| **Red Hinox** *(Boss)* | Hinox Clearings (forests, jungles, meadows, taigas) | A towering Overworld cyclops boss that spawns asleep (triggers a BotW-style **Boss Title Card** when woken). Sneak up to steal weapons off its necklace, fight through its 5-attack moveset (hand slam, clap smash, stomp, belly flop, boulder/log throw), or shoot its glowing eye to stun it for bonus melee damage. Drops **Hinox Toenails**, **Teeth**, **Guts**, Rupees, fruits, and occasionally the **Great Fairy Fountain Music Disc**. |
 | **Bokoblin** | Plains, forests, Bokoblin forts | Carries crude weapons. Horn-blowers alert the whole camp; wear a **Bokoblin Head** to walk among them unnoticed. |
 | **Stalmoblin** | Plains, forests, savannas and taigas, at night | A skeletal Moblin, usually swinging a **Spiked Moblin Club**. Undead, so Smite hurts it and healing harms it, and it burns in daylight. |
 | **Lizalfos** | Mountains, forests | Fast and tough. Sometimes wields a **Lizal Spear**, and scrambles away when badly hurt. |
@@ -44,16 +46,25 @@ open campfire.
 | **Keese** | Caves across the Overworld | Swooping cave bats. |
 | **Fire / Ice / Electric Keese** | Nether & badlands / snowy biomes / deserts & savannas | Every bite burns, freezes, or shocks, and they burst with their element on death. |
 
+## Koroks & Hestu
+
+- **Koroks (4 Animated Variants)**: discover the **Maple Korok**, **Heart Korok**, **Tall Korok**, and **Backpack Korok** hidden across forests and meadows. Offer any uncovered Korok an Apple, Golden Apple, or Simmered Fruit to befriend it — toggle **Follow / Stay** on right-click, let staying Koroks nurture nearby crops and saplings, and catch them celebrating together at sunrise.
+- **Hidden Woodland Puzzles**: solve **Suspicious Leaf Piles**, **Korok Flower Rings**, **Korok Pinwheel Stumps** (spin or shoot with an arrow), and **Lost Backpack Korok Camps** (carry or guide a tired Backpack Korok back to its friend's smoke signal) to earn **Korok Seeds**.
+- **Hestu & Korok Groves**: find **Hestu** dancing with his maracas in **Korok Groves** to trade Korok Seeds in his shop, earn **Hestu's Gift**, or expand your portable 3D **Korok Satchel** tier by tier (**9 → 18 → 27 → 36 → 54 slots**).
+
 ## Blood Moon, Great Fairy Fountains & Fairies
 
-- **Blood Moon**: a configurable Overworld night event (default every 8 nights) that turns the moon, sky, clouds, and fog deep crimson with drifting embers. Spawns extra Hyrule monster packs, grants bonus Rupee and Ancient Part drops, and resurrects defeated Hinoxes and Guardian Stalkers at their home structures. Admins can control it with `/hyruleterrors bloodmoon start|stop|status`.
+- **Blood Moon**: a configurable Overworld night event (default every 8 nights) that turns the moon, sky, clouds, and fog deep crimson with drifting embers. Spawns extra Hyrule monster packs, grants bonus Rupee and Ancient Part drops, and resurrects defeated **Master Kohgas**, **Hinoxes**, and **Guardian Stalkers** at their home structures. Admins can control it with `/hyruleterrors bloodmoon start|stop|status`.
 - **Great Fairy Fountain**: a glowing sanctuary structure generating in forests, meadows, cherry groves, and flower forests. Plays proximity note-block fountain music, grants Regeneration near the spring, spawns wild Fairies, and enhances any Hyrule armor set piece from `★` up to `★★★★` for extra Armor and Armor Toughness. Maxing a piece to `★★★★` also gifts the **Great Fairy Fountain Music Disc**. Mineable with a pickaxe so you can relocate it.
 - **Catchable Fairies & Bottled Fairies**: glowing fairies in 5 colors (**Pink**, **Blue**, **Yellow**, **Green**, **Purple**) flutter around Great Fairy Fountains and rarely in Cherry Groves, Flower Forests, and Meadows. Fairies flee running players — crouch or drink a Sneaky Elixir and right-click with a **Glass Bottle** to catch a matching **Bottled Fairy**. Keep any Bottled Fairy in your inventory to automatically revive from fatal damage, right-click while injured to heal, or Sneak + Right-Click to release it.
 
-## Weapons & Shields
+## Weapons, Shields & Boss Relics
 
 - **Master Sword**: awakens near sculk, bosses, evil mobs, or in the Nether/End, dealing bonus damage to evil foes. **At full health, right-click to fire a Sword Beam.** Sleeps in Ancient City chests.
 - **Hylian Shield**: enormous durability, fireproof while held, and when raised in a thunderstorm it calls lightning down on nearby monsters. Also withstands Guardian lasers with minimal durability loss and grants a wider Perfect Parry window.
+- **Windcleaver**: 3D curved katana of the Yiga Clan dropped by **Master Kohga** (repaired with Diamonds, Netherite Scrap, or Red Rupees). **Right-click** to unleash a piercing horizontal **Crimson Wind-Slash** crescent across enemies — empowered into a faster gold-crimson slash with shorter cooldown while wearing **Kohga's Mask**.
+- **Yiga Earthwake Scroll**: secret Yiga jutsu scroll dropped by **Master Kohga** (repaired with Mighty Bananas, Red Rupees, or Amethyst Shards). **Right-click** to send a ground-tracking **Earthwake** seismic wave that erupts beneath targets, launching and slowing them — boosted in damage, radius, and speed while wearing **Kohga's Mask**.
+- **Forest Dweller's Sword & Forest Dweller's Bow**: Korok woodland gear earned from Hestu. The **Forest Dweller's Sword** triggers a leafy **Woodland Flourish** on every 3rd strike (`+3` magic damage & brief Slowness), and the 3D animated **Forest Dweller's Bow** fires a **Triple-Shot** spread while consuming only 1 arrow.
 - **Ancient Shield**: hard-light Sheikah shield crafted from Guardian parts (repaired with **Ancient Gears**). Automatically reflects incoming Guardian lasers straight back into the Guardian's eye whenever held up — with zero durability cost on a timed Perfect Parry.
 - **Ancient Bow**: 3D Sheikah compound recurve bow with sculpted cam housings, swept wing blades, sniper sight rod, and electric-blue hard-light bowstring (repaired with **Ancient Gears**). Fires arrows faster, flatter, and with +35% base damage and pinpoint accuracy, supporting all vanilla bow enchantments.
 - **Ancient Arrow**: high-velocity Sheikah energy arrow with reduced gravity. Deals heavy burst damage to normal mobs and bosses, deals massive damage to Guardian bodies, and **instantly vaporizes Guardian Stalkers on a direct eye shot**.
@@ -76,11 +87,14 @@ Every set has a full-set bonus and can be upgraded from `★` up to `★★★�
 | Phantom | Strength and Resistance |
 | Sheikah Stealth | **Shadow Step**: Night Speed Up (Speed II after sunset), nimble crouching, and silent approach around Fairies, sleeping Hinoxes (including silent necklace steals), and dormant Guardian Stalkers |
 
+- **Kohga's Mask** *(Standalone Boss Trophy Helm)*: wearable 3D Yiga Clan Chief mask dropped by **Master Kohga** (enchantable, repaired with Mighty Bananas or Red Rupees). Grants passive **Speed I**, **Mighty Banana Mastery** (eating Mighty Bananas grants Strength II, Speed I, and `+2` bonus hearts), and **Yiga Technique Synergy** empowering both the **Windcleaver** and **Yiga Earthwake Scroll**.
+
 ## Cooking Pot & 3D BotW Meals
 
 Craft a cast-iron **Cooking Pot** (Iron Ingots + Campfire + Cobblestone), place it down, and right-click to toss in **1–5 ingredients** (fruits, meats, fish, mushrooms, Golden Apples, Chuchu Jellies, Hinox/monster parts, or Bottled Fairies). Cooking begins automatically on the 5th ingredient, after a short pause, or immediately on **Sneak + Right-Click** — bouncing, simmering, and popping out hot **3D cooked dishes**!
 
 - **Batch Bonus & Blood Moon Critical Cooks**: tossing 3–4 ingredients yields 2× servings, 5 ingredients yields 3×, and cooking during a **Blood Moon** guarantees a **Critical Cook** for bonus output.
+- **Mighty Bananas**: tropical Yiga favorite found from breaking Jungle Leaves, in Jungle/Desert/Yiga Hideout chests, from Wandering Traders, or dropped by Master Kohga. Eat raw for **Strength (0:45)**, toss on the ground to distract Master Kohga mid-fight, cook in a Cooking Pot for **Mighty Meat Skewers**, or brew into **Mighty Elixirs**.
 
 | Dish | Ingredients | Effects |
 |---|---|---|
@@ -89,7 +103,7 @@ Craft a cast-iron **Cooking Pot** (Iron Ingots + Campfire + Cobblestone), place 
 | **Seafood Skewer** | Salmon, cod, tropical fish, kelp | Restores +2 hearts + Dolphin's Grace & Water Breathing |
 | **Mushroom Skewer** | Red/brown mushrooms or Nether fungi | Restores +1.5 hearts + Speed & Night Vision |
 | **Hearty Simmered Fruit** | Golden Apple/Carrot, Glistering Melon, or Hinox Guts + food | Full heal + Absorption III (+6 extra hearts) |
-| **Mighty Meat Skewer** | Red Chuchu Jelly, Lizalfos Tail, Hinox Tooth, or Blaze Powder + food | Restores +2 hearts + Strength II |
+| **Mighty Meat Skewer** | Mighty Bananas, Red Chuchu Jelly, Lizalfos Tail, Hinox Tooth, or Blaze Powder + food | Restores +2 hearts + Strength II |
 | **Tough Meat & Mushroom Skewer** | White Chuchu Jelly, Hinox Toenail, or Iron Nugget + food | Restores +2 hearts + Resistance II |
 | **Fairy Tonic** | Any Bottled Fairy (returns empty Glass Bottle) | Restores +7 hearts + Regeneration II & Absorption |
 | **Dubious Food** | Monster parts or inedible junk | Classic censored gag meal (+0.5 heart) |
@@ -115,7 +129,10 @@ Brew elixirs at a crafting table from a **glass bottle + Chuchu jelly + a monste
   - **Ancient Gear**: crafts **Ancient Arrows** (3×), the **Ancient Bow**, **Ancient Shield**, and **Ancient Horse Armor**, **repairs the Ancient Bow and Ancient Shield** on an anvil, buys 3× Ancient Arrows from Wandering Traders (with 1 Red Rupee), and sells for Blue Rupees (2 → 2 Blue Rupees).
   - **Ancient Core**: rare Guardian core used to craft the **Ancient Bow**, **Ancient Shield**, **Ancient Horse Armor**, and bulk **Ancient Arrows** (8× per core), or sold to Wandering Traders (1 → 2 Red Rupees).
 - **Hinox Parts**: **Hinox Guts**, **Teeth**, and **Toenails** craft double-yield Hearty, Mighty, and Tough Elixirs (and Toenails also craft into Bone Meal), power high-tier Great Fairy armor upgrades, and sell to Wandering Traders for Blue and Red Rupees.
-- **Rupees**: Green (1), Blue (5) and Red (20). Monsters drop them and they convert at a crafting table. Wandering Traders buy monster and Ancient parts for Rupees and sell elixirs, Ancient Arrows, the Hylian Shield, the Master Sword, and the **Great Fairy Fountain Music Disc**.
+- **Music Discs**:
+  - **Hyrule Terrors - Master Kohga** *(45s)*: guaranteed drop from defeating **Master Kohga** — plays an authentic Minecraft Note Block arrangement of the full 3-phase boss theme (including the comic banana/stun bridge, Phase 3 tempo surge, and victory fanfare).
+  - **Hyrule Terrors - Great Fairy Fountain** *(54s)*: gifted on your first `★★★★` Great Fairy armor upgrade, occasionally dropped by Hinoxes, or sold by Wandering Traders.
+- **Rupees**: Green (1), Blue (5) and Red (20). Monsters drop them and they convert at a crafting table. Wandering Traders buy monster and Ancient parts for Rupees and sell Mighty Bananas, elixirs, Ancient Arrows, the Hylian Shield, the Master Sword, and the **Great Fairy Fountain Music Disc**.
 
 ## Installation
 
@@ -132,8 +149,9 @@ Hyrule Terrors must be installed on **both the client and the server**.
 
 ## Configuration
 
-Mob health, damage, movement speed and spawn weights, plus Guardian Stalker, Hinox, Blood Moon, Great Fairy Fountain,
-Catchable Fairies, Cooking Pot, Master Sword, and legendary chest loot options, can all be changed in
+Mob health, damage, movement speed and spawn weights, plus Master Kohga (health, dialogue/title cards, Note Block boss
+music, Blood Moon respawn), Guardian Stalker, Hinox, Koroks & Hestu, Blood Moon, Great Fairy Fountain, Catchable
+Fairies, Cooking Pot, Master Sword, and legendary chest loot options, can all be changed in
 `config/hyrule_terrors.json5` or in-game (Mod Menu on Fabric, the Mods screen on Forge). The Ancient Horse whistle
 keybind defaults to `H` and can be rebound under **Options → Controls → Key Binds → Hyrule Terrors**.
 

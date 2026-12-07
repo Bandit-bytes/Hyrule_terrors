@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "hyrule_terrors:yiga_hideout_arena",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 28,
+    "separation": 12,
+    "frequency": 0.85,
+    "salt": 842917361,
+    "exclusion_zone": {
+      "other_set": "hyrule_terrors:guardian_ruins",
+      "chunk_count": 10
+    }
+  }
+}

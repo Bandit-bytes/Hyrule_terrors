@@ -15,6 +15,7 @@ import net.bandit.hyrule_terrors.item.weapon.weapons.ForestDwellersSwordItem;
 import net.bandit.hyrule_terrors.item.weapon.weapons.KnightsClaymore;
 import net.bandit.hyrule_terrors.item.weapon.weapons.SilverLongsword;
 import net.bandit.hyrule_terrors.item.weapon.weapons.SpikedMoblinClub;
+import net.bandit.hyrule_terrors.item.weapon.weapons.WindcleaverItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -378,6 +379,19 @@ public class ItemRegistry {
         )
     );
 
+    public static final RegistrySupplier<Item> MUSIC_DISC_MASTER_KOHGA = ITEMS.register(
+        "music_disc_master_kohga",
+        () -> new ArchitecturyRecordItem(
+            12,
+            SoundRegistry.MUSIC_DISC_MASTER_KOHGA,
+            new Item.Properties()
+                .stacksTo(1)
+                .rarity(Rarity.EPIC)
+                .arch$tab(TabRegistry.HYRULE_TERRORS_TAB),
+            45
+        )
+    );
+
     private static RegistrySupplier<Item> bottledFairy(String id, FairyVariant variant) {
         return ITEMS.register(
             id,
@@ -470,6 +484,16 @@ public class ItemRegistry {
             0xD9D4A7,
             0xD12E28,
             new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.RARE)
+        )
+    );
+
+    public static final RegistrySupplier<Item> MASTER_KOHGA_SPAWN_EGG = ITEMS.register(
+        "master_kohga_spawn_egg",
+        () -> new ArchitecturySpawnEggItem(
+            EntityRegistry.MASTER_KOHGA,
+            0xB51C22,
+            0xF2E8D5,
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.EPIC)
         )
     );
 
@@ -743,7 +767,14 @@ public class ItemRegistry {
         )
     );
 
-    // BotW 3D Cooked Foods
+    // BotW Ingredients & 3D Cooked Foods
+    public static final RegistrySupplier<Item> MIGHTY_BANANAS = ITEMS.register(
+        "mighty_bananas",
+        () -> new MightyBananasItem(
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.UNCOMMON)
+        )
+    );
+
     private static RegistrySupplier<Item> cookedFood(
         String id,
         Rarity rarity,
@@ -1017,6 +1048,36 @@ public class ItemRegistry {
                 .rarity(Rarity.UNCOMMON)
                 .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
         )
+    );
+
+    // Master Kohga & Yiga Clan Rewards
+    public static final RegistrySupplier<Item> WINDCLEAVER = ITEMS.register(
+        "windcleaver",
+        () -> new WindcleaverItem(
+            Tiers.NETHERITE,
+            5,
+            -2.1F,
+            new Item.Properties()
+                .durability(1850)
+                .rarity(Rarity.EPIC)
+                .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+        )
+    );
+
+    public static final RegistrySupplier<Item> EARTHWAKE_SCROLL = ITEMS.register(
+        "earthwake_scroll",
+        () -> new EarthwakeScrollItem(
+            new Item.Properties()
+                .stacksTo(1)
+                .durability(64)
+                .rarity(Rarity.EPIC)
+                .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+        )
+    );
+
+    public static final RegistrySupplier<Item> KOHGA_MASK = ITEMS.register(
+        "kohga_mask",
+        () -> new KohgaMaskItem(armorProps(ArmorItem.Type.HELMET, NETHERITE_DURABILITY, Rarity.EPIC))
     );
 
     public static void register() {

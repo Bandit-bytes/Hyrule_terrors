@@ -30,6 +30,8 @@ public class BloodMoonSavedData extends SavedData {
 
     private final List<GladeEntry> guardianRuins = new ArrayList<>();
 
+    private final List<GladeEntry> yigaArenas = new ArrayList<>();
+
     public static final class GladeEntry {
 
         public final BlockPos pos;
@@ -84,12 +86,20 @@ public class BloodMoonSavedData extends SavedData {
         return guardianRuins;
     }
 
+    public List<GladeEntry> getYigaArenas() {
+        return yigaArenas;
+    }
+
     public void recordClearedHinoxGlade(BlockPos homePos) {
         recordSite(hinoxGlades, homePos);
     }
 
     public void recordClearedGuardianRuin(BlockPos homePos) {
         recordSite(guardianRuins, homePos);
+    }
+
+    public void recordClearedYigaArena(BlockPos homePos) {
+        recordSite(yigaArenas, homePos);
     }
 
     private void recordSite(List<GladeEntry> list, BlockPos homePos) {
@@ -125,6 +135,16 @@ public class BloodMoonSavedData extends SavedData {
         setDirty();
     }
 
+    public void queueAllYigaArenasForRespawn() {
+        if (yigaArenas.isEmpty()) {
+            return;
+        }
+        for (GladeEntry entry : yigaArenas) {
+            entry.pendingRespawn = true;
+        }
+        setDirty();
+    }
+
     @Override
     public CompoundTag save(CompoundTag tag) {
         tag.putBoolean("Active", active);
@@ -152,6 +172,17 @@ public class BloodMoonSavedData extends SavedData {
             ruinsTag.add(g);
         }
         tag.put("GuardianRuins", ruinsTag);
+
+        ListTag yigaTag = new ListTag();
+        for (GladeEntry entry : yigaArenas) {
+            CompoundTag g = new CompoundTag();
+            g.putInt("X", entry.pos.getX());
+            g.putInt("Y", entry.pos.getY());
+            g.putInt("Z", entry.pos.getZ());
+            g.putBoolean("Pending", entry.pendingRespawn);
+            yigaTag.add(g);
+        }
+        tag.put("YigaArenas", yigaTag);
         return tag;
     }
 
@@ -173,6 +204,13 @@ public class BloodMoonSavedData extends SavedData {
             CompoundTag g = ruinsTag.getCompound(i);
             BlockPos pos = new BlockPos(g.getInt("X"), g.getInt("Y"), g.getInt("Z"));
             data.guardianRuins.add(new GladeEntry(pos, g.getBoolean("Pending")));
+        }
+
+        ListTag yigaTag = tag.getList("YigaArenas", Tag.TAG_COMPOUND);
+        for (int i = 0; i < yigaTag.size(); i++) {
+            CompoundTag g = yigaTag.getCompound(i);
+            BlockPos pos = new BlockPos(g.getInt("X"), g.getInt("Y"), g.getInt("Z"));
+            data.yigaArenas.add(new GladeEntry(pos, g.getBoolean("Pending")));
         }
         return data;
     }

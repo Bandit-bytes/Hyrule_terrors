@@ -9,6 +9,7 @@ import net.bandit.hyrule_terrors.entity.projectile.GuardianLaserEntity;
 import net.bandit.hyrule_terrors.helper.GuardianAnimationDispatcher;
 import net.bandit.hyrule_terrors.item.armor.sets.StealthArmorItem;
 import net.bandit.hyrule_terrors.item.item.MasterSword;
+import net.bandit.hyrule_terrors.kohga.KohgaHudManager;
 import net.bandit.hyrule_terrors.registry.ItemRegistry;
 import net.bandit.hyrule_terrors.registry.SoundRegistry;
 import net.bandit.hyrule_terrors.world.BossClearingSanitizer;
@@ -677,6 +678,16 @@ public class GuardianStalker extends Monster {
         setGuardianState(STATE_AWAKENING, 26);
         boolean allowBar = HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.guardianShowBossBar;
         this.bossEvent.setVisible(allowBar);
+        if (allowBar && this.level() instanceof ServerLevel sl) {
+            KohgaHudManager.sendBossTitleCard(
+                sl,
+                this.getBoundingBox().inflate(48.0D),
+                "title.hyrule_terrors.guardian_stalker",
+                "title.hyrule_terrors.guardian_stalker.subtitle",
+                76,
+                0x32D8FF
+            );
+        }
         if (waker != null && !(waker instanceof Player p && (p.isCreative() || p.isSpectator()))) {
             this.setTarget(waker);
         }

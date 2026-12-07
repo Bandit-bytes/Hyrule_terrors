@@ -14,6 +14,7 @@ import net.bandit.hyrule_terrors.entity.mobs.AbstractFlyTerrorMob;
 import net.bandit.hyrule_terrors.entity.mobs.AbstractTerrorMob;
 import net.bandit.hyrule_terrors.entity.mobs.GuardianStalker;
 import net.bandit.hyrule_terrors.entity.mobs.Hinox;
+import net.bandit.hyrule_terrors.entity.mobs.MasterKohga;
 import net.bandit.hyrule_terrors.registry.EntityRegistry;
 import net.bandit.hyrule_terrors.registry.ItemRegistry;
 import net.bandit.hyrule_terrors.registry.SoundRegistry;
@@ -144,6 +145,9 @@ public final class BloodMoonManager {
             if (cfg == null || cfg.bloodMoonRespawnGuardians) {
                 processPendingGuardianRespawns(level, data);
             }
+            if (cfg == null || cfg.bloodMoonRespawnKohga) {
+                processPendingKohgaRespawns(level, data);
+            }
         }
     }
 
@@ -175,6 +179,10 @@ public final class BloodMoonManager {
         if (cfg == null || cfg.bloodMoonRespawnGuardians) {
             data.queueAllGuardianRuinsForRespawn();
             processPendingGuardianRespawns(level, data);
+        }
+        if (cfg == null || cfg.bloodMoonRespawnKohga) {
+            data.queueAllYigaArenasForRespawn();
+            processPendingKohgaRespawns(level, data);
         }
 
         syncOverworldPlayers(level, true);
@@ -433,6 +441,54 @@ public final class BloodMoonManager {
         }
     }
 
+    private static void processPendingKohgaRespawns(ServerLevel level, BloodMoonSavedData data) {
+        List<BloodMoonSavedData.GladeEntry> arenas = data.getYigaArenas();
+        if (arenas.isEmpty()) {
+            return;
+        }
+        boolean modified = false;
+        for (BloodMoonSavedData.GladeEntry entry : arenas) {
+            if (!entry.pendingRespawn || !level.isLoaded(entry.pos)) {
+                continue;
+            }
+            List<MasterKohga> existing = level.getEntitiesOfClass(
+                MasterKohga.class,
+                new AABB(entry.pos).inflate(26.0D),
+                Entity::isAlive
+            );
+            if (!existing.isEmpty()) {
+                entry.pendingRespawn = false;
+                modified = true;
+                continue;
+            }
+            int sy = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, entry.pos.getX(), entry.pos.getZ());
+            BlockPos spawnPos = new BlockPos(entry.pos.getX(), Math.max(entry.pos.getY(), sy), entry.pos.getZ());
+            MasterKohga kohga = EntityRegistry.MASTER_KOHGA.get().create(level);
+            if (kohga != null) {
+                kohga.moveTo(spawnPos.getX() + 0.5D, spawnPos.getY(), spawnPos.getZ() + 0.5D, 0.0F, 0.0F);
+                kohga.setHomeArena(entry.pos);
+                kohga.finalizeSpawn(level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.STRUCTURE, null, null);
+                level.addFreshEntity(kohga);
+                level.sendParticles(
+                    ParticleTypes.CRIMSON_SPORE,
+                    spawnPos.getX() + 0.5D,
+                    spawnPos.getY() + 1.5D,
+                    spawnPos.getZ() + 0.5D,
+                    36,
+                    1.2D,
+                    1.2D,
+                    1.2D,
+                    0.08D
+                );
+            }
+            entry.pendingRespawn = false;
+            modified = true;
+        }
+        if (modified) {
+            data.setDirty();
+        }
+    }
+
     private static EventResult onLivingDeath(LivingEntity entity, DamageSource source) {
         if (!(entity.level() instanceof ServerLevel level) || !level.dimension().equals(Level.OVERWORLD)) {
             return EventResult.pass();
@@ -446,12 +502,16 @@ public final class BloodMoonManager {
             BlockPos home = guardian.getHomeRuin() != null ? guardian.getHomeRuin() : guardian.blockPosition();
             BloodMoonSavedData.get(level).recordClearedGuardianRuin(home);
         }
+        if (entity instanceof MasterKohga kohga && kohga.isPersistenceRequired()) {
+            BlockPos home = kohga.getHomeArena() != null ? kohga.getHomeArena() : kohga.blockPosition();
+            BloodMoonSavedData.get(level).recordClearedYigaArena(home);
+        }
 
         if (
             isBloodMoonActive(level)
                 && source.getEntity() instanceof Player
                 && (entity instanceof AbstractTerrorMob || entity instanceof AbstractFlyTerrorMob
-                    || entity instanceof Hinox || entity instanceof GuardianStalker)
+                    || entity instanceof Hinox || entity instanceof GuardianStalker || entity instanceof MasterKohga)
         ) {
             HyruleTerrorsConfig cfg = HyruleTerrorsMod.config;
             float chance = cfg != null ? Math.max(0.0F, Math.min(1.0F, cfg.bloodMoonBonusDropChance)) : 0.45F;
@@ -461,6 +521,10 @@ public final class BloodMoonManager {
                     bonus = level.random.nextFloat() < 0.45F
                         ? new ItemStack(ItemRegistry.ANCIENT_CORE.get(), 1)
                         : new ItemStack(ItemRegistry.ANCIENT_GEAR.get(), 2 + level.random.nextInt(2));
+                } else if (entity instanceof MasterKohga) {
+                    bonus = level.random.nextFloat() < 0.5F
+                        ? new ItemStack(ItemRegistry.MIGHTY_BANANAS.get(), 4 + level.random.nextInt(4))
+                        : new ItemStack(ItemRegistry.RUPEE_RED.get(), 2 + level.random.nextInt(3));
                 } else if (entity instanceof Hinox) {
                     bonus = new ItemStack(ItemRegistry.RUPEE_RED.get(), 2 + level.random.nextInt(3));
                 } else {

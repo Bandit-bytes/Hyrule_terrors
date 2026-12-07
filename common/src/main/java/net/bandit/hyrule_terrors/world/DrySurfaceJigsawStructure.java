@@ -101,7 +101,8 @@ public class DrySurfaceJigsawStructure extends Structure {
         int[] xs = sampleAxis(minX, maxX);
         int[] zs = sampleAxis(minZ, maxZ);
 
-        int maxSlope = (box.getXSpan() >= 10 || box.getZSpan() >= 10) ? 4 : 3;
+        int maxSpan = Math.max(box.getXSpan(), box.getZSpan());
+        int maxSlope = maxSpan >= 28 ? 11 : (maxSpan >= 16 ? 7 : (maxSpan >= 10 ? 4 : 3));
         int minY = Integer.MAX_VALUE;
         int maxY = Integer.MIN_VALUE;
 

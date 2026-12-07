@@ -37,6 +37,14 @@
       }
     ]
   },
+  "music_disc.master_kohga": {
+    "sounds": [
+      {
+        "name": "hyrule_terrors:music/master_kohga_disc",
+        "stream": true
+      }
+    ]
+  },
   "block.cooking_pot.jingle": {
     "subtitle": "subtitles.hyrule_terrors.cooking_jingle",
     "sounds": [

@@ -9,9 +9,12 @@ import net.bandit.hyrule_terrors.HyruleTerrorsConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
 import net.bandit.hyrule_terrors.entity.mobs.*;
 import net.bandit.hyrule_terrors.entity.projectile.AncientArrowEntity;
+import net.bandit.hyrule_terrors.entity.projectile.EarthwakeWaveEntity;
 import net.bandit.hyrule_terrors.entity.projectile.GuardianLaserEntity;
 import net.bandit.hyrule_terrors.entity.projectile.HinoxBoulder;
+import net.bandit.hyrule_terrors.entity.projectile.KohgaBoulderEntity;
 import net.bandit.hyrule_terrors.entity.projectile.SwordBeam;
+import net.bandit.hyrule_terrors.entity.projectile.WindSlashEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.*;
@@ -209,6 +212,50 @@ public class EntityRegistry {
             .build(HyruleTerrorsMod.modResource("hestu").toString())
     );
 
+    public static final RegistrySupplier<EntityType<MasterKohga>> MASTER_KOHGA = ENTITIES.register(
+        "master_kohga",
+        () -> EntityType.Builder.of(MasterKohga::new, MobCategory.MONSTER)
+            .sized(1.05f, 2.25f)
+            .clientTrackingRange(12)
+            .build(HyruleTerrorsMod.modResource("master_kohga").toString())
+    );
+
+    public static final RegistrySupplier<EntityType<KohgaBoulderEntity>> KOHGA_SPIKY_BOULDER = ENTITIES.register(
+        "kohga_spiky_boulder",
+        () -> EntityType.Builder.<KohgaBoulderEntity>of(KohgaBoulderEntity::new, MobCategory.MISC)
+            .sized(1.25f, 1.25f)
+            .clientTrackingRange(10)
+            .updateInterval(1)
+            .build(HyruleTerrorsMod.modResource("kohga_spiky_boulder").toString())
+    );
+
+    public static final RegistrySupplier<EntityType<KohgaBoulderEntity>> KOHGA_IRON_BOULDER = ENTITIES.register(
+        "kohga_iron_boulder",
+        () -> EntityType.Builder.<KohgaBoulderEntity>of(KohgaBoulderEntity::new, MobCategory.MISC)
+            .sized(2.05f, 2.05f)
+            .clientTrackingRange(10)
+            .updateInterval(1)
+            .build(HyruleTerrorsMod.modResource("kohga_iron_boulder").toString())
+    );
+
+    public static final RegistrySupplier<EntityType<WindSlashEntity>> WIND_SLASH = ENTITIES.register(
+        "wind_slash",
+        () -> EntityType.Builder.<WindSlashEntity>of(WindSlashEntity::new, MobCategory.MISC)
+            .sized(2.6f, 0.7f)
+            .clientTrackingRange(10)
+            .updateInterval(1)
+            .build(HyruleTerrorsMod.modResource("wind_slash").toString())
+    );
+
+    public static final RegistrySupplier<EntityType<EarthwakeWaveEntity>> EARTHWAKE_WAVE = ENTITIES.register(
+        "earthwake_wave",
+        () -> EntityType.Builder.<EarthwakeWaveEntity>of(EarthwakeWaveEntity::new, MobCategory.MISC)
+            .sized(1.4f, 0.6f)
+            .clientTrackingRange(10)
+            .updateInterval(1)
+            .build(HyruleTerrorsMod.modResource("earthwake_wave").toString())
+    );
+
     private static <T extends Mob> void addSpawn(
         RegistrySupplier<EntityType<T>> type,
         SpawnPlacements.Type placement,
@@ -348,6 +395,15 @@ public class EntityRegistry {
             1,
             1
         );
+        addSpawn(
+            MASTER_KOHGA,
+            SpawnPlacements.Type.ON_GROUND,
+            MasterKohga::checkMobSpawnRules,
+            TagRegistry.YIGA_BIOMES,
+            cfg.kohgaSpawnWeight,
+            1,
+            1
+        );
         SpawnPlacementsRegistry.register(
             FAIRY,
             SpawnPlacements.Type.NO_RESTRICTIONS,
@@ -426,6 +482,7 @@ public class EntityRegistry {
         EntityAttributeRegistry.register(KOROK_TALL, KorokEntity::createAttributes);
         EntityAttributeRegistry.register(KOROK_BACKPACK, KorokEntity::createAttributes);
         EntityAttributeRegistry.register(HESTU, HestuEntity::createAttributes);
+        EntityAttributeRegistry.register(MASTER_KOHGA, MasterKohga::createAttributes);
     }
 
     public static void init() {

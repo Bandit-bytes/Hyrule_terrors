@@ -1,6 +1,7 @@
 package net.bandit.hyrule_terrors.item.armor;
 
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
+import net.bandit.hyrule_terrors.registry.ItemRegistry;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
@@ -88,6 +89,17 @@ public enum ZeldaArmorMaterials implements ArmorMaterial {
         0.5F,
         0.0F,
         () -> Ingredient.of(Items.LEATHER)
+    ),
+
+    YIGA_MASTER(
+        "kohga_mask",
+        33,
+        new int[] { 2, 4, 6, 4 },
+        18,
+        SoundEvents.ARMOR_EQUIP_LEATHER,
+        1.5F,
+        0.1F,
+        () -> Ingredient.of(ItemRegistry.MIGHTY_BANANAS.get())
     );
 
     /** Vanilla base durability per slot (BOOTS, LEGGINGS, CHESTPLATE, HELMET). */

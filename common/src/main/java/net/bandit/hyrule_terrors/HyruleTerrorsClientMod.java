@@ -16,6 +16,9 @@ import net.bandit.hyrule_terrors.item.weapon.client.renderer.ForestDwellersSword
 import net.bandit.hyrule_terrors.item.weapon.client.renderer.HestusGiftItemRenderer;
 import net.bandit.hyrule_terrors.item.weapon.client.renderer.KorokSatchelRenderer;
 import net.bandit.hyrule_terrors.item.weapon.client.renderer.SpikedMoblinClubRenderer;
+import net.bandit.hyrule_terrors.item.weapon.client.renderer.WindcleaverRenderer;
+import net.bandit.hyrule_terrors.kohga.KohgaHudOverlay;
+import net.bandit.hyrule_terrors.kohga.KohgaMusicController;
 import net.bandit.hyrule_terrors.registry.BlockRegistry;
 import net.bandit.hyrule_terrors.registry.EntityRegistry;
 import net.bandit.hyrule_terrors.registry.ItemRegistry;
@@ -38,6 +41,8 @@ public class HyruleTerrorsClientMod {
         BloodMoonClientState.initClient();
         GreatFairyMusicController.initClient();
         AncientHorseClient.initClient();
+        KohgaHudOverlay.initClient();
+        KohgaMusicController.initClient();
     }
 
     /** Entity renderers shared by both loaders; each loader passes its own registration callback. */
@@ -68,6 +73,11 @@ public class HyruleTerrorsClientMod {
         sink.register(EntityRegistry.KOROK_TALL.get(), ctx -> new KorokRenderer(ctx, KorokVariant.TALL));
         sink.register(EntityRegistry.KOROK_BACKPACK.get(), ctx -> new KorokRenderer(ctx, KorokVariant.BACKPACK));
         sink.register(EntityRegistry.HESTU.get(), HestuRenderer::new);
+        sink.register(EntityRegistry.MASTER_KOHGA.get(), MasterKohgaRenderer::new);
+        sink.register(EntityRegistry.KOHGA_SPIKY_BOULDER.get(), ctx -> new KohgaBoulderRenderer(ctx, false));
+        sink.register(EntityRegistry.KOHGA_IRON_BOULDER.get(), ctx -> new KohgaBoulderRenderer(ctx, true));
+        sink.register(EntityRegistry.WIND_SLASH.get(), WindSlashRenderer::new);
+        sink.register(EntityRegistry.EARTHWAKE_WAVE.get(), EarthwakeWaveRenderer::new);
     }
 
     @FunctionalInterface
@@ -95,6 +105,7 @@ public class HyruleTerrorsClientMod {
         AzItemRendererRegistry.register(ItemRegistry.SPIKED_MOBLIN_CLUB.get(), SpikedMoblinClubRenderer::new);
         AzItemRendererRegistry.register(ItemRegistry.FOREST_DWELLERS_SWORD.get(), ForestDwellersSwordRenderer::new);
         AzItemRendererRegistry.register(ItemRegistry.KOROK_SATCHEL.get(), KorokSatchelRenderer::new);
+        AzItemRendererRegistry.register(ItemRegistry.WINDCLEAVER.get(), WindcleaverRenderer::new);
         AzItemRendererRegistry.register(BlockRegistry.HESTUS_GIFT_ITEM.get(), HestusGiftItemRenderer::new);
         AzArmorRendererRegistry.register(
             ZoraArmorRenderer::new,
@@ -145,6 +156,7 @@ public class HyruleTerrorsClientMod {
             ItemRegistry.STEALTH_LEGGINGS.get(),
             ItemRegistry.STEALTH_BOOTS.get()
         );
+        AzArmorRendererRegistry.register(KohgaMaskRenderer::new, ItemRegistry.KOHGA_MASK.get());
     }
 
     public static void registerItemProperties() {
