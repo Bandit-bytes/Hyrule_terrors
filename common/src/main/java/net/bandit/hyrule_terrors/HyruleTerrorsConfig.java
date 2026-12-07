@@ -282,6 +282,48 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(max = 100)
     public int guardianSpawnWeight = 0;
 
+    // Master Kohga (Yiga Hideout Boss)
+    @ConfigEntry.Category("master_kohga")
+    @ConfigEntry.Gui.NoTooltip
+    @ConfigEntry.BoundedDiscrete(min = 40, max = 1000)
+    public int kohgaHealth = 380;
+
+    @ConfigEntry.Category("master_kohga")
+    @ConfigEntry.Gui.NoTooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 30)
+    public int kohgaArmor = 10;
+
+    @ConfigEntry.Category("master_kohga")
+    @ConfigEntry.Gui.Tooltip
+    public float kohgaBoulderDamage = 13.0f;
+
+    @ConfigEntry.Category("master_kohga")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 20, max = 240)
+    public int kohgaStunDurationTicks = 80;
+
+    @ConfigEntry.Category("master_kohga")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 500)
+    public int kohgaXpReward = 100;
+
+    @ConfigEntry.Category("master_kohga")
+    @ConfigEntry.Gui.Tooltip
+    public boolean kohgaShowBossBar = true;
+
+    @ConfigEntry.Category("master_kohga")
+    @ConfigEntry.Gui.Tooltip
+    public boolean kohgaDialogue = true;
+
+    @ConfigEntry.Category("master_kohga")
+    @ConfigEntry.Gui.Tooltip
+    public boolean kohgaBossMusic = true;
+
+    @ConfigEntry.Category("master_kohga")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(max = 100)
+    public int kohgaSpawnWeight = 0;
+
     // Master Sword
     @ConfigEntry.Category("master_sword")
     @ConfigEntry.Gui.Tooltip
@@ -373,6 +415,10 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.Category("blood_moon")
     @ConfigEntry.Gui.Tooltip
     public boolean bloodMoonRespawnGuardians = true;
+
+    @ConfigEntry.Category("blood_moon")
+    @ConfigEntry.Gui.Tooltip
+    public boolean bloodMoonRespawnKohga = true;
 
     @ConfigEntry.Category("blood_moon")
     @ConfigEntry.Gui.Tooltip

@@ -11,18 +11,29 @@ import net.bandit.hyrule_terrors.item.item.HylianShieldItem;
 import net.bandit.hyrule_terrors.item.item.MasterSword;
 import net.bandit.hyrule_terrors.registry.EffectRegistry;
 import net.bandit.hyrule_terrors.registry.ItemRegistry;
+import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 /** Loader-agnostic gameplay hooks, registered once from {@link HyruleTerrorsMod#init()}. */
 public final class HyruleTerrorsEvents {
@@ -84,7 +95,34 @@ public final class HyruleTerrorsEvents {
         LootEvent.LootTableModificationContext context,
         boolean builtin
     ) {
-        if (!builtin || HyruleTerrorsMod.config == null || !HyruleTerrorsMod.config.addLegendaryChestLoot) {
+        if (!builtin) {
+            return;
+        }
+
+        // Natural Jungle Leaves occasionally drop Mighty Bananas (excluding Shears and player-placed persistent
+        // leaves).
+        if (key.equals(Blocks.JUNGLE_LEAVES.getLootTable())) {
+            context.addPool(
+                LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(1))
+                    .when(
+                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(Blocks.JUNGLE_LEAVES)
+                            .setProperties(
+                                StatePropertiesPredicate.Builder.properties()
+                                    .hasProperty(LeavesBlock.PERSISTENT, false)
+                            )
+                    )
+                    .when(
+                        InvertedLootItemCondition.invert(
+                            MatchTool.toolMatches(ItemPredicate.Builder.item().of(Items.SHEARS))
+                        )
+                    )
+                    .when(LootItemRandomChanceCondition.randomChance(0.04F))
+                    .add(LootItem.lootTableItem(ItemRegistry.MIGHTY_BANANAS.get()))
+            );
+        }
+
+        if (HyruleTerrorsMod.config == null || !HyruleTerrorsMod.config.addLegendaryChestLoot) {
             return;
         }
 
@@ -96,7 +134,20 @@ public final class HyruleTerrorsEvents {
         if (key.equals(BuiltInLootTables.STRONGHOLD_CORRIDOR) || key.equals(BuiltInLootTables.STRONGHOLD_CROSSING)) {
             context.addPool(rarePool(ItemRegistry.HYLIAN_SHIELD.get(), 5, 95));
         }
-        // Rupees and elixirs make dungeon loot feel Hylian.
+        // Jungle Temples hold stashes of Mighty Bananas.
+        if (key.equals(BuiltInLootTables.JUNGLE_TEMPLE)) {
+            context.addPool(
+                LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(1))
+                    .add(
+                        LootItem.lootTableItem(ItemRegistry.MIGHTY_BANANAS.get())
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                            .setWeight(45)
+                    )
+                    .add(EmptyLootItem.emptyItem().setWeight(55))
+            );
+        }
+        // Rupees, Mighty Bananas, and elixirs make dungeon loot feel Hylian.
         if (
             key.equals(BuiltInLootTables.SIMPLE_DUNGEON) || key.equals(BuiltInLootTables.ABANDONED_MINESHAFT)
                 || key.equals(BuiltInLootTables.DESERT_PYRAMID) || key.equals(BuiltInLootTables.JUNGLE_TEMPLE)
@@ -109,6 +160,11 @@ public final class HyruleTerrorsEvents {
                     .add(LootItem.lootTableItem(ItemRegistry.RUPEE_RED.get()).setWeight(3))
                     .add(LootItem.lootTableItem(ItemRegistry.HEARTY_ELIXIR.get()).setWeight(5))
                     .add(LootItem.lootTableItem(ItemRegistry.MIGHTY_ELIXIR.get()).setWeight(5))
+                    .add(
+                        LootItem.lootTableItem(ItemRegistry.MIGHTY_BANANAS.get())
+                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                            .setWeight(8)
+                    )
                     .add(LootItem.lootTableItem(ItemRegistry.MUSIC_DISC_GREAT_FAIRY_FOUNTAIN.get()).setWeight(4))
                     .add(EmptyLootItem.emptyItem().setWeight(45))
             );

@@ -6,6 +6,7 @@ import net.bandit.hyrule_terrors.entity.ai.TerrorTargeting;
 import net.bandit.hyrule_terrors.entity.projectile.HinoxBoulder;
 import net.bandit.hyrule_terrors.helper.HinoxAnimationDispatcher;
 import net.bandit.hyrule_terrors.item.armor.sets.StealthArmorItem;
+import net.bandit.hyrule_terrors.kohga.KohgaHudManager;
 import net.bandit.hyrule_terrors.registry.ItemRegistry;
 import net.bandit.hyrule_terrors.registry.SoundRegistry;
 import net.bandit.hyrule_terrors.world.BossClearingSanitizer;
@@ -465,6 +466,16 @@ public class Hinox extends Monster {
         setBossState(STATE_WAKING, 48 + ANIM_START_OFFSET_TICKS);
         boolean allowBar = HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.hinoxShowBossBar;
         this.bossEvent.setVisible(allowBar);
+        if (allowBar && this.level() instanceof ServerLevel sl) {
+            KohgaHudManager.sendBossTitleCard(
+                sl,
+                this.getBoundingBox().inflate(44.0D),
+                "title.hyrule_terrors.hinox",
+                "title.hyrule_terrors.hinox.subtitle",
+                76,
+                0xD96B27
+            );
+        }
         if (waker != null && !(waker instanceof Player p && (p.isCreative() || p.isSpectator()))) {
             this.setTarget(waker);
         }

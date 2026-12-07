@@ -1,0 +1,8 @@
+{
+  "comparator_output": 12,
+  "description": {
+    "translate": "jukebox_song.hyrule_terrors.master_kohga"
+  },
+  "length_in_seconds": 45.0,
+  "sound_event": "hyrule_terrors:music_disc.master_kohga"
+}

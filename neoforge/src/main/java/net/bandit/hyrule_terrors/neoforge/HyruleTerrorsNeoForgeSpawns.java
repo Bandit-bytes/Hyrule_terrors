@@ -44,6 +44,7 @@ public final class HyruleTerrorsNeoForgeSpawns {
         ground(event, EntityRegistry.KOROK_TALL.get(), KorokEntity::checkKorokSpawnRules);
         ground(event, EntityRegistry.KOROK_BACKPACK.get(), KorokEntity::checkKorokSpawnRules);
         ground(event, EntityRegistry.HESTU.get(), HestuEntity::checkHestuSpawnRules);
+        ground(event, EntityRegistry.MASTER_KOHGA.get(), MasterKohga::checkMobSpawnRules);
     }
 
     private static <T extends Mob> void ground(

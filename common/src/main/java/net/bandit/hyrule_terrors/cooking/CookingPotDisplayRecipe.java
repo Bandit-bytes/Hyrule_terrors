@@ -33,6 +33,7 @@ public record CookingPotDisplayRecipe(
 
     public static List<CookingPotDisplayRecipe> createAll() {
         List<ItemStack> fruits = stacksOf(
+            ItemRegistry.MIGHTY_BANANAS.get(),
             Items.APPLE,
             Items.SWEET_BERRIES,
             Items.GLOW_BERRIES,
@@ -91,6 +92,7 @@ public record CookingPotDisplayRecipe(
             ItemRegistry.HINOX_GUTS.get()
         );
         List<ItemStack> mightyBoosters = stacksOf(
+            ItemRegistry.MIGHTY_BANANAS.get(),
             ItemRegistry.CHUCHU_JELLY_RED.get(),
             ItemRegistry.LIZALFOS_TAIL.get(),
             ItemRegistry.HINOX_TOOTH.get(),

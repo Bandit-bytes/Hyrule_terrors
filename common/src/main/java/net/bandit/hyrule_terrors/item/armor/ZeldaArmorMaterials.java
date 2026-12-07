@@ -149,4 +149,21 @@ public class ZeldaArmorMaterials {
         0.3F,
         () -> Ingredient.of(ItemRegistry.ANCIENT_GEAR.get())
     );
+
+    public static final Holder<ArmorMaterial> YIGA_MASTER = ZeldaArmorMaterialsRegister.registerArmorMaterial(
+        HyruleTerrorsMod.MOD_ID,
+        "yiga_master",
+        Util.make(new EnumMap<ArmorItem.Type, Integer>(ArmorItem.Type.class), enumMap -> {
+            enumMap.put(ArmorItem.Type.BOOTS, 3);
+            enumMap.put(ArmorItem.Type.LEGGINGS, 6);
+            enumMap.put(ArmorItem.Type.CHESTPLATE, 8);
+            enumMap.put(ArmorItem.Type.HELMET, 4);
+            enumMap.put(ArmorItem.Type.BODY, 6);
+        }),
+        18,
+        SoundEvents.ARMOR_EQUIP_LEATHER,
+        2.0F,
+        0.15F,
+        () -> Ingredient.of(ItemRegistry.MIGHTY_BANANAS.get())
+    );
 }

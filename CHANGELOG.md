@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.0.0 - Master Kohga & Yiga Clan Update
+
+### New
+- **Master Kohga Boss & Yiga Hideout Canyon Arena**: face the Leader of the Yiga Clan inside newly generated `35 × 16 × 35` **Yiga Hideout Canyon Arenas** across deserts, badlands, and savannas (with Yiga loot chests and persistent boss spawning).
+  - **3-Phase Boss Fight**: fights behind an invincible Crimson Yiga Barrier with decoy smoke-bomb teleports, conjured glowing **Yiga Iron Orbs** (Phase 1 & 2), and his Phase 3 **Giant Spiked Iron Ball** (*"The Big One!"*). Interrupt his casts with projectiles to bonk the orb onto his own head, **timed-parry** hurled orbs back with a shield, or toss **Mighty Bananas** to lure him out of his barrier. Includes Blood Moon resurrection and full Cloth Config controls.
+  - **BotW-Style Boss Title Cards & Lower-Screen Dialogue HUD**: cinematic boss encounter banners for **Master Kohga**, **Red Hinox**, and **Guardian Stalker**, plus a custom lower-screen typewriter dialogue box for Master Kohga.
+  - **Original Note Block Boss Music & Jukebox Disc**: adaptive streamer-safe Minecraft Note Block boss theme during combat (with comic stun/banana breaks, Phase 3 tempo surge, and victory fanfare), plus the playable 45-second **Master Kohga Music Disc** (`hyrule_terrors:music_disc_master_kohga`) as a guaranteed boss drop.
+- **Boss Loot & Yiga Relics**:
+  - **Windcleaver**: 3D curved Yiga katana (with Better Combat attributes) that fires piercing horizontal **Crimson Wind-Slash** crescents on right-click.
+  - **Yiga Earthwake Scroll**: unleashes a ground-tracking seismic **Earthwake** wave that erupts beneath foes, launching and slowing them.
+  - **Kohga's Mask**: wearable 3D trophy helm granting passive **Speed I**, **Mighty Banana Mastery** (eating Mighty Bananas grants Strength II, Speed I, and `+2` bonus hearts), and **Yiga Technique Synergy** empowering both the Windcleaver and Yiga Earthwake Scroll.
+- **Mighty Bananas**: drops from Jungle Leaves, Jungle/Desert/Yiga Hideout chests, Master Kohga, and Wandering Traders. Eat raw for Strength, toss to bait Master Kohga mid-fight, cook into **Mighty Meat Skewers**, or brew into **Mighty Elixirs**.
+- **New Advancement**: *Glory to Master Kohga!*
+
+### Updated
+- **README**: updated [README.md](README.md) with full documentation for Master Kohga, Yiga relics, Mighty Bananas, the Master Kohga Music Disc, Boss Title Cards, and Koroks & Hestu.
+
 ## 2.8.0 - Korok & Hestu Update
 
 ### New

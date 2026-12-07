@@ -5,6 +5,7 @@ import me.shedaniel.autoconfig.serializer.JanksonConfigSerializer;
 import mod.azure.azurelib.common.animation.cache.AzIdentityRegistry;
 import net.bandit.hyrule_terrors.bloodmoon.BloodMoonManager;
 import net.bandit.hyrule_terrors.horse.AncientHorseManager;
+import net.bandit.hyrule_terrors.kohga.KohgaHudManager;
 import net.bandit.hyrule_terrors.registry.*;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
@@ -32,6 +33,7 @@ public final class HyruleTerrorsMod {
         HyruleTerrorsEvents.init();
         BloodMoonManager.init();
         AncientHorseManager.init();
+        KohgaHudManager.init();
     }
 
     public static void initAzIdentityRegistry() {
@@ -64,7 +66,9 @@ public final class HyruleTerrorsMod {
             ItemRegistry.STEALTH_HELMET.get(),
             ItemRegistry.STEALTH_CHESTPLATE.get(),
             ItemRegistry.STEALTH_LEGGINGS.get(),
-            ItemRegistry.STEALTH_BOOTS.get()
+            ItemRegistry.STEALTH_BOOTS.get(),
+            ItemRegistry.WINDCLEAVER.get(),
+            ItemRegistry.KOHGA_MASK.get()
         );
     }
 

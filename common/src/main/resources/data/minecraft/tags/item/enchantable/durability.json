@@ -5,7 +5,9 @@
     "hyrule_terrors:ancient_shield",
     "hyrule_terrors:ancient_bow",
     "hyrule_terrors:forest_dwellers_sword",
-    "hyrule_terrors:forest_dwellers_bow"
+    "hyrule_terrors:forest_dwellers_bow",
+    "hyrule_terrors:windcleaver",
+    "hyrule_terrors:earthwake_scroll"
   ],
   "replace": false
 }
