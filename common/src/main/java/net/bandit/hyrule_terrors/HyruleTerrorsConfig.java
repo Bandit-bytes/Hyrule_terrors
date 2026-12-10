@@ -513,6 +513,29 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 20)
     public int hestuNaturalSpawnWeight = 1;
 
+    // Navi Companion
+    @ConfigEntry.Category("navi")
+    @ConfigEntry.Gui.Tooltip
+    public boolean naviStartWithPlayer = false;
+
+    @ConfigEntry.Category("navi")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 2)
+    public int naviChatterMode = 0;
+
+    @ConfigEntry.Category("navi")
+    @ConfigEntry.Gui.Tooltip
+    public boolean naviPlayVoice = true;
+
+    @ConfigEntry.Category("navi")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 15, max = 300)
+    public int naviCooldownSeconds = 60;
+
+    @ConfigEntry.Category("navi")
+    @ConfigEntry.Gui.Tooltip
+    public boolean naviKorokRadar = true;
+
     // Loot
     @ConfigEntry.Category("loot")
     @ConfigEntry.Gui.Tooltip

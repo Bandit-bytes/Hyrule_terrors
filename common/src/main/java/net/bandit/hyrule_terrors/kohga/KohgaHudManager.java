@@ -103,4 +103,18 @@ public final class KohgaHudManager {
             )
         );
     }
+
+    /** Sends a lower-screen fairy companion dialogue line for Navi to a single player. */
+    public static void sendNaviDialogue(ServerPlayer player, String lineKey, int durationTicks, int accentRgb) {
+        NetworkManager.sendToPlayer(
+            player,
+            new KohgaHudPacket(
+                KohgaHudPacket.KIND_NAVI_DIALOGUE,
+                lineKey,
+                "entity.hyrule_terrors.navi",
+                durationTicks,
+                accentRgb
+            )
+        );
+    }
 }

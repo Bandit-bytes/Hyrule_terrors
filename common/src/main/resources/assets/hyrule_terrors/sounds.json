@@ -104,5 +104,17 @@
     "sounds": [
       "hyrule_terrors:item/ancient_whistle"
     ]
+  },
+  "entity.navi.hey_listen": {
+    "subtitle": "subtitles.hyrule_terrors.navi_hey_listen",
+    "sounds": [
+      "hyrule_terrors:entity/navi_hey_listen"
+    ]
+  },
+  "entity.navi.chime": {
+    "subtitle": "subtitles.hyrule_terrors.navi_chime",
+    "sounds": [
+      "hyrule_terrors:entity/navi_chime"
+    ]
   }
 }

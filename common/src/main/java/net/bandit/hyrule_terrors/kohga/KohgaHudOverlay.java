@@ -52,6 +52,8 @@ public final class KohgaHudOverlay {
 
     private static int dialogueAccent = 0xD92B34;
 
+    private static boolean dialogueIsNavi = false;
+
     private static int lastTypedChars = 0;
 
     private KohgaHudOverlay() {}
@@ -77,6 +79,7 @@ public final class KohgaHudOverlay {
         dialogueDuration = 0;
         dialogueElapsed = 0;
         dialogueFullText = "";
+        dialogueIsNavi = false;
         lastTypedChars = 0;
     }
 
@@ -100,6 +103,19 @@ public final class KohgaHudOverlay {
             dialogueElapsed = 0;
             dialogueDuration = Math.max(55, packet.durationTicks());
             dialogueAccent = packet.accentRgb();
+            dialogueIsNavi = false;
+            lastTypedChars = 0;
+        } else if (packet.kind() == KohgaHudPacket.KIND_NAVI_DIALOGUE) {
+            // Never cut off an active boss dialogue line with ambient fairy chatter!
+            if (dialogueDuration > 0 && !dialogueIsNavi) {
+                return;
+            }
+            dialogueFullText = Component.translatable(packet.primaryKey()).getString();
+            dialogueSpeaker = Component.translatable(packet.secondaryKey()).withStyle(ChatFormatting.ITALIC);
+            dialogueElapsed = 0;
+            dialogueDuration = Math.max(60, packet.durationTicks());
+            dialogueAccent = packet.accentRgb();
+            dialogueIsNavi = true;
             lastTypedChars = 0;
         }
     }
@@ -126,9 +142,17 @@ public final class KohgaHudOverlay {
                 if (revealed - lastTypedChars >= 2 && (dialogueElapsed % 2 == 0)) {
                     char ch = dialogueFullText.charAt(Math.max(0, revealed - 1));
                     if (ch != ' ' && ch != '.' && ch != ',') {
-                        float pitch = 1.05F + ((revealed * 37) % 10) * 0.025F;
-                        mc.getSoundManager()
-                            .play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_XYLOPHONE.value(), pitch, 0.10F));
+                        if (dialogueIsNavi) {
+                            float pitch = 1.45F + ((revealed * 29) % 8) * 0.035F;
+                            mc.getSoundManager()
+                                .play(SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_CHIME.value(), pitch, 0.06F));
+                        } else {
+                            float pitch = 1.05F + ((revealed * 37) % 10) * 0.025F;
+                            mc.getSoundManager()
+                                .play(
+                                    SimpleSoundInstance.forUI(SoundEvents.NOTE_BLOCK_XYLOPHONE.value(), pitch, 0.10F)
+                                );
+                        }
                     }
                 }
                 lastTypedChars = revealed;
@@ -273,16 +297,20 @@ public final class KohgaHudOverlay {
         int pillY0 = y0 - 11;
         int pillW = speakerW + 24;
         int pillH = 14;
-        int pillBg = withAlpha(0xFF1F1014, alpha * 0.92F);
+        int pillBg = withAlpha(dialogueIsNavi ? 0xFF0E1B28 : 0xFF1F1014, alpha * 0.92F);
         g.fill(pillX0 + 1, pillY0, pillX0 + pillW - 1, pillY0 + pillH, pillBg);
         g.fill(pillX0, pillY0 + 1, pillX0 + pillW, pillY0 + pillH - 1, pillBg);
         g.fill(pillX0 + 1, pillY0, pillX0 + pillW - 1, pillY0 + 1, accentCol);
         g.fill(pillX0 + 1, pillY0 + pillH - 1, pillX0 + pillW - 1, pillY0 + pillH, borderCol);
 
-        // Miniature glowing crimson-and-ivory Yiga Eye emblem inside the nameplate pill!
-        drawMiniYigaEmblem(g, pillX0 + 5, pillY0 + 3, alpha);
+        // Speaker emblem inside the floating nameplate pill (glowing Fairy wings for Navi, Yiga Eye for Kohga!)
+        if (dialogueIsNavi) {
+            drawMiniFairyEmblem(g, pillX0 + 5, pillY0 + 3, alpha, dialogueAccent);
+        } else {
+            drawMiniYigaEmblem(g, pillX0 + 5, pillY0 + 3, alpha);
+        }
 
-        int speakerCol = withAlpha(0xFFF6E7C8, alpha);
+        int speakerCol = withAlpha(dialogueIsNavi ? 0xFFB8F2FF : 0xFFF6E7C8, alpha);
         g.drawString(font, dialogueSpeaker, pillX0 + 17, pillY0 + 3, speakerCol, true);
 
         // Typewriter dialogue lines cleanly wrapped inside the panel
@@ -292,16 +320,29 @@ public final class KohgaHudOverlay {
             g.drawString(font, lines.get(i), x0 + padX, ty + i * 11, textCol, true);
         }
 
-        // Bouncing BotW golden-crimson prompt triangle in the bottom-right corner once typing finishes!
+        // Bouncing prompt triangle in the bottom-right corner once typing finishes!
         if (revealLen >= dialogueFullText.length()) {
             int bob = (int) Math.round(Math.sin(t * 0.35F) * 1.4F);
             int px = x1 - 11;
             int py = y1 - 8 + bob;
-            int pipCol = withAlpha(0xFFFFC83C, alpha * 0.95F);
+            int pipCol = withAlpha(dialogueIsNavi ? (0xFF000000 | dialogueAccent) : 0xFFFFC83C, alpha * 0.95F);
             g.fill(px, py, px + 5, py + 1, pipCol);
             g.fill(px + 1, py + 1, px + 4, py + 2, pipCol);
             g.fill(px + 2, py + 2, px + 3, py + 3, pipCol);
         }
+    }
+
+    private static void drawMiniFairyEmblem(GuiGraphics g, int x, int y, float alpha, int accentRgb) {
+        int wing = withAlpha(0xFFD8F7FF, alpha * 0.92F);
+        int orb = withAlpha(0xFF000000 | accentRgb, alpha);
+        int core = withAlpha(0xFFFFFFFF, alpha);
+        // 8x8 luminous miniature winged fairy icon
+        g.fill(x, y + 1, x + 2, y + 4, wing); // Left upper wing
+        g.fill(x + 6, y + 1, x + 8, y + 4, wing); // Right upper wing
+        g.fill(x + 1, y + 5, x + 2, y + 7, wing); // Left lower wing
+        g.fill(x + 6, y + 5, x + 7, y + 7, wing); // Right lower wing
+        g.fill(x + 2, y + 2, x + 6, y + 6, orb); // Glowing fairy orb tinted by mood
+        g.fill(x + 3, y + 3, x + 5, y + 5, core); // Bright white core
     }
 
     private static void drawMiniYigaEmblem(GuiGraphics g, int x, int y, float alpha) {

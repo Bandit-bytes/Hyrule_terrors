@@ -22,6 +22,8 @@ public record KohgaHudPacket(
 
     public static final int KIND_DIALOGUE = 1;
 
+    public static final int KIND_NAVI_DIALOGUE = 2;
+
     public static final Type<KohgaHudPacket> TYPE = new Type<>(HyruleTerrorsMod.modResource("kohga_hud"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, KohgaHudPacket> STREAM_CODEC = StreamCodec.composite(

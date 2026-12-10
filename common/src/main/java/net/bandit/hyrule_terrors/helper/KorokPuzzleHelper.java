@@ -4,6 +4,7 @@ import net.bandit.hyrule_terrors.HyruleTerrorsConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
 import net.bandit.hyrule_terrors.entity.mobs.KorokEntity;
 import net.bandit.hyrule_terrors.entity.mobs.KorokVariant;
+import net.bandit.hyrule_terrors.navi.NaviManager;
 import net.bandit.hyrule_terrors.registry.ItemRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.AdvancementHolder;
@@ -70,6 +71,7 @@ public final class KorokPuzzleHelper {
                         sp.getAdvancements().award(adv, c);
                     }
                 }
+                NaviManager.onKorokDiscovered(sp);
             }
         }
     }

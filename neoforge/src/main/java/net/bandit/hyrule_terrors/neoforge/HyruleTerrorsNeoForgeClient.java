@@ -5,6 +5,7 @@ import net.bandit.hyrule_terrors.HyruleTerrorsClientMod;
 import net.bandit.hyrule_terrors.HyruleTerrorsConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
 import net.bandit.hyrule_terrors.horse.AncientHorseClient;
+import net.bandit.hyrule_terrors.navi.NaviClient;
 import net.bandit.hyrule_terrors.registry.BlockRegistry;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
@@ -51,5 +52,6 @@ public class HyruleTerrorsNeoForgeClient {
     @SubscribeEvent
     public static void registerKeyMappings(final RegisterKeyMappingsEvent event) {
         event.register(AncientHorseClient.SUMMON_KEY);
+        event.register(NaviClient.INSPECT_KEY);
     }
 }

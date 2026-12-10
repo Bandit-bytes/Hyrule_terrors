@@ -48,6 +48,10 @@ public final class SoundRegistry {
 
     public static final RegistrySupplier<SoundEvent> ANCIENT_WHISTLE = register("item.ancient_whistle.call");
 
+    public static final RegistrySupplier<SoundEvent> NAVI_HEY_LISTEN = register("entity.navi.hey_listen");
+
+    public static final RegistrySupplier<SoundEvent> NAVI_CHIME = register("entity.navi.chime");
+
     private SoundRegistry() {}
 
     private static RegistrySupplier<SoundEvent> register(String name) {

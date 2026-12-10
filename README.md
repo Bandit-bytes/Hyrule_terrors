@@ -57,6 +57,10 @@ simmer 3D Hyrule meals over an open campfire.
 - **Blood Moon**: a configurable Overworld night event (default every 8 nights) that turns the moon, sky, clouds, and fog deep crimson with drifting embers. Spawns extra Hyrule monster packs, grants bonus Rupee and Ancient Part drops, and resurrects defeated **Master Kohgas**, **Hinoxes**, and **Guardian Stalkers** at their home structures. Admins can control it with `/hyruleterrors bloodmoon start|stop|status`.
 - **Great Fairy Fountain**: a glowing sanctuary structure generating in forests, meadows, cherry groves, and flower forests. Plays proximity note-block fountain music, grants Regeneration near the spring, spawns wild Fairies, and enhances any Hyrule armor set piece from `★` up to `★★★★` for extra Armor and Armor Toughness. Maxing a piece to `★★★★` also gifts the **Great Fairy Fountain Music Disc**. Mineable with a pickaxe so you can relocate it.
 - **Catchable Fairies & Bottled Fairies**: glowing fairies in 5 colors (**Pink**, **Blue**, **Yellow**, **Green**, **Purple**) flutter around Great Fairy Fountains and rarely in Cherry Groves, Flower Forests, and Meadows. Fairies flee running players — crouch or drink a Sneaky Elixir and right-click with a **Glass Bottle** to catch a matching **Bottled Fairy**. Keep any Bottled Fairy in your inventory to automatically revive from fatal damage, right-click while injured to heal, or Sneak + Right-Click to release it.
+- **Navi — Floating Fairy Companion**: craft a **Fairy Charm** (Gold Ingot + 2 Feathers + Lapis Lazuli + Glass Bottle, or `Bottled Blue Fairy + Gold Ingot`), buy one from a Wandering Trader, or enable **Start With Navi On First Join** in config. Right-click the charm to summon or tuck away **Navi**, a luminous shoulder-orbiting blue fairy who never blocks your crosshair or swings:
+  - **Color-Shifting Aura Radar**: glows **Blue** when calm, **Green** near hidden Korok puzzles or Great Fairy Fountains, **Yellow** when monsters lock on or your Master Sword awakens, and **Crimson-Rose** near bosses.
+  - **Ask Navi (`N`, rebindable)**: look at any Hyrule mob, boss, NPC, Cooking Pot, Great Fairy Fountain, or Korok puzzle and press `N` — Navi zips right over the target with her classic *"Hey! Listen!"* call (or soft chime-only mode in config) and displays a tailored tactical tip in the lower-screen BotW dialogue HUD.
+  - **Non-Annoying Smart Triggers**: strictly cooldown-gated contextual tips for Blood Moons, sleeping Hinoxes, dormant Guardians, low health, Korok discoveries, boss victories, and eating Dubious Food — tunable between **Normal**, **Helpful Only**, and **Quiet** modes in config.
 
 ## Weapons, Shields & Boss Relics
 
@@ -149,11 +153,12 @@ Hyrule Terrors must be installed on **both the client and the server**.
 
 ## Configuration
 
-Mob health, damage, movement speed and spawn weights, plus Master Kohga (health, dialogue/title cards, Note Block boss
+Mob health, damage, movement speed and spawn weights, plus **Navi Companion** (first-join starter charm, chatter mode,
+voice vs. chime-only toggle, cooldown, Korok radar), Master Kohga (health, dialogue/title cards, Note Block boss
 music, Blood Moon respawn), Guardian Stalker, Hinox, Koroks & Hestu, Blood Moon, Great Fairy Fountain, Catchable
 Fairies, Cooking Pot, Master Sword, and legendary chest loot options, can all be changed in
 `config/hyrule_terrors.json5` or in-game (Mod Menu on Fabric, the Mods screen on NeoForge). The Ancient Horse whistle
-keybind defaults to `H` and can be rebound under **Options → Controls → Key Binds → Hyrule Terrors**.
+(`H`) and Ask Navi (`N`) keybinds can be rebound under **Options → Controls → Key Binds → Hyrule Terrors**.
 
 Biome spawns are data-driven through biome tags (`data/hyrule_terrors/tags/worldgen/biome/*_spawn_in.json`), and the
 Master Sword's "evil" list is the `hyrule_terrors:evil_mobs` entity tag, so modpacks can tweak both with a datapack.
@@ -161,6 +166,7 @@ Master Sword's "evil" list is the `hyrule_terrors:evil_mobs` entity tag, so modp
 ## Compatibility
 
 - **JEI (NeoForge)** & **EMI (Fabric)**: optional built-in recipe viewer support for the Hyrule Cooking Pot (workstation catalyst, animated cooking timer, cycling ingredient groups, and Blood Moon tips).
+- **Trinkets (Fabric)** & **Curios (NeoForge)**: optional Charm slot support for the **Fairy Charm** — equip it in your Charm slot to automatically summon Navi hands-free (and unequip to tuck her away), with no dependency required if neither mod is installed.
 - **Better Combat**: weapon attribute files are included, so Hyrule weapons get proper swing animations and reach.
 
 ## Building from source
@@ -178,6 +184,10 @@ Jars are written to `fabric/build/libs/` and `neoforge/build/libs/`. Requires JD
 
 Found a bug or have an idea? [Open an issue](https://github.com/Bandit-bytes/Hyrule_terrors/issues/new/choose) and
 please include your Minecraft version, loader, mod version and a log.
+
+## Credits
+
+- Sound effects from https://quicksounds.com
 
 ## License
 

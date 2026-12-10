@@ -17,6 +17,7 @@ import net.bandit.hyrule_terrors.entity.mobs.AbstractTerrorMob;
 import net.bandit.hyrule_terrors.entity.mobs.GuardianStalker;
 import net.bandit.hyrule_terrors.entity.mobs.Hinox;
 import net.bandit.hyrule_terrors.entity.mobs.MasterKohga;
+import net.bandit.hyrule_terrors.navi.NaviManager;
 import net.bandit.hyrule_terrors.registry.EntityRegistry;
 import net.bandit.hyrule_terrors.registry.ItemRegistry;
 import net.bandit.hyrule_terrors.registry.SoundRegistry;
@@ -240,6 +241,7 @@ public final class BloodMoonManager {
                 }
             }
         }
+        NaviManager.onBloodMoonStarted(level);
     }
 
     public static void endBloodMoon(ServerLevel level, BloodMoonSavedData data, boolean sendDawnMessage) {

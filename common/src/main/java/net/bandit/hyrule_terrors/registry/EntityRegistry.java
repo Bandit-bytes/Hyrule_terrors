@@ -138,6 +138,16 @@ public class EntityRegistry {
             .build(HyruleTerrorsMod.modResource("fairy").toString())
     );
 
+    public static final RegistrySupplier<EntityType<NaviEntity>> NAVI = ENTITIES.register(
+        "navi",
+        () -> EntityType.Builder.of(NaviEntity::new, MobCategory.AMBIENT)
+            .sized(0.40f, 0.45f)
+            .eyeHeight(0.28f)
+            .clientTrackingRange(10)
+            .updateInterval(1)
+            .build(HyruleTerrorsMod.modResource("navi").toString())
+    );
+
     public static final RegistrySupplier<EntityType<SwordBeam>> SWORD_BEAM = ENTITIES.register(
         "sword_beam",
         () -> EntityType.Builder.<SwordBeam>of(SwordBeam::new, MobCategory.MISC)
@@ -487,6 +497,7 @@ public class EntityRegistry {
         EntityAttributeRegistry.register(HINOX, Hinox::createAttributes);
         EntityAttributeRegistry.register(GUARDIAN_STALKER, GuardianStalker::createAttributes);
         EntityAttributeRegistry.register(FAIRY, FairyEntity::createAttributes);
+        EntityAttributeRegistry.register(NAVI, NaviEntity::createAttributes);
         EntityAttributeRegistry.register(KOROK_MAPLE, KorokEntity::createAttributes);
         EntityAttributeRegistry.register(KOROK_HEART, KorokEntity::createAttributes);
         EntityAttributeRegistry.register(KOROK_TALL, KorokEntity::createAttributes);

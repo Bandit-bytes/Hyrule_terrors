@@ -19,6 +19,7 @@ import net.bandit.hyrule_terrors.item.weapon.client.renderer.SpikedMoblinClubRen
 import net.bandit.hyrule_terrors.item.weapon.client.renderer.WindcleaverRenderer;
 import net.bandit.hyrule_terrors.kohga.KohgaHudOverlay;
 import net.bandit.hyrule_terrors.kohga.KohgaMusicController;
+import net.bandit.hyrule_terrors.navi.NaviClient;
 import net.bandit.hyrule_terrors.registry.BlockRegistry;
 import net.bandit.hyrule_terrors.registry.EntityRegistry;
 import net.bandit.hyrule_terrors.registry.ItemRegistry;
@@ -43,6 +44,7 @@ public class HyruleTerrorsClientMod {
         AncientHorseClient.initClient();
         KohgaHudOverlay.initClient();
         KohgaMusicController.initClient();
+        NaviClient.initClient();
     }
 
     /** Entity renderers shared by both loaders; each loader passes its own registration callback. */
@@ -60,6 +62,7 @@ public class HyruleTerrorsClientMod {
         sink.register(EntityRegistry.ANCIENT_ARROW.get(), AncientArrowRenderer::new);
         sink.register(EntityRegistry.HINOX_BOULDER.get(), ctx -> new ThrownItemRenderer<>(ctx, 2.4F, false));
         sink.register(EntityRegistry.FAIRY.get(), FairyRenderer::new);
+        sink.register(EntityRegistry.NAVI.get(), NaviRenderer::new);
         sink.register(EntityRegistry.KEESE.get(), KeeseRenderer::new);
         sink.register(EntityRegistry.FIRE_KEESE.get(), ctx -> new KeeseRenderer(ctx, KeeseRenderer.FIRE_TEXTURE));
         sink.register(EntityRegistry.ICE_KEESE.get(), ctx -> new KeeseRenderer(ctx, KeeseRenderer.ICE_TEXTURE));
