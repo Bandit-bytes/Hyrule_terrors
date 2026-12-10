@@ -166,6 +166,7 @@ public final class HyruleTerrorsEvents {
                             .setWeight(8)
                     )
                     .add(LootItem.lootTableItem(ItemRegistry.MUSIC_DISC_GREAT_FAIRY_FOUNTAIN.get()).setWeight(4))
+                    .add(LootItem.lootTableItem(ItemRegistry.OCARINA_OF_TIME.get()).setWeight(4))
                     .add(EmptyLootItem.emptyItem().setWeight(45))
             );
         }

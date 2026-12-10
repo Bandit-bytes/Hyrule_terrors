@@ -18,13 +18,12 @@ import net.bandit.hyrule_terrors.bloodmoon.BloodMoonManager;
 import net.bandit.hyrule_terrors.entity.mobs.*;
 import net.bandit.hyrule_terrors.item.item.MasterSword;
 import net.bandit.hyrule_terrors.kohga.KohgaHudManager;
+import net.bandit.hyrule_terrors.ocarina.OcarinaSong;
 import net.bandit.hyrule_terrors.registry.EntityRegistry;
 import net.bandit.hyrule_terrors.registry.ItemRegistry;
 import net.bandit.hyrule_terrors.registry.SoundRegistry;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -147,10 +146,6 @@ public final class NaviManager {
         NaviEntity navi = summonNavi(player, true);
         if (navi != null) {
             speak(player, navi, "message.hyrule_terrors.navi_summon", NaviEntity.MOOD_IDLE, 88, true);
-            player.displayClientMessage(
-                Component.translatable("message.hyrule_terrors.navi_summoned_toast").withStyle(ChatFormatting.AQUA),
-                true
-            );
         }
     }
 
@@ -165,12 +160,6 @@ public final class NaviManager {
             return;
         }
         dismissNavi(player, true);
-        if (player.isAlive()) {
-            player.displayClientMessage(
-                Component.translatable("message.hyrule_terrors.navi_dismissed").withStyle(ChatFormatting.AQUA),
-                true
-            );
-        }
     }
 
     /** Toggles Navi on/off when the player right-clicks their Fairy Charm. Returns {@code true} if summoned. */
@@ -456,6 +445,21 @@ public final class NaviManager {
         }
     }
 
+    public static void onOcarinaSongPlayed(ServerPlayer sp, OcarinaSong song) {
+        NaviEntity navi = findActiveNavi(sp);
+        if (navi != null) {
+            tryAutoAlert(
+                sp,
+                navi,
+                null,
+                "message.hyrule_terrors.navi_auto_ocarina_" + song.slug,
+                song == OcarinaSong.SONG_OF_STORMS ? NaviEntity.MOOD_HOSTILE : NaviEntity.MOOD_DISCOVERY,
+                false,
+                false
+            );
+        }
+    }
+
     // ------------------------------------------------------------------ auto-trigger gatekeeper (zero annoyance!)
 
     /**
@@ -676,6 +680,12 @@ public final class NaviManager {
                 && MasterSword.isAwakened(player.getMainHandItem())
         ) {
             return new InspectTip("message.hyrule_terrors.navi_auto_master_sword", NaviEntity.MOOD_HOSTILE);
+        }
+        if (
+            player.getMainHandItem().is(ItemRegistry.OCARINA_OF_TIME.get())
+                || player.getOffhandItem().is(ItemRegistry.OCARINA_OF_TIME.get())
+        ) {
+            return new InspectTip("message.hyrule_terrors.navi_tip_ocarina", NaviEntity.MOOD_DISCOVERY);
         }
         if (sl.isThundering()) {
             return new InspectTip("message.hyrule_terrors.navi_status_storm", NaviEntity.MOOD_HOSTILE);

@@ -304,12 +304,6 @@ public final class AncientHorseManager {
         spawnSheikahBurst(destLevel, arrivalPos.add(0.0D, 1.0D, 0.0D), true);
 
         data.bindOrUpdate(player.getUUID(), bound.horseUuid, destLevel.dimension(), BlockPos.containing(arrivalPos));
-
-        player.displayClientMessage(
-            Component.translatable("message.hyrule_terrors.ancient_horse_summoned")
-                .withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD),
-            true
-        );
     }
 
     @Nullable

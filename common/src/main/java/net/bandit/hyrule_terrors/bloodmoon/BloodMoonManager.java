@@ -229,11 +229,6 @@ public final class BloodMoonManager {
                     Component.translatable("message.hyrule_terrors.blood_moon_rise")
                         .withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC)
                 );
-                player.displayClientMessage(
-                    Component.translatable("message.hyrule_terrors.blood_moon_banner")
-                        .withStyle(ChatFormatting.RED, ChatFormatting.BOLD),
-                    true
-                );
             }
             if (adv != null) {
                 for (String criterion : player.getAdvancements().getOrStartProgress(adv).getRemainingCriteria()) {

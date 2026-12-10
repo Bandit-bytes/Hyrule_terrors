@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.1.0 - Navi, Ocarina of Time & Great Fairy Sanctuary Update
+
+### New
+- **Navi — Floating Fairy Companion & Fairy Charm**: craft a **Fairy Charm** (Gold Ingot + 2 Feathers + Lapis Lazuli + Glass Bottle, or shapelessly from Bottled Blue Fairy + Gold Ingot), buy one from a Wandering Trader, or enable **Start With Navi On First Join** in config. Right-click to summon or tuck away **Navi**, a glowing shoulder-orbiting blue fairy who never blocks your crosshair or combat swings.
+  - **Color-Shifting Aura Radar**: shifts glow & sparkles dynamically between **Blue** (calm), **Green** (nearby hidden Korok puzzle or Great Fairy Fountain), **Yellow** (hostiles locking on / awakened Master Sword), and **Crimson-Rose** (boss nearby).
+  - **Ask Navi (`N`, rebindable)**: look at any Hyrule mob, boss, NPC, Cooking Pot, Great Fairy Fountain, or Korok puzzle and press `N` to send Navi darting over the target with a tailored tactical tip in the lower-screen BotW dialogue box.
+  - **Non-Annoying Smart Triggers & Audio Controls**: strictly cooldown-gated contextual alerts (Blood Moon, sleeping Hinoxes, dormant Guardians, low health, Korok finds, boss kills, eating Dubious Food, and Ocarina melodies) with **Normal / Helpful Only / Quiet** chatter modes and a voice vs. chime-only toggle in Cloth Config.
+  - **Optional Trinkets (Fabric) & Curios (NeoForge) Charm Slot Support**: equip the **Fairy Charm** in a dedicated Charm slot to summon Navi hands-free (zero runtime dependency required if neither mod is installed).
+- **Ocarina of Time & Interactive Musical Staff**: craft the sacred cobalt **Ocarina of Time** (Gold Ingot + 4 Lapis Lazuli + Note Block + Amethyst Shard), buy one from a Wandering Trader, or discover it in dungeon and temple chests. Right-click to open a transparent 5-line **OoT Musical Staff HUD** keeping the live world visible behind it, play the 5 canonical pitches (`D4, F4, A4, B4, D5`) live with **Space + Arrow Keys / WASD**, **1–5**, or clicks (heard live by nearby players!), and perform 4 server-friendly melodies:
+  - **Zelda's Lullaby** (`◀ ▲ ▶ ◀ ▲ ▶`): heals and blesses nearby allies, pets, and villagers, calms angered neutral mobs, and resonates with **Great Fairy Fountains** to refill hunger and summon a fresh wild Fairy.
+  - **Sun's Song** (`▶ ▼ ▲ ▶ ▼ ▲`): freezes and sears nearby Undead and Stalmoblins, grants Night Vision, and shifts Overworld **Day ↔ Night** (resisted by active Blood Moons).
+  - **Song of Storms** (`A ▼ ▲ A ▼ ▲`): douses nearby fires, hydrates dry farmland, zaps nearby hostile monsters, and toggles Overworld **Clear ↔ Thunderstorm** (pairs directly with **Hylian Shield** lightning).
+  - **Song of Soaring** (`▼ ◀ ▲ ▼ ◀ ▲`): 3-second combat-interruptible owl-wing windup that warps you safely home to your Bed, Respawn Anchor, or Overworld spawn.
+  - **Server-Safe World Song Controls**: configurable **Global Server Cooldown + Broadcast** (default 10 min, persisted across restarts), **Majority Multiplayer Vote** (`/hyruleterrors ocarina vote` with clickable `[Agree]` chat prompt), or **Local Effects Only**, plus full **Ocarina of Time** Cloth Config options and the *Hero of Time* advancement.
+
+### Improved
+- **Subterranean Ocarina of Time Great Fairy Sanctuary Overhaul**: rebuilt the **Great Fairy Fountain** structure into a hidden underground classical temple sanctuary tucked beneath untouched forest, cherry grove, meadow, and mountain terrain (`grove`, `windswept_hills`, `windswept_forest`, `taiga`, `#c:is_mountain`). Enter through an overgrown mossy Hylian hillside grotto portal crowned with a Golden Triforce and Soul Lanterns, descend an 18-step vaulted staircase, and step onto the **Golden Royal Triforce viewing landing** overlooking 6 fluted Ionic columns, a glowing circular stone entablature ring, and a luminous turquoise spring.
+- **Cleaner Dialogue & HUD Presentation**: removed redundant vanilla actionbar success toasts when summoning/dismissing Navi, casting Ocarina melodies, triggering Blood Moons, solving Korok puzzles, whistling for your Ancient Horse, or using Bottled Fairies, and lifted the lower-screen BotW/Navi dialogue box above the vanilla actionbar zone so messages never overlap.
+
+### Credits
+- Sound effects from https://quicksounds.com
+
 ## 3.0.0 - Master Kohga & Yiga Clan Update
 
 ### New

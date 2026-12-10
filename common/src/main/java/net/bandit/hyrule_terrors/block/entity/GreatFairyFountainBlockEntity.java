@@ -43,11 +43,11 @@ public class GreatFairyFountainBlockEntity extends BlockEntity {
 
         if (level.getGameTime() % 3L == 0L) {
             double ang = rng.nextDouble() * Math.PI * 2.0D;
-            double rad = 0.4D + rng.nextDouble() * 3.8D;
+            double rad = 0.6D + rng.nextDouble() * 5.6D;
             level.addParticle(
                 ParticleTypes.END_ROD,
                 cx + Math.cos(ang) * rad,
-                cy + rng.nextDouble() * 1.4D,
+                cy + rng.nextDouble() * 2.2D,
                 cz + Math.sin(ang) * rad,
                 (rng.nextDouble() - 0.5D) * 0.01D,
                 0.025D + rng.nextDouble() * 0.025D,
@@ -83,14 +83,14 @@ public class GreatFairyFountainBlockEntity extends BlockEntity {
 
         // 1. Healing spring aura every second
         if (level.getGameTime() % 20L == 0L && (cfg == null || cfg.greatFairyHealingSpring)) {
-            AABB sanctuary = new AABB(pos).inflate(7.5D, 4.0D, 7.5D);
+            AABB sanctuary = new AABB(pos).inflate(11.0D, 5.0D, 11.0D);
             List<Player> players = level.getEntitiesOfClass(
                 Player.class,
                 sanctuary,
                 p -> p.isAlive() && !p.isSpectator()
             );
             for (Player player : players) {
-                if (player.isInWater() || player.blockPosition().closerThan(pos, 5.5D)) {
+                if (player.isInWater() || player.blockPosition().closerThan(pos, 7.5D)) {
                     player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0, true, false, true));
                 }
             }
@@ -134,9 +134,9 @@ public class GreatFairyFountainBlockEntity extends BlockEntity {
         RandomSource rng = sl.random;
         for (int i = 0; i < toSpawn; i++) {
             double ang = rng.nextDouble() * Math.PI * 2.0D;
-            double rad = 1.6D + rng.nextDouble() * 2.6D;
+            double rad = 1.8D + rng.nextDouble() * 3.8D;
             double fx = pos.getX() + 0.5D + Math.cos(ang) * rad;
-            double fy = pos.getY() + 1.5D + rng.nextDouble() * 1.4D;
+            double fy = pos.getY() + 1.2D + rng.nextDouble() * 2.2D;
             double fz = pos.getZ() + 0.5D + Math.sin(ang) * rad;
             FairyEntity fairy = EntityRegistry.FAIRY.get().create(sl);
             if (fairy != null) {

@@ -536,6 +536,35 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public boolean naviKorokRadar = true;
 
+    // Ocarina of Time
+    @ConfigEntry.Category("ocarina")
+    @ConfigEntry.Gui.Tooltip
+    public boolean ocarinaEnable = true;
+
+    @ConfigEntry.Category("ocarina")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 2)
+    public int ocarinaWorldSongsMode = 0;
+
+    @ConfigEntry.Category("ocarina")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 3600)
+    public int ocarinaGlobalWorldCooldownSeconds = 600;
+
+    @ConfigEntry.Category("ocarina")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 1800)
+    public int ocarinaSoaringCooldownSeconds = 300;
+
+    @ConfigEntry.Category("ocarina")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 900)
+    public int ocarinaLullabyCooldownSeconds = 120;
+
+    @ConfigEntry.Category("ocarina")
+    @ConfigEntry.Gui.Tooltip
+    public boolean ocarinaSoaringCrossDimension = true;
+
     // Loot
     @ConfigEntry.Category("loot")
     @ConfigEntry.Gui.Tooltip

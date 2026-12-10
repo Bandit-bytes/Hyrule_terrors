@@ -116,5 +116,65 @@
     "sounds": [
       "hyrule_terrors:entity/navi_chime"
     ]
+  },
+  "item.ocarina.d4": {
+    "subtitle": "subtitles.hyrule_terrors.ocarina_note",
+    "sounds": [
+      "hyrule_terrors:item/ocarina_d4"
+    ]
+  },
+  "item.ocarina.f4": {
+    "subtitle": "subtitles.hyrule_terrors.ocarina_note",
+    "sounds": [
+      "hyrule_terrors:item/ocarina_f4"
+    ]
+  },
+  "item.ocarina.a4": {
+    "subtitle": "subtitles.hyrule_terrors.ocarina_note",
+    "sounds": [
+      "hyrule_terrors:item/ocarina_a4"
+    ]
+  },
+  "item.ocarina.b4": {
+    "subtitle": "subtitles.hyrule_terrors.ocarina_note",
+    "sounds": [
+      "hyrule_terrors:item/ocarina_b4"
+    ]
+  },
+  "item.ocarina.d5": {
+    "subtitle": "subtitles.hyrule_terrors.ocarina_note",
+    "sounds": [
+      "hyrule_terrors:item/ocarina_d5"
+    ]
+  },
+  "item.ocarina.confirm": {
+    "subtitle": "subtitles.hyrule_terrors.ocarina_melody",
+    "sounds": [
+      "hyrule_terrors:item/ocarina_confirm"
+    ]
+  },
+  "item.ocarina.zeldas_lullaby": {
+    "subtitle": "subtitles.hyrule_terrors.ocarina_melody",
+    "sounds": [
+      "hyrule_terrors:item/ocarina_zeldas_lullaby"
+    ]
+  },
+  "item.ocarina.suns_song": {
+    "subtitle": "subtitles.hyrule_terrors.ocarina_melody",
+    "sounds": [
+      "hyrule_terrors:item/ocarina_suns_song"
+    ]
+  },
+  "item.ocarina.song_of_storms": {
+    "subtitle": "subtitles.hyrule_terrors.ocarina_melody",
+    "sounds": [
+      "hyrule_terrors:item/ocarina_song_of_storms"
+    ]
+  },
+  "item.ocarina.song_of_soaring": {
+    "subtitle": "subtitles.hyrule_terrors.ocarina_melody",
+    "sounds": [
+      "hyrule_terrors:item/ocarina_song_of_soaring"
+    ]
   }
 }

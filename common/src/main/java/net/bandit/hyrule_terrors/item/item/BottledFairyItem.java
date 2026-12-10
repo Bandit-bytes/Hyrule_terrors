@@ -100,11 +100,6 @@ public class BottledFairyItem extends Item {
                     0.3D,
                     0.05D
                 );
-                player.displayClientMessage(
-                    Component.translatable("message.hyrule_terrors.fairy_released")
-                        .withStyle(this.variant.chatColor()),
-                    true
-                );
                 if (!player.getAbilities().instabuild) {
                     return InteractionResultHolder.sidedSuccess(new ItemStack(Items.GLASS_BOTTLE), false);
                 }
@@ -119,11 +114,6 @@ public class BottledFairyItem extends Item {
                 player.heal(healAmount);
                 player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0));
                 spawnFairyBlessingBurst(sl, player, this.variant);
-                player.displayClientMessage(
-                    Component.translatable("message.hyrule_terrors.fairy_healed")
-                        .withStyle(this.variant.chatColor()),
-                    true
-                );
                 if (!player.getAbilities().instabuild) {
                     return InteractionResultHolder.sidedSuccess(new ItemStack(Items.GLASS_BOTTLE), false);
                 }

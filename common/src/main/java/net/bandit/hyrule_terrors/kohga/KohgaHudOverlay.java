@@ -273,7 +273,7 @@ public final class KohgaHudOverlay {
 
         int boxH = padY * 2 + lineCount * 11;
         int x0 = (sw - boxW) / 2;
-        int y0 = sh - 54 - boxH;
+        int y0 = sh - 72 - boxH;
         int x1 = x0 + boxW;
         int y1 = y0 + boxH;
 

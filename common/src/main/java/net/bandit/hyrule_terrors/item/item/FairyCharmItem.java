@@ -30,13 +30,7 @@ public class FairyCharmItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide && player instanceof ServerPlayer sp) {
-            boolean summoned = NaviManager.toggleNavi(sp);
-            sp.displayClientMessage(
-                Component.translatable(
-                    summoned ? "message.hyrule_terrors.navi_summoned_toast" : "message.hyrule_terrors.navi_dismissed"
-                ).withStyle(ChatFormatting.AQUA),
-                true
-            );
+            NaviManager.toggleNavi(sp);
             sp.getCooldowns().addCooldown(this, 16);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
