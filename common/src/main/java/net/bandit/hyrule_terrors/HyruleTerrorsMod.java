@@ -6,6 +6,8 @@ import mod.azure.azurelib.animation.cache.AzIdentityRegistry;
 import net.bandit.hyrule_terrors.bloodmoon.BloodMoonManager;
 import net.bandit.hyrule_terrors.horse.AncientHorseManager;
 import net.bandit.hyrule_terrors.kohga.KohgaHudManager;
+import net.bandit.hyrule_terrors.navi.NaviManager;
+import net.bandit.hyrule_terrors.ocarina.OcarinaManager;
 import net.bandit.hyrule_terrors.registry.*;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
@@ -34,6 +36,8 @@ public final class HyruleTerrorsMod {
         BloodMoonManager.init();
         AncientHorseManager.init();
         KohgaHudManager.init();
+        NaviManager.init();
+        OcarinaManager.init();
     }
 
     public static void initAzIdentityRegistry() {

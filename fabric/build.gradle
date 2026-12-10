@@ -27,6 +27,7 @@ configurations {
 repositories {
     maven { url "https://maven.azuredoom.com/mods" }
     maven { url 'https://maven.terraformersmc.com/releases' }
+    maven { url 'https://maven.ladysnake.org/releases' }
     maven { url 'https://repo.sleeping.town/' }
 }
 
@@ -42,6 +43,7 @@ dependencies {
         exclude(group: "net.fabricmc.fabric-api")
     }
     modCompileOnly "dev.emi:emi-fabric:${rootProject.emi_version}:api"
+    modCompileOnly "dev.emi:trinkets:${rootProject.trinkets_version}"
 
 
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }

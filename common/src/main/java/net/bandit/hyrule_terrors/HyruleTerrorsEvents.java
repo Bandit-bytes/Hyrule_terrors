@@ -158,6 +158,7 @@ public final class HyruleTerrorsEvents {
                             .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
                             .setWeight(8)
                     )
+                    .add(LootItem.lootTableItem(ItemRegistry.OCARINA_OF_TIME.get()).setWeight(4))
                     .add(EmptyLootItem.emptyItem().setWeight(37))
             );
         }

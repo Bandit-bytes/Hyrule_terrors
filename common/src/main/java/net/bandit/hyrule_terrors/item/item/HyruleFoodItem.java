@@ -1,5 +1,7 @@
 package net.bandit.hyrule_terrors.item.item;
 
+import net.bandit.hyrule_terrors.navi.NaviManager;
+import net.bandit.hyrule_terrors.registry.ItemRegistry;
 import net.bandit.hyrule_terrors.util.TooltipHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -92,6 +94,9 @@ public class HyruleFoodItem extends Item {
         if (entity instanceof ServerPlayer sp) {
             CriteriaTriggers.CONSUME_ITEM.trigger(sp, stack);
             sp.awardStat(Stats.ITEM_USED.get(this));
+            if (!level.isClientSide && this == ItemRegistry.DUBIOUS_FOOD.get()) {
+                NaviManager.onPlayerAteDubiousFood(sp);
+            }
         }
 
         if (returnGlassBottle && !(entity instanceof Player p && p.getAbilities().instabuild)) {

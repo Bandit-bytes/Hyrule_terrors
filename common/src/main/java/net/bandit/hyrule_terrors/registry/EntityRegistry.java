@@ -145,6 +145,15 @@ public class EntityRegistry {
             .build(HyruleTerrorsMod.modResource("fairy").toString())
     );
 
+    public static final RegistrySupplier<EntityType<NaviEntity>> NAVI = ENTITIES.register(
+        "navi",
+        () -> EntityType.Builder.of(NaviEntity::new, MobCategory.AMBIENT)
+            .sized(0.40f, 0.45f)
+            .clientTrackingRange(10)
+            .updateInterval(1)
+            .build(HyruleTerrorsMod.modResource("navi").toString())
+    );
+
     public static final RegistrySupplier<EntityType<GuardianStalker>> GUARDIAN_STALKER = ENTITIES.register(
         "guardian_stalker",
         () -> EntityType.Builder.of(GuardianStalker::new, MobCategory.MONSTER)
@@ -472,6 +481,7 @@ public class EntityRegistry {
         EntityAttributeRegistry.register(HINOX, Hinox::createAttributes);
         EntityAttributeRegistry.register(GUARDIAN_STALKER, GuardianStalker::createAttributes);
         EntityAttributeRegistry.register(FAIRY, FairyEntity::createAttributes);
+        EntityAttributeRegistry.register(NAVI, NaviEntity::createAttributes);
         EntityAttributeRegistry.register(KEESE, Keese::createAttributes);
         EntityAttributeRegistry.register(CHUCHU_WHITE, ChuchuWhite::createAttributes);
         EntityAttributeRegistry.register(FIRE_KEESE, ElementalKeese::createElementalAttributes);

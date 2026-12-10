@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "hyrule_terrors:ocarina_of_time"
+    },
+    "title": {
+      "translate": "advancements.hyrule_terrors.ocarina_virtuoso.title"
+    },
+    "description": {
+      "translate": "advancements.hyrule_terrors.ocarina_virtuoso.description"
+    },
+    "announce_to_chat": true,
+    "show_toast": true,
+    "frame": "goal"
+  },
+  "parent": "hyrule_terrors:hyrule_terrors",
+  "criteria": {
+    "played_song": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

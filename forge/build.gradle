@@ -46,6 +46,10 @@ repositories {
         name = "BlameJared"
         url = "https://maven.blamejared.com/"
     }
+    maven {
+        name = "Curios"
+        url = "https://maven.theillusivec4.top/"
+    }
 }
 
 dependencies {
@@ -61,6 +65,7 @@ dependencies {
     shadowBundle project(path: ':common', configuration: 'transformProductionForge')
     modCompileOnly "mezz.jei:jei-1.20.1-common-api:${rootProject.jei_version}"
     modCompileOnly "mezz.jei:jei-1.20.1-forge-api:${rootProject.jei_version}"
+    modCompileOnly "top.theillusivec4.curios:curios-forge:${rootProject.curios_version}:api"
 }
 
 processResources {

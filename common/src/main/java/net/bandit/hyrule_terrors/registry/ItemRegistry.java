@@ -427,6 +427,20 @@ public class ItemRegistry {
         FairyVariant.PURPLE
     );
 
+    public static final RegistrySupplier<Item> FAIRY_CHARM = ITEMS.register(
+        "fairy_charm",
+        () -> new FairyCharmItem(
+            new Item.Properties().stacksTo(1).rarity(Rarity.RARE).arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+        )
+    );
+
+    public static final RegistrySupplier<Item> OCARINA_OF_TIME = ITEMS.register(
+        "ocarina_of_time",
+        () -> new OcarinaOfTimeItem(
+            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
+        )
+    );
+
     public static final RegistrySupplier<Item> FAIRY_SPAWN_EGG = ITEMS.register(
         "fairy_spawn_egg",
         () -> new ArchitecturySpawnEggItem(

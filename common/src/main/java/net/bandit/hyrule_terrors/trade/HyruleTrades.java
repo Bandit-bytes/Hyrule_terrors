@@ -21,6 +21,8 @@ public final class HyruleTrades {
     /** Common offers: elixirs for sale, monster parts bought for rupees. */
     public static List<VillagerTrades.ItemListing> generic() {
         return List.of(
+            sell(ItemRegistry.FAIRY_CHARM, cost(ItemRegistry.RUPEE_BLUE, 2), 1),
+            sell(ItemRegistry.OCARINA_OF_TIME, cost(ItemRegistry.RUPEE_RED, 1), 1),
             sellCount(ItemRegistry.MIGHTY_BANANAS, 2, cost(ItemRegistry.RUPEE, 3), Optional.empty(), 6),
             sell(ItemRegistry.HEARTY_ELIXIR, cost(ItemRegistry.RUPEE_BLUE, 2), 4),
             sell(ItemRegistry.MIGHTY_ELIXIR, cost(ItemRegistry.RUPEE, 8), 4),

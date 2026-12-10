@@ -4,11 +4,10 @@ import net.bandit.hyrule_terrors.HyruleTerrorsConfig;
 import net.bandit.hyrule_terrors.HyruleTerrorsMod;
 import net.bandit.hyrule_terrors.entity.mobs.KorokEntity;
 import net.bandit.hyrule_terrors.entity.mobs.KorokVariant;
+import net.bandit.hyrule_terrors.navi.NaviManager;
 import net.bandit.hyrule_terrors.registry.ItemRegistry;
-import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -51,20 +50,14 @@ public final class KorokPuzzleHelper {
             giveOrDrop(level, pos, solver, bonus);
         }
 
-        if (solver != null) {
-            solver.displayClientMessage(
-                Component.translatable("message." + HyruleTerrorsMod.MOD_ID + ".korok_yahaha")
-                    .withStyle(ChatFormatting.GREEN),
-                true
-            );
-            if (solver instanceof ServerPlayer sp) {
-                Advancement adv = level.getServer().getAdvancements().getAdvancement(YAHAHA_ADV);
-                if (adv != null) {
-                    for (String c : sp.getAdvancements().getOrStartProgress(adv).getRemainingCriteria()) {
-                        sp.getAdvancements().award(adv, c);
-                    }
+        if (solver instanceof ServerPlayer sp) {
+            Advancement adv = level.getServer().getAdvancements().getAdvancement(YAHAHA_ADV);
+            if (adv != null) {
+                for (String c : sp.getAdvancements().getOrStartProgress(adv).getRemainingCriteria()) {
+                    sp.getAdvancements().award(adv, c);
                 }
             }
+            NaviManager.onKorokDiscovered(sp);
         }
     }
 
