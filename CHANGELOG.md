@@ -1,10 +1,10 @@
 # Changelog
 
-## 3.1.2 - Weapon Model & Texture Polish
+## 3.1.2 - Weapon Visual Polish
 
 ### Improved
-- **Spiked Moblin Club Overhaul**: rebuilt the **Spiked Moblin Club** (`103` fractional cubes → `25` pure integer cubes, compact `64×64` strict `1:1` atlas, zero mixels) with smooth weathered dark-walnut wood grain, taut braided olive-hemp rope bindings, a burnished rust-copper J-hook pommel, and bold gleaming ivory bone fangs along the striking spine, crown, and flanks.
-- **Forest Dweller's Bow Overhaul**: replaced the stretched `10×` swatch tiles and thick black borders with a crisp uniform `2px/unit` `64×64` atlas shared across all 4 draw states (`idle`, `pulling_0`, `pulling_1`, `pulling_2`), featuring warm golden-cedar recurve limbs, an earthy moss-leather & woven flax cord grip, hand-drawn 3-lobed emerald-to-lime Korok leaves + tip sprouts, a smooth twisted flax bowstring, and properly proportioned triple-shot Korok arrows.
+- **Spiked Moblin Club**: Reworked the model and texture with cleaner wood grain, rope wraps, copper hook pommel, and sharper ivory bone spikes.
+- **Forest Dweller's Bow**: Reworked the bow and arrow textures across all draw stages with warm cedar wood, a moss-and-flax grip, sculpted Korok leaves, and cleaner triple-shot arrows.
 
 ## 3.1.1 - Boss Model & Texture Overhaul
 
