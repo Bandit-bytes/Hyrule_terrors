@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.1.1 - Red Hinox Model & Texture Polish
+
+### Improved
+- **Red Hinox Model & Texture Cleanup**: reworked the **Red Hinox** geometry and texture while keeping its iconic silhouette, animations, and hand-painted eye & medallion artwork (`109 → 59` clean integer cubes, zero mixels).
+  - Eliminated all fractional cube dimensions and `2×` mixel faces (`snout` and chest trinket now match strict `1:1` pixel density across the entire model).
+  - Simplified overly fragmented micro-parts (multi-jointed fingers, separate toes/claws, segmented chest rope, horn slabs, and sub-tusks) into cleaner Minecraft-native Blockbench shapes, converted thin hanging cloth into single-face flat loincloth panels and seamless open-bottom shoulder drapes, and softened harsh seam borders on the skin texture.
+  - Realigned the **Red Hinox** eye glowmask, calibrated the blinking/sleeping eyelids to seal cleanly, angled the ears forward to prevent chest clipping during head turns, tilted the medallion onto the braided necklace rope, and adjusted the shins and feet to prevent leg clipping.
+
 ## 3.1.0 - Navi, Ocarina of Time & Great Fairy Sanctuary Update
 
 ### New
