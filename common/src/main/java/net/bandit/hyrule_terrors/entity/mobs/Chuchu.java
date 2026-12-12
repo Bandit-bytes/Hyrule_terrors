@@ -84,7 +84,7 @@ public class Chuchu extends AbstractTerrorMob {
         if (this.level().isClientSide()) {
             return;
         }
-        // Chuchus take on the element they are exposed to, like in Breath of the Wild.
+
         if (this.isOnFire()) {
             this.convertToRed();
         } else if (this.isFullyFrozen()) {

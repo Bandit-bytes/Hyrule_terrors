@@ -21,17 +21,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-/**
- * Coordinates one-time safe surface spawning &amp; overhead canopy sanitization for:
- * <ul>
- * <li><b>grove=false (Lost Backpack Camp):</b> Clears overhanging forest canopy above the signal campfire, spawns a
- * waving Korok friend beside the campfire, and places a Lost Backpack Korok flopped in struggle pose 18–28 blocks away
- * on verified dry solid ground.</li>
- * <li><b>grove=true (Hestu's Korok Grove):</b> Clears natural forest canopy hanging above the glade (preserving the
- * grove's corner posts and persistent leaves), spawns persistent home-tethered Hestu on the center stump, and spawns
- * two persistent cheerful Korok friends on verified open floor tiles inside the glade.</li>
- * </ul>
- */
 public class KorokCampMarkerBlockEntity extends BlockEntity {
 
     private boolean spawned;
@@ -68,7 +57,6 @@ public class KorokCampMarkerBlockEntity extends BlockEntity {
     }
 
     private static void spawnHestuGrove(ServerLevel sl, BlockPos pos) {
-        // Trim any tall natural forest canopy hovering above the grove's 5-block corner canopies
         sanitizeOverheadCanopy(sl, pos, 6, 5, 15);
 
         HestuEntity hestu = EntityRegistry.HESTU.get().create(sl);
@@ -79,7 +67,6 @@ public class KorokCampMarkerBlockEntity extends BlockEntity {
             sl.addFreshEntity(hestu);
         }
 
-        // Spawn two grove Koroks on verified open inner-glade floor tiles (away from the (±3, ±3) corner oak posts)
         int[][] offsets = { { 2, 0 }, { -2, 0 }, { 0, 2 }, { 0, -2 } };
         KorokVariant[] grovePair = { KorokVariant.MAPLE, KorokVariant.HEART };
         int startIdx = sl.random.nextInt(offsets.length);
@@ -130,12 +117,10 @@ public class KorokCampMarkerBlockEntity extends BlockEntity {
     }
 
     private static void spawnBackpackQuest(ServerLevel sl, BlockPos campPos) {
-        // Trim overhanging natural forest canopy above the signal campfire so its smoke pillar rises unobstructed
         sanitizeOverheadCanopy(sl, campPos, 4, 3, 15);
 
         RandomSource rng = sl.random;
 
-        // 1. Spawn the waving camp friend right beside the camp marker
         KorokVariant friendVariant = KorokVariant.randomWild(rng);
         KorokEntity campFriend = friendVariant.entityType().create(sl);
         if (campFriend != null) {
@@ -150,7 +135,6 @@ public class KorokCampMarkerBlockEntity extends BlockEntity {
             sl.addFreshEntity(campFriend);
         }
 
-        // 2. Find verified dry, solid, loaded ground 18–28 blocks away for the Lost Backpack Korok
         BlockPos lostPos = findSafeLostSpot(sl, campPos, rng);
         KorokEntity backpack = EntityRegistry.KOROK_BACKPACK.get().create(sl);
         if (backpack != null) {
@@ -164,17 +148,16 @@ public class KorokCampMarkerBlockEntity extends BlockEntity {
     }
 
     private static BlockPos findSafeLostSpot(ServerLevel sl, BlockPos campPos, RandomSource rng) {
-        // Pass 1: ideal quest distance (18–28 blocks) on loaded dry terrain
         BlockPos found = searchDryRing(sl, campPos, rng, 18.0D, 28.0D, 36, 10);
         if (found != null) {
             return found;
         }
-        // Pass 2: closer dry ring (10–18 blocks) in case rivers or steep cliffs border the outer ring
+
         found = searchDryRing(sl, campPos, rng, 10.0D, 18.0D, 32, 12);
         if (found != null) {
             return found;
         }
-        // Pass 3: deterministic dry spot right near the camp perimeter (never in water!)
+
         for (int r = 6; r <= 12; r += 2) {
             for (int deg = 0; deg < 360; deg += 45) {
                 double rad = Math.toRadians(deg);
@@ -234,10 +217,6 @@ public class KorokCampMarkerBlockEntity extends BlockEntity {
         return null;
     }
 
-    /**
-     * Gently trims natural overhanging forest canopy &amp; floating tree-tops above a Korok Grove or Camp while
-     * preserving persistent structure leaves and low decorative logs/posts.
-     */
     private static void sanitizeOverheadCanopy(
         ServerLevel sl,
         BlockPos center,

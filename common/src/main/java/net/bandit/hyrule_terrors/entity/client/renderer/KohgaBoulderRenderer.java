@@ -17,11 +17,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
-/**
- * AzureLib renderer for Master Kohga's spiked stone boulder (Phases 1-2) and Phase 3 giant spiked iron ball. Spins
- * smoothly around the true geometric center of the boulder and renders a crimson telekinetic aura (shifting to radiant
- * gold when deflected back at Master Kohga!).
- */
 public class KohgaBoulderRenderer extends AzEntityRenderer<KohgaBoulderEntity> {
 
     private static final ResourceLocation STONE_MODEL = HyruleTerrorsMod.modResource(
@@ -82,15 +77,14 @@ public class KohgaBoulderRenderer extends AzEntityRenderer<KohgaBoulderEntity> {
             float travelYaw = vel.horizontalDistanceSqr() > 1.0E-4D
                 ? (float) (Mth.atan2(vel.z, vel.x) * (180.0D / Math.PI)) - 90.0F
                 : entityYaw;
-            // Face the glowing front Yiga Eye toward its flight path while spiraling menacingly!
+
             poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - travelYaw));
             poseStack.mulPose(Axis.ZP.rotationDegrees(time * 20.0F));
         } else if (mode == KohgaBoulderEntity.MODE_FALL_ON_KOHGA) {
             poseStack.mulPose(Axis.ZP.rotationDegrees(time * 14.0F));
             poseStack.mulPose(Axis.XP.rotationDegrees(time * 18.0F));
         } else {
-            // Keep the front-only glowing Yiga Eye staring forward in Kohga's facing direction with a menacing float
-            // sway!
+
             MasterKohga owner = entity.getOwnerEntity();
             float facingYaw = owner != null ? Mth.lerp(partialTick, owner.yBodyRotO, owner.yBodyRot) : entityYaw;
             poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - facingYaw + Mth.sin(time * 0.09F) * 16.0F));
@@ -100,7 +94,6 @@ public class KohgaBoulderRenderer extends AzEntityRenderer<KohgaBoulderEntity> {
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, packedLight);
         poseStack.popPose();
 
-        // Luminous crimson telekinetic ring (turns radiant gold when reflected back at Kohga!)
         if (
             mode == KohgaBoulderEntity.MODE_HOVER
                 || mode == KohgaBoulderEntity.MODE_ORBIT
@@ -154,7 +147,6 @@ public class KohgaBoulderRenderer extends AzEntityRenderer<KohgaBoulderEntity> {
             float x1 = Mth.cos(a1) * radius;
             float z1 = Mth.sin(a1) * radius;
 
-            // Double-sided vertical energy band
             vc.addVertex(mat, x0, -halfThickness, z0).setColor(r, g, b, a);
             vc.addVertex(mat, x0, halfThickness, z0).setColor(r, g, b, a);
             vc.addVertex(mat, x1, halfThickness, z1).setColor(r, g, b, a);

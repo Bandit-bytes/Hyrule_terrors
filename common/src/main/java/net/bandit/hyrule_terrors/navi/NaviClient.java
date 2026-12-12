@@ -6,7 +6,6 @@ import dev.architectury.networking.NetworkManager;
 import net.minecraft.client.KeyMapping;
 import org.lwjgl.glfw.GLFW;
 
-/** Configurable client-side Ask Navi ("Hey, Listen!") inspect keybind (defaults to {@code N}). */
 public final class NaviClient {
 
     public static final KeyMapping INSPECT_KEY = new KeyMapping(

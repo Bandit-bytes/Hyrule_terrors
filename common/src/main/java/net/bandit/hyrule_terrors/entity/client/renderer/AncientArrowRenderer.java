@@ -7,7 +7,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 
-/** Renders the Ancient Arrow projectile with a fullbright luminous cyan Sheikah daggerhead tip. */
 public class AncientArrowRenderer extends ArrowRenderer<AncientArrowEntity> {
 
     private static final ResourceLocation TEXTURE = HyruleTerrorsMod.modResource(

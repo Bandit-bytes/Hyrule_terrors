@@ -20,18 +20,9 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
-/**
- * Guardian Stalker renderer:
- * <ul>
- * <li>Emissive cyan eye &amp; magenta Malice conduit glowmask via {@link AzAutoGlowingLayer}.</li>
- * <li>Hides severed {@code leg_1..leg_6} bones while keeping persistent {@code stump_1..stump_6} hip sockets.</li>
- * <li>Independent 360-degree rotating turret {@code head} tracking the synced turret yaw.</li>
- * <li>Live Stage-1 raycasted BotW targeting laser beam &amp; growing eye charge flare during target lock-on.</li>
- * </ul>
- */
 public class GuardianStalkerRenderer extends AzEntityRenderer<GuardianStalker> {
 
-    private static final ResourceLocation MODEL = HyruleTerrorsMod.modResource(
+    protected static final ResourceLocation MODEL = HyruleTerrorsMod.modResource(
         "geo/entity/guardian_stalker.geo.json"
     );
 
@@ -40,8 +31,12 @@ public class GuardianStalkerRenderer extends AzEntityRenderer<GuardianStalker> {
     );
 
     public GuardianStalkerRenderer(EntityRendererProvider.Context context) {
+        this(context, TEXTURE);
+    }
+
+    protected GuardianStalkerRenderer(EntityRendererProvider.Context context, ResourceLocation texture) {
         super(
-            AzEntityRendererConfig.<GuardianStalker>builder(MODEL, TEXTURE)
+            AzEntityRendererConfig.<GuardianStalker>builder(MODEL, texture)
                 .setAnimatorProvider(GuardianStalkerAnimator::new)
                 .addRenderLayer(new AzAutoGlowingLayer<>())
                 .setScale(1.85F)
@@ -99,7 +94,6 @@ public class GuardianStalkerRenderer extends AzEntityRenderer<GuardianStalker> {
             Mth.lerp(partialTick, target.zo, target.getZ())
         );
 
-        // Clip beam against solid blocks so cover visibly blocks the targeting laser!
         HitResult blockHit = guardian.level()
             .clip(new ClipContext(start, targetCenter, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, guardian));
         Vec3 end = blockHit.getType() != HitResult.Type.MISS ? blockHit.getLocation() : targetCenter;
@@ -111,7 +105,6 @@ public class GuardianStalkerRenderer extends AzEntityRenderer<GuardianStalker> {
         }
         Vec3 dir = delta.scale(1.0D / len);
 
-        // Build two orthogonal axes perpendicular to the laser direction
         Vec3 upRef = Math.abs(dir.y) > 0.92D ? new Vec3(1.0D, 0.0D, 0.0D) : new Vec3(0.0D, 1.0D, 0.0D);
         Vec3 side1 = dir.cross(upRef).normalize();
         Vec3 side2 = dir.cross(side1).normalize();
@@ -120,19 +113,25 @@ public class GuardianStalkerRenderer extends AzEntityRenderer<GuardianStalker> {
         float time = guardian.tickCount + partialTick;
         float pulse = 0.85F + 0.15F * Mth.sin(time * (0.45F + progress * 1.4F));
 
-        // Beam narrows as lock sharpens and flashes cyan-white right before discharge!
         boolean finalFlash = progress > 0.80F;
+        boolean malice = guardian.isMaliceVariant();
         float outerRadius = Mth.lerp(progress, 0.088F, 0.040F) * pulse;
         float innerRadius = outerRadius * 0.46F;
 
-        int outerR = finalFlash ? 65 : 255;
-        int outerG = finalFlash ? 225 : (int) (35 + progress * 45);
-        int outerB = finalFlash ? 255 : (int) (95 + progress * 45);
+        int outerR = malice ? (finalFlash ? 255 : 235) : (finalFlash ? 65 : 255);
+        int outerG = malice
+            ? (finalFlash ? 165 : (int) (22 + progress * 40))
+            : (finalFlash ? 225 : (int) (35 + progress * 45));
+        int outerB = malice ? (finalFlash ? 40 : 25) : (finalFlash ? 255 : (int) (95 + progress * 45));
         int outerA = (int) (130 + progress * 85);
 
-        int coreR = finalFlash ? 225 : 255;
-        int coreG = finalFlash ? 252 : (int) (90 + progress * 110);
-        int coreB = finalFlash ? 255 : (int) (115 + progress * 120);
+        int coreR = malice ? 255 : (finalFlash ? 225 : 255);
+        int coreG = malice
+            ? (finalFlash ? 240 : (int) (85 + progress * 95))
+            : (finalFlash ? 252 : (int) (90 + progress * 110));
+        int coreB = malice
+            ? (finalFlash ? 165 : (int) (30 + progress * 45))
+            : (finalFlash ? 255 : (int) (115 + progress * 120));
         int coreA = 235;
 
         poseStack.pushPose();
@@ -140,11 +139,9 @@ public class GuardianStalkerRenderer extends AzEntityRenderer<GuardianStalker> {
         Matrix4f mat = poseStack.last().pose();
         VertexConsumer vc = bufferSource.getBuffer(RenderType.lightning());
 
-        // Crossed outer glow + inner core targeting beam
         emitCrossBeam(vc, mat, delta, side1, side2, outerRadius, outerR, outerG, outerB, outerA);
         emitCrossBeam(vc, mat, delta, side1, side2, innerRadius, coreR, coreG, coreB, coreA);
 
-        // Glowing eye plasma charge flare growing in front of the cyclops lens!
         if (progress > 0.20F) {
             float flareSize = Mth.lerp((progress - 0.20F) / 0.80F, 0.16F, 0.64F) * pulse;
             emitStarFlare(
@@ -154,15 +151,25 @@ public class GuardianStalkerRenderer extends AzEntityRenderer<GuardianStalker> {
                 0.0F,
                 0.0F,
                 flareSize,
-                finalFlash ? 160 : 50,
-                235,
-                255,
+                malice ? 255 : (finalFlash ? 160 : 50),
+                malice ? (finalFlash ? 175 : 55) : 235,
+                malice ? (finalFlash ? 45 : 20) : 255,
                 (int) (180 + progress * 75)
             );
-            emitStarFlare(vc, mat, 0.0F, 0.0F, 0.0F, flareSize * 0.52F, 240, 255, 255, 245);
+            emitStarFlare(
+                vc,
+                mat,
+                0.0F,
+                0.0F,
+                0.0F,
+                flareSize * 0.52F,
+                malice ? 255 : 240,
+                malice ? 235 : 255,
+                malice ? 165 : 255,
+                245
+            );
         }
 
-        // Laser reticle dot at the target / wall impact point
         float dotSize = 0.115F + 0.055F * pulse;
         emitStarFlare(
             vc,
@@ -171,9 +178,9 @@ public class GuardianStalkerRenderer extends AzEntityRenderer<GuardianStalker> {
             (float) delta.y,
             (float) delta.z,
             dotSize,
-            finalFlash ? 140 : 255,
-            finalFlash ? 245 : 40,
-            finalFlash ? 255 : 80,
+            malice ? 255 : (finalFlash ? 140 : 255),
+            malice ? (finalFlash ? 200 : 35) : (finalFlash ? 245 : 40),
+            malice ? (finalFlash ? 60 : 25) : (finalFlash ? 255 : 80),
             230
         );
 
@@ -213,7 +220,6 @@ public class GuardianStalkerRenderer extends AzEntityRenderer<GuardianStalker> {
         float dy = (float) delta.y;
         float dz = (float) delta.z;
 
-        // Double-sided quad so beam is luminous from every viewing angle
         vc.addVertex(mat, -ox, -oy, -oz).setColor(r, g, b, a);
         vc.addVertex(mat, ox, oy, oz).setColor(r, g, b, a);
         vc.addVertex(mat, dx + ox, dy + oy, dz + oz).setColor(r, g, b, a);
@@ -237,7 +243,6 @@ public class GuardianStalkerRenderer extends AzEntityRenderer<GuardianStalker> {
         int b,
         int a
     ) {
-        // 3 orthogonal glowing diamond planes forming a crisp fullbright energy orb/star
         emitDiamond(vc, mat, cx, cy, cz, rSize, 0, 0, 0, rSize, 0, r, g, b, a);
         emitDiamond(vc, mat, cx, cy, cz, 0, 0, rSize, 0, rSize, 0, r, g, b, a);
         emitDiamond(vc, mat, cx, cy, cz, rSize, 0, 0, 0, 0, rSize, r, g, b, a);

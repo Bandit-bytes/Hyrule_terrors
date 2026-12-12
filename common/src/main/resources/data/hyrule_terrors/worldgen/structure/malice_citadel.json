@@ -1,0 +1,11 @@
+{
+  "type": "hyrule_terrors:nether_floor_jigsaw",
+  "biomes": "#hyrule_terrors:malice_guardian_spawn_in",
+  "step": "top_layer_modification",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "start_pool": "hyrule_terrors:malice_citadel",
+  "max_distance_from_center": 64,
+  "y_offset": -3,
+  "min_ceiling_clearance": 13
+}

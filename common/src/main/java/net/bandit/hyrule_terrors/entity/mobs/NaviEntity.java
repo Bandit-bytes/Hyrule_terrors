@@ -45,15 +45,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-/**
- * Navi — nostalgic floating blue Fairy companion inspired by classic Zelda fairies.
- * <ul>
- * <li>Orbits smoothly beside her bonded player's shoulder without blocking clicks, swings, or movement.</li>
- * <li>Shifts aura color dynamically: <b>Blue</b> (idle), <b>Green</b> (nearby hidden Korok puzzle or Great Fairy
- * Fountain), <b>Yellow</b> (hostile monsters nearby), and <b>Crimson-Rose</b> (Boss nearby).</li>
- * <li>Zips directly over inspected mobs, bosses, or blocks when the player presses the Ask Navi keybind!</li>
- * </ul>
- */
 public class NaviEntity extends PathfinderMob {
 
     public static final int MOOD_IDLE = 0;
@@ -148,7 +139,6 @@ public class NaviEntity extends PathfinderMob {
         };
     }
 
-    /** Temporarily sends Navi zipping over an inspected entity or nearby discovery! */
     public void focusOn(Vec3 worldPos, int mood, int durationTicks) {
         this.focusTargetPos = worldPos;
         this.focusMood = mood;
@@ -166,13 +156,10 @@ public class NaviEntity extends PathfinderMob {
     }
 
     @Override
-    protected void registerGoals() {
-        // Pure custom shoulder-orbit & focus flight AI in aiStep(); no vanilla pathing needed!
-    }
+    protected void registerGoals() {}
 
     @Override
     public boolean isPickable() {
-        // Never block crosshair clicks, chest opening, or sword swings while floating by the player!
         return false;
     }
 
@@ -236,7 +223,7 @@ public class NaviEntity extends PathfinderMob {
                 ownerId = getOwnerUuid();
             }
             if (ownerId == null) {
-                // Hover gently in place when spawned via command without a nearby player
+
                 this.setDeltaMovement(0.0D, Math.sin(this.tickCount * 0.14D) * 0.015D, 0.0D);
                 return;
             }
@@ -251,13 +238,11 @@ public class NaviEntity extends PathfinderMob {
         }
         this.missingOwnerTicks = 0;
 
-        // Keep strictly one active Navi per owner!
         if (!NaviManager.isPrimaryNavi(ownerId, this.getUUID())) {
             this.discard();
             return;
         }
 
-        // Update focus timer & periodic environmental mood radar
         if (this.focusTicks > 0) {
             this.focusTicks--;
             setMood(this.focusMood);
@@ -268,7 +253,6 @@ public class NaviEntity extends PathfinderMob {
             updateRadarMood(sl, owner);
         }
 
-        // Compute smooth target hover position (darting to focus target OR cozy right-shoulder orbit!)
         Vec3 desired = computeDesiredPosition(owner);
         double distSq = this.position().distanceToSqr(desired);
         if (distSq > 26.0D * 26.0D) {
@@ -292,7 +276,6 @@ public class NaviEntity extends PathfinderMob {
             this.setDeltaMovement(delta);
             this.setPos(next.x, next.y, next.z);
 
-            // Smoothly face movement direction or owner's gaze
             double horizSq = delta.x * delta.x + delta.z * delta.z;
             float targetYaw = horizSq > 0.0025D
                 ? (float) (Mth.atan2(delta.z, delta.x) * (180.0D / Math.PI)) - 90.0F
@@ -315,12 +298,12 @@ public class NaviEntity extends PathfinderMob {
         float yawRad = owner.getYRot() * Mth.DEG_TO_RAD;
         double forwardX = -Mth.sin(yawRad);
         double forwardZ = Mth.cos(yawRad);
-        // Right vector relative to player facing
+
         double rightX = -forwardZ;
         double rightZ = forwardX;
         double bobY = Math.sin(time) * 0.13D;
         double swaySide = Math.cos(time * 0.7D) * 0.12D;
-        // Hover slightly behind and over the right shoulder so she never crowds the center crosshair!
+
         double tx = owner.getX() + rightX * (0.78D + swaySide) - forwardX * 0.35D;
         double ty = owner.getY() + owner.getEyeHeight() + 0.28D + bobY;
         double tz = owner.getZ() + rightZ * (0.78D + swaySide) - forwardZ * 0.35D;
@@ -330,7 +313,6 @@ public class NaviEntity extends PathfinderMob {
     private void updateRadarMood(ServerLevel sl, ServerPlayer owner) {
         HyruleTerrorsConfig cfg = HyruleTerrorsMod.config;
 
-        // 1. Boss radar (highest priority: crimson-rose aura!)
         AABB bossBox = owner.getBoundingBox().inflate(28.0D);
         List<LivingEntity> bosses = sl.getEntitiesOfClass(
             LivingEntity.class,
@@ -352,6 +334,16 @@ public class NaviEntity extends PathfinderMob {
                     true,
                     true
                 );
+            } else if (nearestBoss instanceof MaliceGuardian malice && malice.isDormant()) {
+                NaviManager.tryAutoAlert(
+                    owner,
+                    this,
+                    "boss_malice_guardian_dormant:" + malice.getUUID(),
+                    "message.hyrule_terrors.navi_auto_malice_guardian_dormant",
+                    MOOD_BOSS,
+                    true,
+                    true
+                );
             } else if (nearestBoss instanceof GuardianStalker guardian && guardian.isDormant()) {
                 NaviManager.tryAutoAlert(
                     owner,
@@ -366,7 +358,6 @@ public class NaviEntity extends PathfinderMob {
             return;
         }
 
-        // 2. Hidden Korok Puzzle & Great Fairy Fountain Radar (classic emerald green!)
         boolean korokRadar = cfg == null || cfg.naviKorokRadar;
         if (korokRadar && this.tickCount % 20 == 0) {
             BlockPos discovery = findNearbyDiscoveryBlock(sl, owner.blockPosition(), 12);
@@ -393,7 +384,6 @@ public class NaviEntity extends PathfinderMob {
             }
         }
 
-        // 3. Hostile monster / awakened Master Sword radar (warm gold-yellow!)
         boolean swordAwake = owner.getMainHandItem().getItem() instanceof MasterSword
             && MasterSword.isAwakened(owner.getMainHandItem());
         if (swordAwake) {
@@ -469,7 +459,7 @@ public class NaviEntity extends PathfinderMob {
             this.level()
                 .addParticle(dust, this.getX() + ox, this.getY() + 0.18D + oy, this.getZ() + oz, 0.0D, 0.01D, 0.0D);
         }
-        // Extra cozy stardust glints in dark caves or while actively focusing!
+
         boolean darkCave = this.level().getMaxLocalRawBrightness(this.blockPosition()) <= 5;
         if (this.tickCount % (darkCave ? 5 : 10) == 0) {
             this.level()

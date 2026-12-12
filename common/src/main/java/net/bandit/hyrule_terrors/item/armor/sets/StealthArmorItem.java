@@ -8,10 +8,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-/**
- * Sheikah Stealth Armor Set (BotW): lightweight shinobi cloth that silences footsteps around Fairies and sleeping
- * Hinoxes, lets you pilfer Hinox necklace weapons cleanly, and grants Night Speed Up after sunset.
- */
 public class StealthArmorItem extends ZeldaSetArmorItem {
 
     public StealthArmorItem(Type type, Properties properties) {
@@ -21,10 +17,10 @@ public class StealthArmorItem extends ZeldaSetArmorItem {
     @Override
     protected void applySetBonus(Player player) {
         if (!player.level().isDay()) {
-            // BotW Night Speed Up
+
             refresh(player, MobEffects.MOVEMENT_SPEED, 1);
         } else if (player.isCrouching()) {
-            // Nimble crouching agility during the day
+
             refresh(player, MobEffects.MOVEMENT_SPEED, 0);
         }
     }

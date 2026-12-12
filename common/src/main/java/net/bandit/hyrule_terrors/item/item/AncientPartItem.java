@@ -10,7 +10,6 @@ import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-/** Ancient Sheikah salvage parts dropped by Guardian Stalkers (Screw, Spring, Gear, Core). */
 public class AncientPartItem extends Item {
 
     private final String tooltipKey;

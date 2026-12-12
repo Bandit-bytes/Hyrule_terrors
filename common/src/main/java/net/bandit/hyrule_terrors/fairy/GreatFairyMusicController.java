@@ -16,26 +16,12 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 
-/**
- * Client-side proximity Minecraft Note Block sequencer for the Great Fairy Fountain sanctuary.
- * <p>
- * Plays a calm, dreamy 8-bar D-minor Great Fairy Fountain arrangement ({@code Gm -> F -> E° -> Dm}) at 75 BPM
- * ({@code Tranquillo}, 4 ticks per 16th-note arpeggio step) using vanilla Note Block instruments ({@code HARP}, warm
- * {@code BASS}, airy {@code FLUTE}, and sparkling {@code BELL}/{@code CHIME}).
- */
 public final class GreatFairyMusicController {
 
-    /** 4 ticks (0.20s) per 16th-note step = 75 BPM calm, dreamy Tranquillo tempo. */
     private static final int TICKS_PER_STEP = 4;
 
-    /**
-     * 8-bar (128-step) cascading arpeggio sequence in D minor (clicks relative to F#3 = 0; notes 25=G5 and 27=A5 sit
-     * just above Harp's max click 24=F#5 and are voiced cleanly via Bell + Flute + Harp octave undertone).
-     * <p>
-     * Opening chromatic melody: A - G - F# - G | G - F - E - F | F - E - D# - E | E - D - C# - D
-     */
     private static final int[] MELODY_ARP = {
-        // Bar 1: Gm (G - Bb - D) | A5 - G5 - F#5 - G5
+
         27,
         20,
         16,
@@ -52,7 +38,7 @@ public final class GreatFairyMusicController {
         20,
         16,
         13,
-        // Bar 2: F (F - A - C) | G5 - F5 - E5 - F5
+
         25,
         18,
         15,
@@ -69,7 +55,7 @@ public final class GreatFairyMusicController {
         18,
         15,
         11,
-        // Bar 3: E° (E - G - Bb) | F5 - E5 - D#5 - E5
+
         23,
         16,
         13,
@@ -86,7 +72,7 @@ public final class GreatFairyMusicController {
         16,
         13,
         10,
-        // Bar 4: Dm (D - F - A) | E5 - D5 - C#5 - D5
+
         22,
         15,
         11,
@@ -103,7 +89,7 @@ public final class GreatFairyMusicController {
         15,
         11,
         8,
-        // Bar 5: Bbmaj7 (Bb - D - F) | A5 - G5 - F5 - G5
+
         27,
         20,
         16,
@@ -120,7 +106,7 @@ public final class GreatFairyMusicController {
         20,
         16,
         11,
-        // Bar 6: Am7 (A - C - E) | G5 - F5 - E5 - F5
+
         25,
         18,
         15,
@@ -137,7 +123,7 @@ public final class GreatFairyMusicController {
         18,
         15,
         10,
-        // Bar 7: E° / Gm7 (E - G - Bb) | F5 - E5 - D#5 - E5
+
         23,
         16,
         13,
@@ -154,7 +140,7 @@ public final class GreatFairyMusicController {
         16,
         13,
         10,
-        // Bar 8: Dm -> A7 turnaround (D - F - A -> A - C# - E) | E5 - D5 - C#5 - E5
+
         22,
         15,
         11,
@@ -173,46 +159,43 @@ public final class GreatFairyMusicController {
         10
     };
 
-    /**
-     * Warm Note Block Bass progression in D minor (1 entry per beat = 32 beats; Bass clicks 0=F#1 .. 24=F#3).
-     */
     private static final int[] BASS_BEATS = {
-        // Bar 1 (Gm): G2 - D3 - G2 - Bb2
+
         13,
         20,
         13,
         16,
-        // Bar 2 (F): F2 - C3 - F2 - A2
+
         11,
         18,
         11,
         15,
-        // Bar 3 (E°): E2 - Bb2 - E2 - G2
+
         10,
         16,
         10,
         13,
-        // Bar 4 (Dm): D2 - A2 - D2 - F2
+
         8,
         15,
         8,
         11,
-        // Bar 5 (Bbmaj7): Bb1 - F2 - Bb2 - D3
+
         4,
         11,
         16,
         20,
-        // Bar 6 (Am7): A1 - E2 - A2 - C3
+
         3,
         10,
         15,
         18,
-        // Bar 7 (Gm7 -> E°): G2 - Bb2 - E2 - G2
+
         13,
         16,
         10,
         13,
-        // Bar 8 (Dm -> A7): D2 - A2 - A1 - A2
+
         8,
         15,
         3,
@@ -312,32 +295,27 @@ public final class GreatFairyMusicController {
         boolean isBarStart = (step % 16) == 0;
         boolean isHalfBar = (step % 16) == 8;
 
-        // 1. Cascading Harp arpeggio (notes 25=G5 & 27=A5 above Harp's ceiling use exact-pitch Bell + Flute + Harp
-        // 8vb!)
         float harpVol = (isBeat ? 0.72F : 0.48F) * gain;
         if (note <= 24) {
             playNote(mc, SoundEvents.NOTE_BLOCK_HARP.value(), note, harpVol);
         } else {
-            int highClick = note - 24; // 1=G5, 3=A5 (exact pitch on Bell/Chime!)
+            int highClick = note - 24;
             playNote(mc, SoundEvents.NOTE_BLOCK_BELL.value(), highClick, 0.62F * gain);
             playNote(mc, SoundEvents.NOTE_BLOCK_HARP.value(), note - 12, 0.34F * gain);
         }
 
-        // 2. Warm Bass + Airy Flute melody + Crystal Chime accents on every beat
         if (isBeat) {
             int beatIndex = step / 4;
             int bassNote = BASS_BEATS[beatIndex];
             float bassVol = (isBarStart ? 0.94F : (isHalfBar ? 0.80F : 0.66F)) * gain;
             playNote(mc, SoundEvents.NOTE_BLOCK_BASS.value(), bassNote, bassVol);
 
-            // Airy Flute spans F#4(0)..F#6(24), covering the ENTIRE chromatic melody (C#5=7 .. A5=15) seamlessly!
             int fluteNote = note - 12;
             if (fluteNote >= 0 && fluteNote <= 24) {
                 float fluteVol = (note > 24 ? 0.40F : 0.28F) * gain;
                 playNote(mc, SoundEvents.NOTE_BLOCK_FLUTE.value(), fluteNote, fluteVol);
             }
 
-            // Sparkling Chime on bar downbeats & half-bar crests
             if (isBarStart && note >= 24) {
                 playNote(mc, SoundEvents.NOTE_BLOCK_CHIME.value(), note - 24, 0.30F * gain);
             } else if (isHalfBar && note >= 12) {
@@ -345,7 +323,6 @@ public final class GreatFairyMusicController {
                 playNote(mc, SoundEvents.NOTE_BLOCK_CHIME.value(), sparkle, 0.20F * gain);
             }
 
-            // Floating colorful music note particle above the fountain blossom!
             if (fountainPos != null && mc.level != null) {
                 RandomSource rng = mc.level.random;
                 double nx = fountainPos.getX() + 0.5D + (rng.nextDouble() - 0.5D) * 1.4D;

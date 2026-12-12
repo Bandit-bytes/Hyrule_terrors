@@ -43,10 +43,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Breath of the Wild Cast-Iron Cooking Pot over a cozy campfire cradle. Right-click to toss in 1–5 ingredients (fruits,
- * meats, fish, mushrooms, monster parts, or Bottled Fairies); the pot bounces, sings, and pops out hot 3D BotW meals!
- */
 public class CookingPotBlock extends BaseEntityBlock {
 
     public static final MapCodec<CookingPotBlock> CODEC = simpleCodec(CookingPotBlock::new);
@@ -131,7 +127,6 @@ public class CookingPotBlock extends BaseEntityBlock {
 
         boolean lit = state.getValue(LIT);
 
-        // Light an extinguished pot with Flint & Steel or Fire Charge
         if (!lit && (stack.getItem() instanceof FlintAndSteelItem || stack.getItem() instanceof FireChargeItem)) {
             if (!level.isClientSide) {
                 level.setBlock(pos, state.setValue(LIT, Boolean.TRUE), Block.UPDATE_ALL);
@@ -145,7 +140,6 @@ public class CookingPotBlock extends BaseEntityBlock {
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        // Extinguish with a Shovel
         if (lit && stack.getItem() instanceof ShovelItem) {
             if (!level.isClientSide) {
                 level.setBlock(pos, state.setValue(LIT, Boolean.FALSE), Block.UPDATE_ALL);
@@ -165,7 +159,6 @@ public class CookingPotBlock extends BaseEntityBlock {
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        // Sneak + Right-click triggers cooking immediately when ingredients are already in the pot!
         if (player.isShiftKeyDown() && pot.getIngredientCount() > 0 && !pot.isCooking()) {
             if (!level.isClientSide) {
                 pot.startCooking(player);

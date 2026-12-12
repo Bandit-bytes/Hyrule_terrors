@@ -11,15 +11,10 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-/**
- * Wandering Trader offers, shared by both loaders. The trader acts as a traveling merchant who buys monster parts for
- * rupees and sells elixirs and legendary gear.
- */
 public final class HyruleTrades {
 
     private HyruleTrades() {}
 
-    /** Common offers: elixirs for sale, monster parts bought for rupees. */
     public static List<VillagerTrades.ItemListing> generic() {
         return List.of(
             sell(ItemRegistry.FAIRY_CHARM, cost(ItemRegistry.RUPEE_BLUE, 2), 1),
@@ -43,7 +38,6 @@ public final class HyruleTrades {
         );
     }
 
-    /** Rare offers: legendary gear. 3 Red + 4 Green Rupees = 64, the same price as before. */
     public static List<VillagerTrades.ItemListing> rare() {
         return List.of(
             sell(

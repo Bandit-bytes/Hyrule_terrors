@@ -29,15 +29,6 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-/**
- * Classic Zelda Bottled Fairy.
- * <ul>
- * <li>Passively revives the bearer from fatal damage anywhere in their inventory (returning the empty Glass
- * Bottle).</li>
- * <li>Right-click while injured to release the Fairy and restore health immediately.</li>
- * <li>Sneak + Right-click to release a persistent fluttering Fairy into the world.</li>
- * </ul>
- */
 public class BottledFairyItem extends Item {
 
     private final FairyVariant variant;
@@ -55,7 +46,6 @@ public class BottledFairyItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
 
-        // 1. Sneak + Right-Click: gently release the Fairy into the world!
         if (player.isCrouching()) {
             if (!level.isClientSide && level instanceof ServerLevel sl) {
                 Vec3 look = player.getLookAngle();
@@ -107,7 +97,6 @@ public class BottledFairyItem extends Item {
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
 
-        // 2. Normal Right-Click while injured: immediate BotW Fairy heal!
         if (player.getHealth() < player.getMaxHealth()) {
             if (!level.isClientSide && level instanceof ServerLevel sl) {
                 float healAmount = getReviveHealth();
@@ -121,7 +110,6 @@ public class BottledFairyItem extends Item {
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
 
-        // At full health: don't waste the fairy — remind player of its uses!
         if (!level.isClientSide) {
             player.displayClientMessage(
                 Component.translatable("message.hyrule_terrors.fairy_full_health")
@@ -132,10 +120,6 @@ public class BottledFairyItem extends Item {
         return InteractionResultHolder.pass(stack);
     }
 
-    /**
-     * Checks whether the dying player carries a Bottled Fairy anywhere in their inventory and, if enabled, consumes it
-     * to cancel death and revive them.
-     */
     public static boolean tryAutoRevive(Player player, DamageSource source) {
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             return false;
@@ -156,7 +140,6 @@ public class BottledFairyItem extends Item {
             ? bfi.getVariant()
             : FairyVariant.PINK;
 
-        // Consume 1 Bottled Fairy and return an empty Glass Bottle
         fairyStack.shrink(1);
         ItemStack emptyBottle = new ItemStack(Items.GLASS_BOTTLE);
         if (!player.addItem(emptyBottle)) {

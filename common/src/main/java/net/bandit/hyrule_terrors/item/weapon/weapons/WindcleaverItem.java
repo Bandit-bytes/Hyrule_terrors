@@ -23,11 +23,6 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/**
- * Windcleaver — signature katana of the Yiga Blademasters &amp; Master Kohga's clan. Right-clicking slices the air to
- * launch a piercing horizontal crimson wind-slash crescent; wearing Kohga's Mask empowers its damage and trims
- * cooldown.
- */
 public class WindcleaverItem extends SwordItem {
 
     public WindcleaverItem(Tier tier, Properties properties) {

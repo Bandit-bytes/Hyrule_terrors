@@ -5,10 +5,6 @@ import net.minecraft.sounds.SoundEvent;
 
 import java.util.function.Supplier;
 
-/**
- * The 5 authentic Ocarina of Time / Majora's Mask playable pitches (D4, F4, A4, B4, D5) with N64-inspired colors, staff
- * positions, and keyboard mappings.
- */
 public enum OcarinaNote {
 
     D4(0, "D4", "A", "Space / 1", 0x3B8BFF, 0x9BD0FF, 4, 0.08D, () -> SoundRegistry.OCARINA_D4.get()),
@@ -29,10 +25,8 @@ public enum OcarinaNote {
 
     public final int highlightRgb;
 
-    /** Vertical row index on the 5-line musical staff (0 = highest D5, 4 = lowest D4). */
     public final int staffRow;
 
-    /** Vanilla NOTE particle hue value (0.0..1.0). */
     public final double particleColor;
 
     private final Supplier<SoundEvent> soundSupplier;

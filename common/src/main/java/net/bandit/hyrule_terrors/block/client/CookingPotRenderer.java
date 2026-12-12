@@ -13,10 +13,6 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-/**
- * Renders tossed-in ingredients sitting inside the Cooking Pot and bouncing/swirling joyfully in rhythm while the pot
- * sings and cooks!
- */
 public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEntity> {
 
     private final ItemRenderer itemRenderer;
@@ -60,7 +56,7 @@ public class CookingPotRenderer implements BlockEntityRenderer<CookingPotBlockEn
             float spinDeg;
 
             if (cooking) {
-                // Swirling & rhythmic bouncing pot hops accelerating toward the finish pop!
+
                 float swirlSpeed = 0.22F + cookProgress * 0.35F;
                 angle = baseAngle + time * swirlSpeed;
                 float hopPhase = Math.abs((float) Math.sin((time * 0.48F) + renderedIdx * 0.9F));

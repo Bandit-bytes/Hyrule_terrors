@@ -17,13 +17,8 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/**
- * Shared behaviour for every Hyrule armor set: a full-set bonus that refreshes once a second while worn, and a
- * consistent tooltip layout.
- */
 public abstract class ZeldaSetArmorItem extends ArmorItem {
 
-    /** Long enough to outlast the refresh interval, and above 200 ticks so Night Vision never flickers. */
     protected static final int EFFECT_DURATION = 20 * 12;
 
     private final String setKey;

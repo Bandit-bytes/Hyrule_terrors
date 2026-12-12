@@ -10,9 +10,6 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.UUID;
 
-/**
- * Renders held items on the empty "RightItem"/"LeftItem" locator bones, which sit inside each closed fist.
- */
 public class StalmoblinItemLayer extends AzBlockAndItemLayer<UUID, Stalmoblin> {
 
     private static final String BONE_RIGHT = "RightItem";
@@ -45,7 +42,6 @@ public class StalmoblinItemLayer extends AzBlockAndItemLayer<UUID, Stalmoblin> {
         ItemStack itemStack,
         Stalmoblin animatable
     ) {
-        // The fist points down along the bone; tip the item forward out of it like a vanilla held item.
         context.poseStack().mulPose(Axis.XP.rotationDegrees(270));
         context.poseStack().translate(0.0D, 0.0D, -0.05D);
         super.renderItemForBone(context, bone, itemStack, animatable);

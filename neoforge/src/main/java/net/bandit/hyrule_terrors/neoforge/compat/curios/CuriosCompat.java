@@ -10,9 +10,6 @@ import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurio;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
-/**
- * Optional NeoForge Curios integration for the Fairy Charm. Loaded strictly when {@code curios} is present at runtime.
- */
 public final class CuriosCompat {
 
     private CuriosCompat() {}
@@ -49,7 +46,6 @@ public final class CuriosCompat {
 
                 @Override
                 public boolean canEquipFromUse(SlotContext slotContext, ItemStack stack) {
-                    // Keep right-clicking the charm in hand as a smooth summon/dismiss toggle.
                     return false;
                 }
 

@@ -47,7 +47,7 @@ public class Lizalfos extends AbstractTerrorMob {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        // this.goalSelector.addGoal(1, new PanicGoal(this, 1.25D));
+
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.3D, false) {
 
             @Override
@@ -60,7 +60,6 @@ public class Lizalfos extends AbstractTerrorMob {
                 }
             }
         });
-        // this.goalSelector.addGoal(3, new SneakyCrawlGoal(this, 1.0D));
 
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
@@ -100,8 +99,6 @@ public class Lizalfos extends AbstractTerrorMob {
     public void tick() {
         super.tick();
 
-        // Badly hurt Lizalfos scramble away. This used to repath and resend the crawl animation every tick on both
-        // sides; it now runs server-side, a few times a second, and only once the previous path has finished.
         if (
             !this.level().isClientSide()
                 && this.getHealth() < this.getMaxHealth() * 0.3F

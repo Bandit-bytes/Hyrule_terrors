@@ -30,12 +30,6 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import java.util.List;
 import java.util.function.Supplier;
 
-/**
- * Breath of the Wild 4-star Great Fairy armor enhancement system.
- * <p>
- * Stores the star tier (0..4) in {@link DataComponents#CUSTOM_DATA} under {@code HyruleFairyStars} and applies real
- * Armor + Armor Toughness modifiers via {@link DataComponents#ATTRIBUTE_MODIFIERS}.
- */
 public final class FairyUpgradeHelper {
 
     public static final int MAX_STARS = 4;
@@ -155,11 +149,6 @@ public final class FairyUpgradeHelper {
         return line;
     }
 
-    /**
-     * Attempts to enhance a held Hyrule Terrors armor piece at the Great Fairy Fountain.
-     *
-     * @return true if the interaction was handled (upgrade performed or informative feedback sent).
-     */
     public static boolean tryUpgradeArmor(
         ServerLevel level,
         BlockPos fountainPos,
@@ -202,7 +191,6 @@ public final class FairyUpgradeHelper {
 
         setStars(stack, nextStar);
 
-        // Magical fairy celebration audio + sparkles!
         double cx = fountainPos.getX() + 0.5D;
         double cy = fountainPos.getY() + 1.15D;
         double cz = fountainPos.getZ() + 0.5D;
@@ -220,7 +208,6 @@ public final class FairyUpgradeHelper {
             true
         );
 
-        // Reaching a 4-star master blessing also rewards the Great Fairy Fountain Music Disc!
         if (nextStar == MAX_STARS) {
             ItemStack disc = new ItemStack(ItemRegistry.MUSIC_DISC_GREAT_FAIRY_FOUNTAIN.get());
             if (!player.addItem(disc)) {

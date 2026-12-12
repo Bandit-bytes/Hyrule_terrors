@@ -12,10 +12,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Per-world persistent companion state tracking whether each player currently has Navi summoned and whether they have
- * already received the optional starter Fairy Charm.
- */
 public class NaviSavedData extends SavedData {
 
     private static final String DATA_NAME = "hyrule_terrors_navi_companions";

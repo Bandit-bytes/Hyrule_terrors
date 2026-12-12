@@ -28,7 +28,6 @@ public class KeeseRenderer extends AzEntityRenderer<Keese> {
         this(context, TEXTURE);
     }
 
-    /** Elemental Keese share the model and animations and only swap the texture. */
     public KeeseRenderer(EntityRendererProvider.Context context, ResourceLocation texture) {
         super(
             AzEntityRendererConfig.<Keese>builder(MODEL, texture)

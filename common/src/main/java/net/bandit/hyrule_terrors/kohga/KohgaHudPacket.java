@@ -6,10 +6,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-/**
- * S2C HUD presentation packet for Master Kohga's cinematic BotW/TotK boss intro title card and lower-screen dialogue
- * box (replaces chat messages during the boss encounter).
- */
 public record KohgaHudPacket(
     int kind,
     String primaryKey,

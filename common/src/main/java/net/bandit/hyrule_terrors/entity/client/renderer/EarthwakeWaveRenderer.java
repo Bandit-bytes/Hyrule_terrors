@@ -12,10 +12,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix4f;
 
-/**
- * Renders the Yiga Earthwake Scroll's ground-tracking crimson seal ring (expanding into a blazing vertical stone-energy
- * pillar flash upon eruption!).
- */
 public class EarthwakeWaveRenderer extends EntityRenderer<EarthwakeWaveEntity> {
 
     private static final ResourceLocation TEXTURE = HyruleTerrorsMod.modResource("textures/item/earthwake_scroll.png");

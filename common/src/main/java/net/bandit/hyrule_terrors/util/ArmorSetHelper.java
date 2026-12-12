@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 
 public final class ArmorSetHelper {
 
-    /** How often (in ticks) set bonuses refresh. Effects are applied with a longer duration so they never flicker. */
     public static final int REFRESH_INTERVAL = 20;
 
     private ArmorSetHelper() {}
@@ -20,10 +19,6 @@ public final class ArmorSetHelper {
             && setClass.isInstance(entity.getItemBySlot(EquipmentSlot.FEET).getItem());
     }
 
-    /**
-     * Set bonuses are driven from {@code inventoryTick}, which fires for every piece in every inventory slot. Only the
-     * chestplate that is actually being worn should run the bonus, and only once per refresh interval.
-     */
     public static boolean shouldTickSetBonus(ItemStack stack, Player player) {
         return !player.level().isClientSide()
             && player.tickCount % REFRESH_INTERVAL == 0

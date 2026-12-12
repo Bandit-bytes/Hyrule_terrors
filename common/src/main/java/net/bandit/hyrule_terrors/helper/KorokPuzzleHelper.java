@@ -17,10 +17,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Shared discovery burst for hidden Korok woodland puzzles: spawns a cheering Korok, awards a Korok Seed, plays the
- * rising woodland chime, and grants the Yahaha advancement.
- */
 public final class KorokPuzzleHelper {
 
     private static final ResourceLocation YAHAHA_ADV = HyruleTerrorsMod.modResource("yahaha");
@@ -47,7 +43,6 @@ public final class KorokPuzzleHelper {
         ItemStack seed = new ItemStack(ItemRegistry.KOROK_SEED.get(), 1);
         giveOrDrop(level, pos, solver, seed);
 
-        // Occasional cozy woodland bonus (Apple or Green Rupee!)
         HyruleTerrorsConfig cfg = HyruleTerrorsMod.config;
         if ((cfg == null || cfg.korokSeedPuzzleBonusLoot) && level.random.nextFloat() < 0.35F) {
             ItemStack bonus = level.random.nextBoolean()

@@ -10,9 +10,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.AABB;
 
-/**
- * Common networking dispatcher for Master Kohga's BotW boss title card and lower-screen dialogue box.
- */
 public final class KohgaHudManager {
 
     private KohgaHudManager() {}
@@ -38,7 +35,6 @@ public final class KohgaHudManager {
         sendBossTitleCard(level, area, titleKey, subtitleKey, durationTicks, 0xD92B34);
     }
 
-    /** Displays the cinematic BotW/TotK boss intro title card for any Hyrule boss (Kohga, Hinox, Guardian Stalker). */
     public static void sendBossTitleCard(
         ServerLevel level,
         AABB area,
@@ -104,7 +100,6 @@ public final class KohgaHudManager {
         );
     }
 
-    /** Sends a lower-screen fairy companion dialogue line for Navi to a single player. */
     public static void sendNaviDialogue(ServerPlayer player, String lineKey, int durationTicks, int accentRgb) {
         NetworkManager.sendToPlayer(
             player,

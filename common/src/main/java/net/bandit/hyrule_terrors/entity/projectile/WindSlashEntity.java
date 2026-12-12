@@ -29,11 +29,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Piercing horizontal crimson wind-slash crescent unleashed by the Yiga Blademaster's Windcleaver katana. Slices
- * cleanly through multiple enemies across a wide arc and gains gold-crimson empowerment when fired while wearing
- * Kohga's Mask.
- */
 public class WindSlashEntity extends Entity {
 
     private static final int MAX_LIFETIME = 14;
@@ -142,7 +137,6 @@ public class WindSlashEntity extends Entity {
             return;
         }
 
-        // Check block impact along center line so crescent stops cleanly on walls (zero block griefing!)
         HitResult blockHit = this.level()
             .clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
 

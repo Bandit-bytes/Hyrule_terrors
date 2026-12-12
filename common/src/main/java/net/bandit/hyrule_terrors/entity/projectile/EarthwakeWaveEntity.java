@@ -31,11 +31,6 @@ import org.joml.Vector3f;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Ground-tracking Yiga Earthwake seismic shockwave conjured by the Yiga Earthwake Scroll. Races across the terrain
- * toward its locked target (or forward aim), kicking up crimson talisman dust &amp; stone rumble before erupting in an
- * upward stone-and-crimson geyser that launches and damages nearby enemies (zero block griefing).
- */
 public class EarthwakeWaveEntity extends Entity {
 
     private static final int MAX_TRAVEL_TICKS = 26;
@@ -169,13 +164,12 @@ public class EarthwakeWaveEntity extends Entity {
         double nz = this.getZ() + this.dirZ * speed;
         double ny = snapToSurface(nx, this.getY(), nz);
         if (Math.abs(ny - this.getY()) > 3.5D) {
-            // Cliff wall or deep chasm -> erupt right at the edge!
+
             this.entityData.set(DATA_ERUPTING, true);
             return;
         }
         this.setPos(nx, ny, nz);
 
-        // Trailing stone chips + glowing Yiga crimson dust + seismic rumble!
         BlockState ground = sl.getBlockState(BlockPos.containing(nx, ny - 0.5D, nz));
         if (ground.isAir()) {
             ground = Blocks.RED_SANDSTONE.defaultBlockState();
@@ -196,7 +190,6 @@ public class EarthwakeWaveEntity extends Entity {
             sl.playSound(null, nx, ny, nz, SoundEvents.STONE_STEP, SoundSource.PLAYERS, 0.9F, 0.55F);
         }
 
-        // Erupt automatically if we pass right under any hostile/living entity along the ground path!
         if (this.tickCount >= 2) {
             List<LivingEntity> underfoot = sl.getEntitiesOfClass(
                 LivingEntity.class,
@@ -224,7 +217,6 @@ public class EarthwakeWaveEntity extends Entity {
             ground = Blocks.RED_SANDSTONE.defaultBlockState();
         }
 
-        // Towering roaring stone-and-crimson Earthwake geyser burst!
         sl.sendParticles(
             new BlockParticleOption(ParticleTypes.BLOCK, ground),
             x,

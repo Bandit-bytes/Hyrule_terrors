@@ -8,7 +8,6 @@ import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-/** Hyrule's currency. Wandering Traders accept them, and they convert up or down at a crafting table. */
 public class RupeeItem extends Item {
 
     private final int value;

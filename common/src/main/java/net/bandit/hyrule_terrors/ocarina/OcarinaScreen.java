@@ -15,16 +15,6 @@ import org.lwjgl.glfw.GLFW;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Interactive translucent Ocarina of Time Musical Staff HUD.
- * <ul>
- * <li>Leaves the live world visible behind the staff (no full-screen blur or pause).</li>
- * <li>Play the 5 canonical pitches live with <b>Space + Arrow Keys</b>, <b>Space + WASD</b>, <b>1–5</b>, or direct
- * clicks — nearby players hear you jam in real time!</li>
- * <li>Live 2×2 Songbook above the staff highlights matching note prefixes in gold as you play and displays synced
- * server cooldown timers.</li>
- * </ul>
- */
 public final class OcarinaScreen extends Screen {
 
     private static final int MAX_STAFF_NOTES = 8;
@@ -44,7 +34,6 @@ public final class OcarinaScreen extends Screen {
 
     private int openTicks = 0;
 
-    // Cached button bounds for mouse clicks
     private final int[] btnX = new int[5];
 
     private final int[] btnY = new int[5];
@@ -69,9 +58,7 @@ public final class OcarinaScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        // Keep the live Hyrule sky and world fully clear behind the translucent staff!
-    }
+    public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {}
 
     @Override
     public void tick() {
@@ -178,7 +165,6 @@ public final class OcarinaScreen extends Screen {
         int elapsedSec = (int) ((System.currentTimeMillis() - this.openedAtMs) / 1000L);
         List<OcarinaNote> currentNotes = this.played.stream().map(p -> p.note).toList();
 
-        // ------------------------------------------------------------------ 1. Compact 2x2 Songbook above staff
         int bookW = Math.min(this.width - 24, 344);
         int cardW = (bookW - 8) / 2;
         int cardH = 38;
@@ -187,7 +173,6 @@ public final class OcarinaScreen extends Screen {
         int totalH = (cardH * 2 + 6) + 12 + staffH + 10 + btnH + 20;
         int topY = Math.max(14, this.height - totalH - 18);
 
-        // Header label above songbook
         Component header = Component.translatable("ocarina.hyrule_terrors.title");
         g.drawCenteredString(this.font, header, cx, topY - 12, 0xFFF5E6B8);
 
@@ -204,7 +189,6 @@ public final class OcarinaScreen extends Screen {
             renderSongCard(g, song, sx, sy, cardW, cardH, remSec, prefix);
         }
 
-        // ------------------------------------------------------------------ 2. Classic OoT 5-Line Musical Staff
         int staffX0 = cx - staffW / 2;
         int staffY0 = topY + cardH * 2 + 18;
         int staffX1 = staffX0 + staffW;
@@ -214,7 +198,6 @@ public final class OcarinaScreen extends Screen {
         int borderAccent = celebrating ? 0xFFFFD84D : 0xFF4BA8FF;
         drawBeveledPanel(g, staffX0, staffY0, staffW, staffH, 0xCC0D1422, borderAccent, 0xCC2C3A52);
 
-        // 5 horizontal musical staff lines
         int lineStartX = staffX0 + 36;
         int lineEndX = staffX1 - 16;
         int firstLineY = staffY0 + 15;
@@ -225,10 +208,8 @@ public final class OcarinaScreen extends Screen {
             g.fill(lineStartX, ly, lineEndX, ly + 1, lineColor);
         }
 
-        // Pixel Treble Clef emblem on left side of staff
         drawPixelClef(g, staffX0 + 12, staffY0 + 13, celebrating ? 0xFFFFE066 : 0xFF8CD6FF);
 
-        // Played notes placed at authentic staff pitch height
         int slotCount = MAX_STAFF_NOTES;
         int usableW = (lineEndX - lineStartX) - 18;
         int stepX = usableW / Math.max(1, slotCount - 1);
@@ -242,7 +223,6 @@ public final class OcarinaScreen extends Screen {
             drawNoteBadge(g, pn.note, nx, (int) (ny - bounce), inMatchedTail);
         }
 
-        // Match celebration banner floating cleanly over the staff!
         if (this.matchedSong != null) {
             float pulse = 0.85F + 0.15F * Mth.sin((this.matchCelebrationTicks + partialTick) * 0.55F);
             Component banner = Component.translatable(
@@ -260,8 +240,6 @@ public final class OcarinaScreen extends Screen {
             g.drawCenteredString(this.font, prompt, cx + 10, staffY0 + staffH / 2 - 4, 0x88B8C8DF);
         }
 
-        // ------------------------------------------------------------------ 3. Five Interactive Note Keys +
-        // Clear/Close
         int keysY = staffY1 + 8;
         int gap = 8;
         int totalKeysW = 5 * btnW + 4 * gap;
@@ -290,7 +268,6 @@ public final class OcarinaScreen extends Screen {
             g.drawCenteredString(this.font, shortHint, bx + btnW / 2, keysY + 15, 0xFF9FB2CC);
         }
 
-        // Utility Clear & Close pills neatly tucked beneath keys
         int utilY = keysY + btnH + 6;
         this.clearBtnX = cx - clearBtnW - 6;
         this.clearBtnY = utilY;
@@ -334,7 +311,6 @@ public final class OcarinaScreen extends Screen {
         int bg = fullMatch ? 0xDD272112 : (matchedPrefix >= 2 ? 0xD4142238 : 0xC40E1524);
         drawBeveledPanel(g, x, y, w, h, bg, accent, 0xCC28354C);
 
-        // Song title left, Ready/Cooldown badge right
         g.drawString(
             this.font,
             Component.translatable(song.nameKey()),
@@ -348,7 +324,6 @@ public final class OcarinaScreen extends Screen {
         int sw = this.font.width(statusStr);
         g.drawString(this.font, statusStr, x + w - sw - 6, y + 4, statusCol, false);
 
-        // 6-note notation row with live prefix progress highlight!
         int nx = x + 6;
         int ny = y + 15;
         for (int idx = 0; idx < song.notes.length; idx++) {
@@ -362,7 +337,6 @@ public final class OcarinaScreen extends Screen {
             nx += 13;
         }
 
-        // Concise effect description along bottom line
         Component desc = Component.translatable(song.descKey());
         g.drawString(this.font, desc, x + 6, y + 27, 0xFFAAB8CC, false);
     }
@@ -370,7 +344,7 @@ public final class OcarinaScreen extends Screen {
     private void drawNoteBadge(GuiGraphics g, OcarinaNote note, int cx, int cy, boolean goldGlow) {
         int bg = goldGlow ? 0xFFFFE566 : (0xFF000000 | note.buttonRgb);
         int rim = goldGlow ? 0xFFFFFFFF : (0xFF000000 | note.highlightRgb);
-        // 11x11 rounded pixel circle badge
+
         g.fill(cx - 4, cy - 5, cx + 5, cy + 6, rim);
         g.fill(cx - 5, cy - 4, cx + 6, cy + 5, rim);
         g.fill(cx - 4, cy - 4, cx + 5, cy + 5, bg);
@@ -380,17 +354,16 @@ public final class OcarinaScreen extends Screen {
     }
 
     private static void drawPixelClef(GuiGraphics g, int x, int y, int col) {
-        // Stylized compact treble clef glyph (14x34 px)
-        g.fill(x + 6, y + 1, x + 8, y + 32, col); // Vertical stem
-        g.fill(x + 7, y, x + 10, y + 3, col); // Top curl
-        g.fill(x + 9, y + 3, x + 11, y + 9, col); // Upper loop right
-        g.fill(x + 6, y + 9, x + 10, y + 12, col); // Waist crossing
-        g.fill(x + 2, y + 12, x + 6, y + 16, col); // Lower belly left
-        g.fill(x + 1, y + 16, x + 4, y + 23, col); // Belly outer left
-        g.fill(x + 3, y + 23, x + 11, y + 26, col); // Belly bottom
-        g.fill(x + 9, y + 17, x + 12, y + 24, col); // Belly outer right
-        g.fill(x + 6, y + 16, x + 10, y + 18, col); // Inner spiral hook
-        g.fill(x + 3, y + 31, x + 7, y + 34, col); // Bottom flourish dot
+        g.fill(x + 6, y + 1, x + 8, y + 32, col);
+        g.fill(x + 7, y, x + 10, y + 3, col);
+        g.fill(x + 9, y + 3, x + 11, y + 9, col);
+        g.fill(x + 6, y + 9, x + 10, y + 12, col);
+        g.fill(x + 2, y + 12, x + 6, y + 16, col);
+        g.fill(x + 1, y + 16, x + 4, y + 23, col);
+        g.fill(x + 3, y + 23, x + 11, y + 26, col);
+        g.fill(x + 9, y + 17, x + 12, y + 24, col);
+        g.fill(x + 6, y + 16, x + 10, y + 18, col);
+        g.fill(x + 3, y + 31, x + 7, y + 34, col);
     }
 
     private static void drawBeveledPanel(

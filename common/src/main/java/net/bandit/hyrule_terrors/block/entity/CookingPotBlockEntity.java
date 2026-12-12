@@ -37,18 +37,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Holds up to 5 tossed-in BotW ingredients, drives the lively 3.2-second bouncing-pot cooking sequence with particles
- * and chimes, and pops out hot 3D cooked meals (including Blood Moon Critical Cooks!).
- */
 public class CookingPotBlockEntity extends BlockEntity {
 
     public static final int MAX_INGREDIENTS = 5;
 
-    /** Matches the ~3.15s cooking_jingle.ogg rhythm! */
     public static final int COOK_DURATION_TICKS = 64;
 
-    /** Auto-starts simmering after 3 seconds of no new ingredients tossed in. */
     public static final int AUTO_START_DELAY_TICKS = 60;
 
     private static final ResourceLocation WILDERNESS_CHEF_ADVANCEMENT = HyruleTerrorsMod.modResource("wilderness_chef");
@@ -176,7 +170,7 @@ public class CookingPotBlockEntity extends BlockEntity {
         double cz = pos.getZ() + 0.5D;
 
         if (lit) {
-            // Cozy campfire flame & ember flicker underneath the pot
+
             if (rng.nextInt(5) == 0) {
                 level.addParticle(
                     ParticleTypes.FLAME,
@@ -203,7 +197,7 @@ public class CookingPotBlockEntity extends BlockEntity {
 
         if (be.cookingTicks > 0) {
             be.cookingTicks = Math.min(COOK_DURATION_TICKS, be.cookingTicks + 1);
-            // Lively boiling steam & bouncing campfire sparks while the pot sings!
+
             if (be.cookingTicks % 2 == 0) {
                 level.addParticle(
                     ParticleTypes.CAMPFIRE_COSY_SMOKE,

@@ -15,7 +15,6 @@ public class HeroArmorItem extends ZeldaSetArmorItem {
 
     @Override
     protected void applySetBonus(Player player) {
-        // Hero's Resolve: only while at full health, so it drops off quickly when hurt.
         if (player.getHealth() >= player.getMaxHealth()) {
             player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 40, 0, true, false, true));
         }

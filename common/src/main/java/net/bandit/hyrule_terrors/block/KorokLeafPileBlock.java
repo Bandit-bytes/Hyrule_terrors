@@ -16,10 +16,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/**
- * Suspicious Leaf Pile — a rustling woodland mound hiding a shy Korok underneath. Right-click or break the pile to
- * scatter the leaves, pop out the Korok, and claim a Korok Seed!
- */
 public class KorokLeafPileBlock extends Block {
 
     private static final VoxelShape SHAPE = box(1.0D, 0.0D, 1.0D, 15.0D, 7.0D, 15.0D);

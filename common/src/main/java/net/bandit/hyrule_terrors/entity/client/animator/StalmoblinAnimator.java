@@ -26,7 +26,7 @@ public class StalmoblinAnimator extends AzEntityAnimator<Stalmoblin> {
                 .setTransitionLength(4)
                 .build()
         );
-        // The attack only keys the upper body, so the legs keep walking/running underneath it.
+
         animationControllerContainer.add(
             AzAnimationController.builder(this, "attack_controller")
                 .setTransitionLength(3)

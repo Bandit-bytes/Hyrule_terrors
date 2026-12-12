@@ -22,7 +22,6 @@ public class HyruleWeaponMaterials implements Tier {
         () -> Ingredient.of(Items.BONE)
     );
 
-    /** Spiked Moblin Club: iron-grade, very enchantable, mended with planks. */
     public static final Tier MOBLIN_CLUB_TIER = new HyruleWeaponMaterials(
         450,
         2.0f,

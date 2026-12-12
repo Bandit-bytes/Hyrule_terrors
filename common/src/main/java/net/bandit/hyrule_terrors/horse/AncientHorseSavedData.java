@@ -18,10 +18,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Per-world persistent registry mapping each player UUID to their attuned Ancient-armored steed (UUID, dimension, and
- * last known block position so the Ancient Saddle can warp the horse even from unloaded chunks).
- */
 public class AncientHorseSavedData extends SavedData {
 
     private static final String DATA_NAME = "hyrule_terrors_ancient_horses";
@@ -54,10 +50,6 @@ public class AncientHorseSavedData extends SavedData {
         return boundByPlayer.get(playerUuid);
     }
 
-    /**
-     * Binds or updates a player's Ancient-armored steed. Returns {@code true} if the player just bound a different
-     * horse than before (used to send a one-time attunement toast).
-     */
     public boolean bindOrUpdate(UUID playerUuid, UUID horseUuid, ResourceKey<Level> dimension, BlockPos pos) {
         BoundHorse existing = boundByPlayer.get(playerUuid);
         if (existing != null && existing.horseUuid.equals(horseUuid)) {

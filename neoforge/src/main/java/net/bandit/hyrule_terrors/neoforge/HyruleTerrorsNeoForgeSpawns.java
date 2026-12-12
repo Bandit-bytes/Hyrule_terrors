@@ -13,10 +13,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 
-/**
- * Spawn placement rules on NeoForge. This used to live in a client-only subscriber, so dedicated servers skipped it.
- * Biome spawns themselves come from Architectury's BiomeModifications in common code (which honors the config).
- */
 @EventBusSubscriber(modid = HyruleTerrorsMod.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public final class HyruleTerrorsNeoForgeSpawns {
 
@@ -29,6 +25,7 @@ public final class HyruleTerrorsNeoForgeSpawns {
         ground(event, EntityRegistry.STALMOBLIN.get(), Stalmoblin::checkStalmoblinSpawnRules);
         ground(event, EntityRegistry.HINOX.get(), Hinox::checkMobSpawnRules);
         ground(event, EntityRegistry.GUARDIAN_STALKER.get(), GuardianStalker::checkMobSpawnRules);
+        ground(event, EntityRegistry.MALICE_GUARDIAN.get(), MaliceGuardian::checkMobSpawnRules);
         ground(event, EntityRegistry.CHUCHU.get(), Chuchu::checkMobSpawnRules);
         ground(event, EntityRegistry.CHUCHU_RED.get(), ChuchuRed::checkMobSpawnRules);
         ground(event, EntityRegistry.CHUCHU_YELLOW.get(), ChuchuYellow::checkMobSpawnRules);

@@ -35,11 +35,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * Electric Yellow ChuChu variant. It alternates between charged and discharged states. While charged, touching it
- * shocks players and direct melee hits are reflected back to the attacker. Projectiles can safely damage it while
- * charged.
- */
 public class ChuchuYellow extends AbstractTerrorMob {
 
     private static final EntityDataAccessor<Boolean> CHARGED = SynchedEntityData.defineId(
@@ -161,8 +156,6 @@ public class ChuchuYellow extends AbstractTerrorMob {
             Entity direct = source.getDirectEntity();
             Entity attacker = source.getEntity();
 
-            // For direct melee damage both references are the attacking living entity.
-            // Projectiles have a projectile as the direct entity and therefore remain safe.
             if (direct instanceof LivingEntity livingAttacker && direct == attacker && livingAttacker != this) {
                 livingAttacker.hurt(
                     this.level().damageSources().lightningBolt(),
@@ -190,7 +183,6 @@ public class ChuchuYellow extends AbstractTerrorMob {
 
     @Override
     public void thunderHit(ServerLevel level, net.minecraft.world.entity.LightningBolt lightning) {
-        // Electricity powers Yellow ChuChus instead of damaging them.
         this.setCharged(true);
         level.sendParticles(
             ParticleTypes.ELECTRIC_SPARK,

@@ -303,7 +303,7 @@ public class Bokoblin extends AbstractTerrorMob {
             this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.GOAT_HORN));
             this.setDropChance(EquipmentSlot.MAINHAND, 0.25F);
         } else {
-            // Bokoblins in Hyrule are rarely unarmed: hand out crude weapons.
+
             int roll = this.random.nextInt(10);
             ItemStack weapon = switch (roll) {
                 case 0, 1, 2 -> new ItemStack(Items.WOODEN_SWORD);

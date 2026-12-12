@@ -90,8 +90,7 @@ public class ChuchuRed extends AbstractTerrorMob {
         }
 
         if (!this.level().isClientSide() && shouldExplodeFrom(source)) {
-            // Like in BotW, a Red Chuchu bursts into flames when struck. It now dies through the normal damage path
-            // (instead of being silently discarded) so it drops its jelly, rupees and experience.
+
             this.hasExploded = true;
             explodeAndIgnite(source);
             return super.hurt(source, Math.max(amount, this.getHealth() + 1.0F));

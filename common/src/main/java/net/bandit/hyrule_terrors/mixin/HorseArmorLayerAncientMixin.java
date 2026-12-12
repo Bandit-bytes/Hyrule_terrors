@@ -26,15 +26,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * Enhances vanilla {@link HorseArmorLayer} when a horse wears {@link AncientHorseArmorItem}:
- * <ol>
- * <li>Draws a fullbright emissive glow pass for the glowing cyan Sheikah neck cores, chest core, and fiery-orange
- * saddle/croup flame runes.</li>
- * <li>Draws zero-mixel 3D BotW Ancient Bridle &amp; Saddle crests (curved Sheikah brow horn, twin mane scroll crests,
- * sculpted saddle pommel/cantle, and croup arch) locked to the horse's animated head and body parts.</li>
- * </ol>
- */
 @Mixin(HorseArmorLayer.class)
 public abstract class HorseArmorLayerAncientMixin {
 
@@ -79,7 +70,6 @@ public abstract class HorseArmorLayerAncientMixin {
             return;
         }
 
-        // 1. Fullbright emissive Sheikah cyan cores & fiery-orange flame runes
         VertexConsumer glowConsumer = bufferSource.getBuffer(RenderType.eyes(ANCIENT_GLOW_TEXTURE));
         this.model.renderToBuffer(
             poseStack,
@@ -88,7 +78,6 @@ public abstract class HorseArmorLayerAncientMixin {
             OverlayTexture.NO_OVERLAY
         );
 
-        // 2. Zero-mixel 3D BotW Ancient Bridle & Saddle crests anchored to animated horse bones
         hyruleTerrors$ensureCrestsBaked();
         HorseModelAccessor accessor = (HorseModelAccessor) this.model;
         VertexConsumer crestConsumer = bufferSource.getBuffer(RenderType.entityCutoutNoCull(ANCIENT_CRESTS_TEXTURE));
@@ -119,7 +108,7 @@ public abstract class HorseArmorLayerAncientMixin {
         }
         MeshDefinition headMesh = new MeshDefinition();
         PartDefinition headRoot = headMesh.getRoot();
-        // 100% solid stepped-voxel Sheikah brow horn (3 solid cubes -> zero hollow transparent faces!)
+
         headRoot.addOrReplaceChild(
             "horn_base",
             CubeListBuilder.create().texOffs(0, 0).addBox(-0.5F, -13.0F, -3.5F, 1.0F, 2.0F, 3.0F),
@@ -135,7 +124,7 @@ public abstract class HorseArmorLayerAncientMixin {
             CubeListBuilder.create().texOffs(18, 0).addBox(-0.5F, -16.0F, -6.5F, 1.0F, 1.0F, 2.0F),
             PartPose.ZERO
         );
-        // Twin 100% solid stepped-voxel Sheikah mane scroll crests
+
         headRoot.addOrReplaceChild(
             "mane_top_stem",
             CubeListBuilder.create().texOffs(0, 8).addBox(-0.5F, -9.5F, 6.2F, 1.0F, 3.0F, 2.0F),

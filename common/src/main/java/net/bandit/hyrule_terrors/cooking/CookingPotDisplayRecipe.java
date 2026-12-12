@@ -10,10 +10,6 @@ import net.minecraft.world.item.Items;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Shared recipe display definitions for the BotW Cooking Pot, consumed by both the NeoForge JEI plugin and the Fabric
- * EMI plugin so recipe viewers always stay in sync with {@link BotwCookingRecipes}.
- */
 public record CookingPotDisplayRecipe(
     ResourceLocation id,
     List<List<ItemStack>> inputs,

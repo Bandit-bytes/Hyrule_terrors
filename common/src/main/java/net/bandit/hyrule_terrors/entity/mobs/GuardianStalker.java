@@ -67,20 +67,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.EnumSet;
 import java.util.List;
 
-/**
- * Breath of the Wild Guardian Stalker — ancient Sheikah six-legged war machine.
- * <ul>
- * <li>Spawns dormant in Ancient Guardian Ruins (hidden boss bar until awakened).</li>
- * <li>Smooth independent 360-degree rotating turret head tracking its prey.</li>
- * <li>Two-stage BotW laser system: live raycasted targeting laser with accelerating radar chirps, followed by a
- * high-speed plasma bolt that can be dodged behind cover or reflected back via Perfect Shield Parry (3 parries =
- * kill).</li>
- * <li>6 individually severable spider legs: hacking off legs drops bonus Ancient Parts, staggers the Guardian, hides
- * the severed leg bones leaving sparking stumps, and progressively immobilizes it.</li>
- * <li>Eye weak-spot: arrows and Master Sword beams cancel laser lock and stun it; an Ancient Arrow to the eye is a
- * true-to-BotW instant kill.</li>
- * </ul>
- */
 public class GuardianStalker extends Monster {
 
     public static final int STATE_DORMANT = 0;
@@ -99,13 +85,10 @@ public class GuardianStalker extends Monster {
 
     public static final int ALL_LEGS_MASK = 0b111111;
 
-    /** Radial angles (degrees relative to forward) of leg_1..leg_6 matching guardian_stalker.geo.json. */
     private static final float[] LEG_ANGLES_DEG = { 30.0F, 90.0F, 150.0F, -30.0F, -90.0F, -150.0F };
 
-    /** Conversion from guardian_stalker.geo.json pixels (1/16 block * 1.85 render scale) to world blocks. */
     private static final double MODEL_TO_WORLD = 1.85D / 16.0D;
 
-    /** Floor clamp (model pixels) so combined body drops never sink the hull underground. */
     public static final float GROUND_FLOOR_DROP = -14.2F;
 
     private static final EntityDimensions DORMANT_DIMENSIONS = EntityDimensions.scalable(4.2F, 4.4F);
@@ -152,7 +135,6 @@ public class GuardianStalker extends Monster {
 
     public final MoveAnalysis moveAnalysis;
 
-    // Server-side state
     private final float[] legHealth = new float[6];
 
     private boolean legsInitialized;
@@ -183,7 +165,6 @@ public class GuardianStalker extends Monster {
 
     private boolean clearingSanitized;
 
-    // Client-side interpolation & animation state
     private float clientTurretYaw;
 
     private float clientTurretYawO;
@@ -218,10 +199,10 @@ public class GuardianStalker extends Monster {
 
     public GuardianStalker(EntityType<? extends Monster> entityType, Level level) {
         super(entityType, level);
-        this.xpReward = HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianXpReward : 120;
+        this.xpReward = getConfiguredXpReward();
         this.bossEvent = new ServerBossEvent(
             this.getDisplayName(),
-            BossEvent.BossBarColor.PINK,
+            getBossBarColor(),
             BossEvent.BossBarOverlay.PROGRESS
         );
         this.bossEvent.setVisible(false);
@@ -230,8 +211,72 @@ public class GuardianStalker extends Monster {
         initLegHealth();
     }
 
+    protected BossEvent.BossBarColor getBossBarColor() {
+        return BossEvent.BossBarColor.PINK;
+    }
+
+    protected int getConfiguredXpReward() {
+        return HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianXpReward : 120;
+    }
+
+    protected float getConfiguredLegHealth() {
+        return HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianLegHealth : 36.0F;
+    }
+
+    protected double getConfiguredBaseSpeed() {
+        return HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianMovementSpeed : 0.34D;
+    }
+
+    protected float getConfiguredLaserSpeed() {
+        return HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianLaserSpeed : 2.70F;
+    }
+
+    protected int getConfiguredLaserCooldown() {
+        return HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianLaserCooldownTicks : 22;
+    }
+
+    protected boolean shouldShowBossBar() {
+        return HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.guardianShowBossBar;
+    }
+
+    protected boolean shouldSpawnDormant() {
+        return HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.guardianSpawnsDormant;
+    }
+
+    protected String getBossTitleKey() {
+        return "title.hyrule_terrors.guardian_stalker";
+    }
+
+    protected String getBossSubtitleKey() {
+        return "title.hyrule_terrors.guardian_stalker.subtitle";
+    }
+
+    protected int getBossTitleAccentRgb() {
+        return 0x32D8FF;
+    }
+
+    public boolean isMaliceVariant() {
+        return false;
+    }
+
+    protected float getAwakenSoundPitch() {
+        return 0.95F;
+    }
+
+    protected float getLaserSoundPitch() {
+        return 0.94F;
+    }
+
+    protected float getLockBeepPitchScale() {
+        return 1.0F;
+    }
+
+    protected void sanitizeHomeClearing(ServerLevel sl, BlockPos center) {
+        BossClearingSanitizer.sanitize(sl, center, 9, 11, 16, false);
+    }
+
     private void initLegHealth() {
-        float perLeg = HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianLegHealth : 36.0F;
+        float perLeg = getConfiguredLegHealth();
         for (int i = 0; i < 6; i++) {
             this.legHealth[i] = perLeg;
         }
@@ -324,8 +369,6 @@ public class GuardianStalker extends Monster {
         return true;
     }
 
-    // ------------------------------------------------------------------ state & leg helpers
-
     public int getGuardianState() {
         return this.entityData.get(DATA_STATE);
     }
@@ -358,15 +401,6 @@ public class GuardianStalker extends Monster {
         return LEG_ANGLES_DEG[legIndex];
     }
 
-    /**
-     * Computes target leg-loss body collapse &amp; side-list angles in AzureLib model space:
-     * <ul>
-     * <li>4-6 intact legs (0-2 severed): stands upright (drop = 0, tilt = 0).</li>
-     * <li>1-3 intact legs (half or more severed): slumps and lists heavily toward the missing legs' side.</li>
-     * <li>0 intact legs (all 6 severed): crashes flush onto the ground with a battered resting cant.</li>
-     * </ul>
-     * Writes {@code {dropY (model px), tiltX (rad), tiltZ (rad), dirX, dirZ}} into {@code out}.
-     */
     public void computeTargetCollapsePose(float[] out, int lastSevered) {
         int mask = getLegMask() & ALL_LEGS_MASK;
         int intact = Integer.bitCount(mask);
@@ -379,7 +413,6 @@ public class GuardianStalker extends Monster {
             return;
         }
 
-        // Sum model-space unit vectors pointing toward each severed leg: (+sin(deg), -cos(deg))
         float mx = 0.0F;
         float mz = 0.0F;
         for (int i = 0; i < 6; i++) {
@@ -409,7 +442,7 @@ public class GuardianStalker extends Monster {
         float dropY;
         float tiltDeg;
         if (intact == 0) {
-            // All 6 legs gone -> flush on the ground (hull bottom Y=14 -> 0.4px at center, zero floating)
+
             dropY = -13.6F;
             tiltDeg = 9.0F;
         } else if (intact == 1) {
@@ -419,13 +452,13 @@ public class GuardianStalker extends Monster {
             dropY = -8.8F;
             tiltDeg = symmetric ? 19.0F : 25.0F;
         } else {
-            // 3 legs intact (half gone!) -> unmistakable side lean toward the missing legs
+
             dropY = symmetric ? -7.2F : -8.5F;
             tiltDeg = symmetric ? 14.0F : 20.0F;
         }
 
         float tiltRad = tiltDeg * Mth.DEG_TO_RAD;
-        // AzBone rotation signs: R_x(+rotX) tilts +Y toward +Z; R_z(+rotZ) tilts +Y toward -X
+
         out[0] = dropY;
         out[1] = tiltRad * dirZ;
         out[2] = -tiltRad * dirX;
@@ -519,7 +552,6 @@ public class GuardianStalker extends Monster {
         this.lockBeepCooldown = 0;
     }
 
-    /** Exact world position of the Guardian's glowing cyclops eye lens for laser rendering & spawning. */
     public Vec3 getLaserEyePos(float partialTick) {
         double x = Mth.lerp(partialTick, this.xo, this.getX());
         double y = Mth.lerp(partialTick, this.yo, this.getY());
@@ -554,7 +586,6 @@ public class GuardianStalker extends Monster {
             dropY = Math.max(GROUND_FLOOR_DROP, animDrop + legDrop);
         }
 
-        // Rotate the eye's vertical offset (+25 model px above body pivot Y=20) by R_z(tiltZ) * R_x(tiltX)
         float cx = Mth.cos(tiltX);
         float sx = Mth.sin(tiltX);
         float cz = Mth.cos(tiltZ);
@@ -563,7 +594,6 @@ public class GuardianStalker extends Monster {
         double my = 20.0D + dropY + 25.0D * cx * cz;
         double mz = 25.0D * sx;
 
-        // Transform model-space (mx, mz) into world space via R_y(180° - yBodyRot)
         float bodyYawRad = Mth.rotLerp(partialTick, this.yBodyRotO, this.yBodyRot) * Mth.DEG_TO_RAD;
         double cb = Mth.cos(bodyYawRad);
         double sb = Mth.sin(bodyYawRad);
@@ -600,8 +630,6 @@ public class GuardianStalker extends Monster {
         }
     }
 
-    // ------------------------------------------------------------------ spawning & boss bar
-
     @Nullable
     @Override
     public SpawnGroupData finalizeSpawn(
@@ -617,7 +645,7 @@ public class GuardianStalker extends Monster {
         this.turretInitialized = true;
         updateSpeedForLegs();
 
-        boolean spawnDormant = HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.guardianSpawnsDormant;
+        boolean spawnDormant = shouldSpawnDormant();
         if (reason == MobSpawnType.STRUCTURE || reason == MobSpawnType.CHUNK_GENERATION) {
             setGuardianState(spawnDormant ? STATE_DORMANT : STATE_ACTIVE, 0);
             this.setPersistenceRequired();
@@ -653,53 +681,55 @@ public class GuardianStalker extends Monster {
         this.bossEvent.setName(this.getDisplayName());
     }
 
-    // ------------------------------------------------------------------ awakening, severable legs & weak points
-
     public void awaken(@Nullable LivingEntity waker) {
         if (!this.isDormant() || !this.isAlive()) {
             return;
         }
         setGuardianState(STATE_AWAKENING, 26);
-        boolean allowBar = HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.guardianShowBossBar;
+        boolean allowBar = shouldShowBossBar();
         this.bossEvent.setVisible(allowBar);
         if (allowBar && this.level() instanceof ServerLevel sl) {
             KohgaHudManager.sendBossTitleCard(
                 sl,
                 this.getBoundingBox().inflate(48.0D),
-                "title.hyrule_terrors.guardian_stalker",
-                "title.hyrule_terrors.guardian_stalker.subtitle",
+                getBossTitleKey(),
+                getBossSubtitleKey(),
                 76,
-                0x32D8FF
+                getBossTitleAccentRgb()
             );
         }
         if (waker != null && !(waker instanceof Player p && (p.isCreative() || p.isSpectator()))) {
             this.setTarget(waker);
         }
-        this.playSound(SoundRegistry.GUARDIAN_AWAKEN.get(), 1.85F, 0.95F);
+        this.playSound(SoundRegistry.GUARDIAN_AWAKEN.get(), 1.85F, getAwakenSoundPitch());
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(
-                ParticleTypes.ELECTRIC_SPARK,
-                this.getX(),
-                this.getY() + 3.2D,
-                this.getZ(),
-                36,
-                1.9D,
-                1.4D,
-                1.9D,
-                0.18D
-            );
-            serverLevel.sendParticles(
-                ParticleTypes.CAMPFIRE_COSY_SMOKE,
-                this.getX(),
-                this.getY() + 0.6D,
-                this.getZ(),
-                28,
-                2.2D,
-                0.5D,
-                2.2D,
-                0.05D
-            );
+            spawnAwakenParticles(serverLevel);
         }
+    }
+
+    protected void spawnAwakenParticles(ServerLevel serverLevel) {
+        serverLevel.sendParticles(
+            ParticleTypes.ELECTRIC_SPARK,
+            this.getX(),
+            this.getY() + 3.2D,
+            this.getZ(),
+            36,
+            1.9D,
+            1.4D,
+            1.9D,
+            0.18D
+        );
+        serverLevel.sendParticles(
+            ParticleTypes.CAMPFIRE_COSY_SMOKE,
+            this.getX(),
+            this.getY() + 0.6D,
+            this.getZ(),
+            28,
+            2.2D,
+            0.5D,
+            2.2D,
+            0.05D
+        );
     }
 
     @Override
@@ -708,7 +738,6 @@ public class GuardianStalker extends Monster {
             return false;
         }
 
-        // Prevent own unreflected plasma blasts from damaging itself
         if (
             source.getDirectEntity() instanceof GuardianLaserEntity laser && !laser.isReflected()
                 && laser.getOwner() == this
@@ -723,7 +752,6 @@ public class GuardianStalker extends Monster {
 
         int state = getGuardianState();
 
-        // 1. REFLECTED PERFECT-PARRY LASER -> iconic 3-parries = kill + eye stun!
         if (source.getDirectEntity() instanceof GuardianLaserEntity laser && laser.isReflected()) {
             float parryDamage = Math.max(amount, this.getMaxHealth() / 3.0F + 2.0F);
             boolean hurtOk = super.hurt(source, parryDamage);
@@ -753,7 +781,6 @@ public class GuardianStalker extends Monster {
             return hurtOk;
         }
 
-        // 2. ANCIENT ARROW -> BotW-accurate eye instant-kill / massive body burst!
         if (source.getDirectEntity() instanceof AncientArrowEntity ancientArrow) {
             boolean eyeShot = isEyeHit(ancientArrow);
             float ancientDamage = eyeShot
@@ -808,7 +835,6 @@ public class GuardianStalker extends Monster {
             return hurtOk;
         }
 
-        // 3. STANDARD PROJECTILE EYE CRIT (Arrow, Trident, Master Sword Beam)
         if (
             state != STATE_DORMANT
                 && state != STATE_AWAKENING
@@ -826,8 +852,6 @@ public class GuardianStalker extends Monster {
             return hurtOk;
         }
 
-        // 4. MELEE LEG-SEVERING SYSTEM!
-        // Close-range melee strikes from grounded attackers damage the closest intact spider leg!
         int severedLegIdx = -1;
         if (
             attacker != null
@@ -886,7 +910,7 @@ public class GuardianStalker extends Monster {
             if ((mask & (1 << i)) == 0) {
                 continue;
             }
-            // LEG_ANGLES_DEG is in Bedrock yaw (+30 = front-right), which maps symmetrically around body forward
+
             float diff = Math.abs(Mth.wrapDegrees(relAngle - LEG_ANGLES_DEG[i]));
             if (diff < bestDiff) {
                 bestDiff = diff;
@@ -908,7 +932,6 @@ public class GuardianStalker extends Monster {
         computeTargetCollapsePose(targetPose, legIndex);
         double dropWorld = targetPose[0] * MODEL_TO_WORLD;
 
-        // Compute world position of the severed hip socket for particles & bonus part drops
         float worldYawRad = (this.yBodyRot + LEG_ANGLES_DEG[legIndex]) * Mth.DEG_TO_RAD;
         double sx = this.getX() - Mth.sin(worldYawRad) * 1.90D;
         double sy = Math.max(this.getY() + 0.45D, this.getY() + 2.05D + dropWorld);
@@ -929,7 +952,6 @@ public class GuardianStalker extends Monster {
             serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, sx, sy, sz, 24, 0.45D, 0.35D, 0.45D, 0.22D);
             serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, sx, sy, sz, 10, 0.35D, 0.25D, 0.35D, 0.05D);
 
-            // Heavy metallic slam & ground dust when losing half its legs or collapsing completely!
             if (left == 0 || left == 3) {
                 BlockState ground = this.level().getBlockState(this.blockPosition().below());
                 if (ground.isAir()) {
@@ -995,7 +1017,6 @@ public class GuardianStalker extends Monster {
                 }
             }
 
-            // Drop 1-2 bonus Ancient Screws / Springs right from the severed leg (true to BotW!)
             int drops = 1 + (this.random.nextFloat() < 0.45F ? 1 : 0);
             for (int d = 0; d < drops; d++) {
                 ItemStack part = new ItemStack(
@@ -1013,7 +1034,6 @@ public class GuardianStalker extends Monster {
             }
         }
 
-        // Severing a leg interrupts any active laser charge and staggers the Guardian!
         if (getGuardianState() != STATE_EYE_STUN && getGuardianState() != STATE_DEAD) {
             clearLockOn();
             setGuardianState(STATE_EYE_STUN, 22);
@@ -1035,7 +1055,7 @@ public class GuardianStalker extends Monster {
         if (speedAttr == null) {
             return;
         }
-        double base = HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianMovementSpeed : 0.34D;
+        double base = getConfiguredBaseSpeed();
         int legs = intactLegCount();
         double mult = switch (legs) {
             case 6 -> 1.00D;
@@ -1095,8 +1115,6 @@ public class GuardianStalker extends Monster {
             }
         }
     }
-
-    // ------------------------------------------------------------------ tick & client animations
 
     @Override
     public void tick() {
@@ -1180,8 +1198,11 @@ public class GuardianStalker extends Monster {
         }
     }
 
-    private void spawnClientAmbientParticles() {
-        // Sparking smoke on severed leg stumps!
+    protected double getClientBodyDropWorld() {
+        return this.clientBodyDrop * MODEL_TO_WORLD;
+    }
+
+    protected void spawnClientAmbientParticles() {
         int missing = (~getLegMask()) & ALL_LEGS_MASK;
         if (missing != 0 && this.tickCount % 6 == 0) {
             for (int i = 0; i < 6; i++) {
@@ -1197,7 +1218,7 @@ public class GuardianStalker extends Monster {
                 }
             }
         }
-        // Charge sparks around the cyclops eye as lock approaches 100%!
+
         if (getGuardianState() == STATE_TARGET_LOCK && getLockProgress() > 0.35F && this.tickCount % 2 == 0) {
             Vec3 eye = getLaserEyePos(1.0F);
             this.level()
@@ -1212,8 +1233,6 @@ public class GuardianStalker extends Monster {
                 );
         }
     }
-
-    // ------------------------------------------------------------------ server AI & laser firing
 
     @Override
     protected void customServerAiStep() {
@@ -1230,11 +1249,11 @@ public class GuardianStalker extends Monster {
             this.clearingSanitized = true;
             BlockPos center = this.homeRuin != null ? this.homeRuin : this.blockPosition();
             if (this.isDormant() || this.blockPosition().closerThan(center, 5.0D)) {
-                BossClearingSanitizer.sanitize(sl, center, 9, 11, 16, false);
+                sanitizeHomeClearing(sl, center);
             }
         }
 
-        boolean allowBar = HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.guardianShowBossBar;
+        boolean allowBar = shouldShowBossBar();
         boolean showBar = allowBar && this.isAlive() && !this.isDormant();
         this.bossEvent.setVisible(showBar);
         this.bossEvent.setProgress(Mth.clamp(this.getHealth() / this.getMaxHealth(), 0.0F, 1.0F));
@@ -1259,7 +1278,6 @@ public class GuardianStalker extends Monster {
             return;
         }
 
-        // Smooth turret radar scan when idle without a target
         if (this.getTarget() == null || !this.getTarget().isAlive()) {
             clearLockOn();
             if (state == STATE_TARGET_LOCK) {
@@ -1372,31 +1390,38 @@ public class GuardianStalker extends Monster {
         dir = dir.normalize();
 
         GuardianLaserEntity laser = new GuardianLaserEntity(this.level(), this, eye);
-        float speed = HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianLaserSpeed : 2.70F;
+        laser.setMalice(isMaliceVariant());
+        float speed = getConfiguredLaserSpeed();
         laser.shoot(dir.x, dir.y, dir.z, speed, 0.0F);
         this.level().addFreshEntity(laser);
 
-        this.playSound(SoundRegistry.GUARDIAN_LASER.get(), 2.2F, 0.94F + this.random.nextFloat() * 0.08F);
+        this.playSound(
+            SoundRegistry.GUARDIAN_LASER.get(),
+            2.2F,
+            getLaserSoundPitch() + this.random.nextFloat() * 0.08F
+        );
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(
-                ParticleTypes.SOUL_FIRE_FLAME,
-                eye.x,
-                eye.y,
-                eye.z,
-                28,
-                0.45D,
-                0.45D,
-                0.45D,
-                0.16D
-            );
-            serverLevel.sendParticles(ParticleTypes.FLASH, eye.x, eye.y, eye.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+            spawnLaserMuzzleParticles(serverLevel, eye);
         }
 
         clearLockOn();
-        this.laserCooldown = HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianLaserCooldownTicks : 22;
+        this.laserCooldown = getConfiguredLaserCooldown();
     }
 
-    // ------------------------------------------------------------------ death & persistence
+    protected void spawnLaserMuzzleParticles(ServerLevel serverLevel, Vec3 eye) {
+        serverLevel.sendParticles(
+            ParticleTypes.SOUL_FIRE_FLAME,
+            eye.x,
+            eye.y,
+            eye.z,
+            28,
+            0.45D,
+            0.45D,
+            0.45D,
+            0.16D
+        );
+        serverLevel.sendParticles(ParticleTypes.FLASH, eye.x, eye.y, eye.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+    }
 
     @Override
     public void die(DamageSource cause) {
@@ -1412,7 +1437,7 @@ public class GuardianStalker extends Monster {
         ++this.deathTime;
         if (this.level() instanceof ServerLevel sl && this.deathTime <= 24 && this.deathTime % 4 == 0) {
             sl.sendParticles(
-                ParticleTypes.ELECTRIC_SPARK,
+                isMaliceVariant() ? ParticleTypes.FLAME : ParticleTypes.ELECTRIC_SPARK,
                 this.getX(),
                 this.getY() + 3.2D,
                 this.getZ(),
@@ -1422,6 +1447,19 @@ public class GuardianStalker extends Monster {
                 1.6D,
                 0.24D
             );
+            if (isMaliceVariant()) {
+                sl.sendParticles(
+                    ParticleTypes.LAVA,
+                    this.getX(),
+                    this.getY() + 2.8D,
+                    this.getZ(),
+                    8,
+                    1.2D,
+                    1.0D,
+                    1.2D,
+                    0.12D
+                );
+            }
             sl.sendParticles(
                 ParticleTypes.LARGE_SMOKE,
                 this.getX(),
@@ -1535,8 +1573,6 @@ public class GuardianStalker extends Monster {
         }
     }
 
-    // ------------------------------------------------------------------ BotW Combat & Kiting AI Goal
-
     private static final class GuardianCombatGoal extends Goal {
 
         private final GuardianStalker guardian;
@@ -1584,11 +1620,9 @@ public class GuardianStalker extends Monster {
             double dist = guardian.distanceTo(target);
             boolean hasLos = guardian.hasClearLaserLine(target) && dist <= 44.0D;
 
-            // 1. Independent 360-degree turret tracking (snaps swiftly onto target!)
             guardian.aimTurretAt(target, 20.0F);
             guardian.getLookControl().setLookAt(target, 24.0F, 24.0F);
 
-            // 2. Optimal BotW Stalker spacing (maintains 10..22 block firing range when legs remain!)
             if (guardian.intactLegCount() > 0) {
                 boolean bracedFinalLock = guardian.getGuardianState() == STATE_TARGET_LOCK
                     && guardian.getLockProgress() >= 0.72F;
@@ -1601,7 +1635,7 @@ public class GuardianStalker extends Monster {
                         guardian.getNavigation().moveTo(target, 1.12D);
                     }
                 } else if (dist < 9.5D) {
-                    // Back away from melee range like a BotW Guardian Stalker!
+
                     if (--repathTicks <= 0) {
                         repathTicks = 8;
                         Vec3 away = guardian.position().subtract(target.position());
@@ -1617,14 +1651,13 @@ public class GuardianStalker extends Monster {
                         }
                     }
                 } else {
-                    // Ideal firing ring: slow menacing stalk or stand firm
+
                     guardian.getNavigation().stop();
                 }
             } else {
                 guardian.getNavigation().stop();
             }
 
-            // 3. Stage-1 Laser Lock-On State Machine
             if (guardian.laserCooldown > 0) {
                 return;
             }
@@ -1641,7 +1674,6 @@ public class GuardianStalker extends Monster {
                 guardian.entityData.set(DATA_TARGET_ID, target.getId());
                 guardian.lockedAimPoint = target.getBoundingBox().getCenter();
 
-                // Accelerating BotW-style radar lock chirps!
                 float prog = lockTicks / (float) maxLock;
                 if (guardian.lockBeepCooldown <= 0) {
                     float pitch;
@@ -1656,16 +1688,19 @@ public class GuardianStalker extends Monster {
                         interval = 2;
                         pitch = 1.65F + (prog - 0.70F) * 1.10F;
                     }
-                    guardian.playSound(SoundRegistry.GUARDIAN_LOCK.get(), 1.45F, pitch);
+                    guardian.playSound(
+                        SoundRegistry.GUARDIAN_LOCK.get(),
+                        1.45F,
+                        pitch * guardian.getLockBeepPitchScale()
+                    );
                     guardian.lockBeepCooldown = interval;
                 }
 
-                // Lock complete -> FIRE!
                 if (lockTicks >= maxLock) {
                     guardian.setGuardianState(STATE_LASER_FIRE, 12);
                 }
             } else if (lockTicks > 0) {
-                // Target broke line of sight behind blocks -> lock decays swiftly!
+
                 lockTicks = Math.max(0, lockTicks - 3);
                 guardian.entityData.set(DATA_LOCK_TICKS, lockTicks);
                 if (lockTicks == 0) {

@@ -42,14 +42,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Breath of the Wild glowing pink Fairy fluttering around Great Fairy Fountains and blooming groves.
- * <ul>
- * <li>Shy around noisy players: sprints or uncrouched footsteps startle it upward and away.</li>
- * <li>Sneaking (or drinking a Sneaky Elixir) lets players approach and bottle it with a Glass Bottle.</li>
- * <li>Bottled Fairies automatically revive their bearer from fatal damage, or heal / release on right-click.</li>
- * </ul>
- */
 public class FairyEntity extends PathfinderMob {
 
     private static final ResourceLocation FAIRY_CATCHER_ADVANCEMENT = HyruleTerrorsMod.modResource("fairy_catcher");
@@ -201,7 +193,6 @@ public class FairyEntity extends PathfinderMob {
         HyruleTerrorsConfig cfg = HyruleTerrorsMod.config;
         boolean shy = cfg == null || cfg.fairyFleesUnlessSneaking;
 
-        // BotW stealth check: startled by noisy (non-crouching, non-invisible) players getting close!
         if (shy && this.fleeTicks <= 0 && this.tickCount % 5 == 0) {
             Player noisy = this.level()
                 .getNearestPlayer(this.getX(), this.getY(), this.getZ(), 4.6D, e -> {
@@ -242,7 +233,6 @@ public class FairyEntity extends PathfinderMob {
             double tz = anchor.getZ() + 0.5D + Math.sin(this.orbitAngle * 1.15D) * this.orbitRadius;
             double ty = anchor.getY() + this.hoverHeight + Math.sin(this.orbitAngle * 2.0D) * 0.45D;
 
-            // Keep comfortably above ground or water surface
             BlockPos below = BlockPos.containing(tx, ty - 0.8D, tz);
             if (!this.level().getBlockState(below).isAir()) {
                 ty = Math.max(ty, below.getY() + 1.4D);

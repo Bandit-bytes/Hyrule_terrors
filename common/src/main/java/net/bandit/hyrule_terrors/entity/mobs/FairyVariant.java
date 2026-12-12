@@ -12,9 +12,6 @@ import org.joml.Vector3f;
 
 import java.util.Locale;
 
-/**
- * Iconic Zelda Fairy color variants (Pink Healing, Blue, Yellow, Green, Purple).
- */
 public enum FairyVariant {
 
     PINK(
@@ -129,9 +126,6 @@ public enum FairyVariant {
         return PINK;
     }
 
-    /**
-     * Weighted natural spawn distribution: keeps classic Pink iconic while giving lively Zelda color variety.
-     */
     public static FairyVariant randomWeighted(RandomSource random) {
         int roll = random.nextInt(100);
         if (roll < 36) {

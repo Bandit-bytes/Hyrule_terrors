@@ -24,10 +24,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/**
- * Center blossom bud of a Korok Flower Ring puzzle! Offer any flower directly to the sparkling bud — or complete the
- * 8-flower ring around it and interact — to pop out a cheering Korok and claim a Korok Seed!
- */
 public class KorokFlowerBudBlock extends Block {
 
     private static final VoxelShape SHAPE = box(3.0D, 0.0D, 3.0D, 13.0D, 12.0D, 13.0D);

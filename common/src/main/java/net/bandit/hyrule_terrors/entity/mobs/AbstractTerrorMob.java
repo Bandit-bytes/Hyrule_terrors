@@ -7,11 +7,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
-/**
- * Base for the ground-based Hyrule monsters. Extends {@link Monster} so they behave like real hostile mobs: they
- * despawn on Peaceful, stop players sleeping nearby, are targeted by iron golems, and drop vanilla experience only when
- * killed by a player.
- */
 public class AbstractTerrorMob extends Monster {
 
     public final AnimationDispatcher animationDispatcher;

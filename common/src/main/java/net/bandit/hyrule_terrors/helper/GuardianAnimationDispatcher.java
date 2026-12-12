@@ -4,7 +4,6 @@ import mod.azure.azurelib.common.animation.dispatch.command.AzCommand;
 import mod.azure.azurelib.common.animation.play_behavior.AzPlayBehaviors;
 import net.minecraft.world.entity.Entity;
 
-/** Animation command dispatcher for the Guardian Stalker (8 animations on a single full-body controller). */
 public class GuardianAnimationDispatcher {
 
     private static final String CTRL = "base_controller";

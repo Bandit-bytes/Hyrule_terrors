@@ -59,15 +59,6 @@ import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
 
-/**
- * Server-side controller for Navi, the nostalgic floating blue Fairy companion:
- * <ul>
- * <li>Summoning, dismissing, respawn/dimension persistence, and optional first-join starter grant.</li>
- * <li>On-demand <b>Ask Navi ("Hey, Listen!")</b> gaze inspect for every Hyrule mob, boss, NPC, and puzzle block.</li>
- * <li>Strictly cooldown-gated, non-annoying contextual triggers (low health, Blood Moon, Master Sword awakening, Korok
- * puzzle radar, boss kills, Dubious Food gag, and dimension arrivals).</li>
- * </ul>
- */
 public final class NaviManager {
 
     private static final double INSPECT_RANGE = 28.0D;
@@ -88,10 +79,6 @@ public final class NaviManager {
 
     private NaviManager() {}
 
-    /**
-     * Registers an optional accessory-slot lookup (e.g. Fabric Trinkets or NeoForge Curios) so Navi recognizes a Fairy
-     * Charm equipped in a dedicated Charm slot.
-     */
     public static void registerCharmCheck(Predicate<ServerPlayer> check) {
         EXTRA_CHARM_CHECKS.add(check);
     }
@@ -121,7 +108,6 @@ public final class NaviManager {
         return active != null && active.equals(entityId);
     }
 
-    /** Adopts an unowned Navi spawned via /summon so command-based testing bonds cleanly to the nearest player. */
     public static void adoptOrphanNavi(ServerPlayer player, NaviEntity navi) {
         MinecraftServer server = player.getServer();
         if (server == null || findActiveNavi(player) != null) {
@@ -133,7 +119,6 @@ public final class NaviManager {
         NaviSavedData.get(server).setActive(player.getUUID(), true);
     }
 
-    /** Summons Navi when a player equips a Fairy Charm into an optional Trinkets or Curios Charm slot. */
     public static void onCharmEquipped(ServerPlayer player) {
         MinecraftServer server = player.getServer();
         if (server == null || !player.isAlive()) {
@@ -149,7 +134,6 @@ public final class NaviManager {
         }
     }
 
-    /** Dismisses Navi when a player removes their Fairy Charm from an optional Trinkets or Curios Charm slot. */
     public static void onCharmUnequipped(ServerPlayer player) {
         MinecraftServer server = player.getServer();
         if (server == null || player.hasDisconnected()) {
@@ -162,7 +146,6 @@ public final class NaviManager {
         dismissNavi(player, true);
     }
 
-    /** Toggles Navi on/off when the player right-clicks their Fairy Charm. Returns {@code true} if summoned. */
     public static boolean toggleNavi(ServerPlayer player) {
         MinecraftServer server = player.getServer();
         if (server == null) {
@@ -254,8 +237,6 @@ public final class NaviManager {
         }
         return null;
     }
-
-    // ------------------------------------------------------------------ lifecycle events
 
     private static void onPlayerJoin(ServerPlayer player) {
         MinecraftServer server = player.getServer();
@@ -352,7 +333,6 @@ public final class NaviManager {
             }
         }
 
-        // Low-health warning (strict 2.5-minute per-player cooldown so it never nags!)
         if (!sp.isCreative() && !sp.isSpectator() && sp.getHealth() <= 6.0F) {
             long now = sp.serverLevel().getGameTime();
             long lastLow = LAST_LOW_HP_TICK.getOrDefault(sp.getUUID(), -99999L);
@@ -395,8 +375,6 @@ public final class NaviManager {
         }
         return EventResult.pass();
     }
-
-    // ------------------------------------------------------------------ external gameplay hooks
 
     public static void onBloodMoonStarted(ServerLevel level) {
         for (ServerPlayer sp : level.players()) {
@@ -460,12 +438,6 @@ public final class NaviManager {
         }
     }
 
-    // ------------------------------------------------------------------ auto-trigger gatekeeper (zero annoyance!)
-
-    /**
-     * Fires an automatic Navi dialogue line only if chatter config, global cooldown, and optional once-per-event memory
-     * allow it.
-     */
     public static boolean tryAutoAlert(
         ServerPlayer player,
         NaviEntity navi,
@@ -477,11 +449,11 @@ public final class NaviManager {
     ) {
         HyruleTerrorsConfig cfg = HyruleTerrorsMod.config;
         int mode = cfg != null ? cfg.naviChatterMode : 0;
-        // mode 2 = Quiet (never speaks automatically; Inspect keybind still works!)
+
         if (mode >= 2) {
             return false;
         }
-        // mode 1 = Helpful Only (skip playful/flavor quips)
+
         if (mode == 1 && !isHelpfulAlert) {
             return false;
         }
@@ -508,15 +480,13 @@ public final class NaviManager {
         return true;
     }
 
-    // ------------------------------------------------------------------ On-Demand "Hey, Listen!" Inspect Keybind!
-
     public static void handleInspect(ServerPlayer player) {
         if (player.isSpectator() || !player.isAlive()) {
             return;
         }
         NaviEntity navi = findActiveNavi(player);
         if (navi == null) {
-            // If player carries a Fairy Charm, summon Navi right away on pressing N!
+
             if (hasFairyCharm(player)) {
                 navi = summonNavi(player, true);
                 if (navi != null) {
@@ -540,7 +510,6 @@ public final class NaviManager {
         }
         LAST_INSPECT_TICK.put(player.getUUID(), now);
 
-        // 1. Check for looked-at Entity within 28 blocks (forgiving gaze cone!)
         Entity gazed = findLookedAtEntity(player, INSPECT_RANGE);
         if (gazed != null) {
             InspectTip tip = tipForEntity(gazed);
@@ -550,7 +519,6 @@ public final class NaviManager {
             return;
         }
 
-        // 2. Check for looked-at Hyrule Block within 14 blocks
         Vec3 eye = player.getEyePosition();
         Vec3 end = eye.add(player.getLookAngle().scale(14.0D));
         BlockHitResult blockHit = player.serverLevel()
@@ -565,7 +533,6 @@ public final class NaviManager {
             }
         }
 
-        // 3. Open-sky / general contextual status check!
         InspectTip ambient = pickContextualStatusTip(player, navi);
         speak(player, navi, ambient.langKey, ambient.mood, 96, true);
     }
@@ -578,6 +545,9 @@ public final class NaviManager {
     private static InspectTip tipForEntity(Entity entity) {
         if (entity instanceof MasterKohga) {
             return new InspectTip("message.hyrule_terrors.navi_tip_kohga", NaviEntity.MOOD_BOSS);
+        }
+        if (entity instanceof MaliceGuardian) {
+            return new InspectTip("message.hyrule_terrors.navi_tip_malice_guardian", NaviEntity.MOOD_BOSS);
         }
         if (entity instanceof GuardianStalker) {
             return new InspectTip("message.hyrule_terrors.navi_tip_guardian", NaviEntity.MOOD_BOSS);
@@ -726,7 +696,7 @@ public final class NaviManager {
                 continue;
             }
             double dot = look.dot(to.scale(1.0D / dist));
-            // Forgiving cone (~18 deg) OR direct ray intersection with expanded hitbox
+
             boolean hitBox = cand.getBoundingBox().inflate(0.55D).clip(eye, end).isPresent();
             if (!hitBox && dot < 0.945D) {
                 continue;

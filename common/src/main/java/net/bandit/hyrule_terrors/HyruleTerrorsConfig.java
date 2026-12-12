@@ -9,7 +9,6 @@ import java.util.List;
 @Config(name = HyruleTerrorsMod.MOD_ID)
 public class HyruleTerrorsConfig implements ConfigData {
 
-    // Bokoblin
     @ConfigEntry.Category("bokoblin")
     @ConfigEntry.Gui.NoTooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
@@ -29,7 +28,6 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.Gui.NoTooltip
     public double BokoblinMovementSpeed = 0.3;
 
-    // Chuchu
     @ConfigEntry.Category("chuchu")
     @ConfigEntry.Gui.NoTooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
@@ -45,7 +43,6 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(max = 100)
     public int chuchuSpawnWeight = 5;
 
-    // Chuchured
     @ConfigEntry.Category("red_chuchu")
     @ConfigEntry.Gui.NoTooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
@@ -61,7 +58,6 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(max = 100)
     public int chuchuRedSpawnWeight = 3;
 
-    // White (Ice) Chuchu
     @ConfigEntry.Category("white_chuchu")
     @ConfigEntry.Gui.NoTooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
@@ -77,7 +73,6 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(max = 100)
     public int chuchuWhiteSpawnWeight = 4;
 
-    // Yellow Chuchu
     @ConfigEntry.Category("yellow_chuchu")
     @ConfigEntry.Gui.NoTooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
@@ -93,7 +88,6 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(max = 100)
     public int chuchuYellowSpawnWeight = 3;
 
-    // Keese
     @ConfigEntry.Category("keese")
     @ConfigEntry.Gui.NoTooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
@@ -114,7 +108,6 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(max = 100)
     public int elementalKeeseSpawnWeight = 3;
 
-    // Lizalfos
     @ConfigEntry.Category("lizalfos")
     @ConfigEntry.Gui.NoTooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
@@ -134,7 +127,6 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.Gui.NoTooltip
     public double lizalfosMovementSpeed = 0.3;
 
-    // Stalmoblin
     @ConfigEntry.Category("stalmoblin")
     @ConfigEntry.Gui.NoTooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 100)
@@ -158,7 +150,6 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.Gui.NoTooltip
     public boolean stalmoblinBurnsInDaylight = true;
 
-    // Hinox (Overworld Boss)
     @ConfigEntry.Category("hinox")
     @ConfigEntry.Gui.NoTooltip
     @ConfigEntry.BoundedDiscrete(min = 20, max = 1000)
@@ -218,7 +209,6 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(max = 100)
     public int hinoxSpawnWeight = 0;
 
-    // Guardian Stalker
     @ConfigEntry.Category("guardian")
     @ConfigEntry.Gui.NoTooltip
     @ConfigEntry.BoundedDiscrete(min = 40, max = 1000)
@@ -282,7 +272,64 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(max = 100)
     public int guardianSpawnWeight = 0;
 
-    // Master Kohga (Yiga Hideout Boss)
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.NoTooltip
+    @ConfigEntry.BoundedDiscrete(min = 40, max = 1000)
+    public int maliceGuardianHealth = 440;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.NoTooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 30)
+    public int maliceGuardianArmor = 16;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.NoTooltip
+    public double maliceGuardianMovementSpeed = 0.36;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    public float maliceGuardianLegHealth = 44.0f;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    public float maliceGuardianLaserDamage = 32.0f;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    public float maliceGuardianLaserSpeed = 2.85f;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 10, max = 200)
+    public int maliceGuardianLockOnTicks = 20;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 10, max = 200)
+    public int maliceGuardianLaserCooldownTicks = 20;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    public boolean maliceGuardianLaserIgnites = true;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 500)
+    public int maliceGuardianXpReward = 180;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    public boolean maliceGuardianShowBossBar = true;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    public boolean maliceGuardianSpawnsDormant = true;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(max = 100)
+    public int maliceGuardianSpawnWeight = 0;
+
     @ConfigEntry.Category("master_kohga")
     @ConfigEntry.Gui.NoTooltip
     @ConfigEntry.BoundedDiscrete(min = 40, max = 1000)
@@ -324,7 +371,6 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(max = 100)
     public int kohgaSpawnWeight = 0;
 
-    // Master Sword
     @ConfigEntry.Category("master_sword")
     @ConfigEntry.Gui.Tooltip
     public boolean masterSwordEnable = true;
@@ -358,7 +404,7 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.Category("master_sword")
     @ConfigEntry.Gui.Tooltip
     @ConfigEntry.BoundedDiscrete(min = 1, max = 60)
-    public int masterSwordCheckIntervalTicks = 10; // every 0.5s
+    public int masterSwordCheckIntervalTicks = 10;
 
     @ConfigEntry.Category("master_sword")
     @ConfigEntry.Gui.Tooltip
@@ -385,7 +431,6 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 5, max = 200)
     public int masterSwordBeamCooldownTicks = 20;
 
-    // Blood Moon
     @ConfigEntry.Category("blood_moon")
     @ConfigEntry.Gui.Tooltip
     public boolean bloodMoonEnable = true;
@@ -432,7 +477,6 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public boolean bloodMoonShowAnnouncement = true;
 
-    // Great Fairy Fountain
     @ConfigEntry.Category("great_fairy")
     @ConfigEntry.Gui.Tooltip
     public boolean greatFairyPlayMusic = true;
@@ -458,7 +502,6 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public double greatFairyToughnessBonusPerStar = 0.5D;
 
-    // Catchable Fairies
     @ConfigEntry.Category("fairy")
     @ConfigEntry.Gui.Tooltip
     public boolean fairySpawningAtFountains = true;
@@ -490,12 +533,10 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 20)
     public int fairyNaturalSpawnWeight = 2;
 
-    // Cooking Pot
     @ConfigEntry.Category("cooking")
     @ConfigEntry.Gui.Tooltip
     public boolean cookingBloodMoonCritical = true;
 
-    // Koroks & Hestu
     @ConfigEntry.Category("korok")
     @ConfigEntry.Gui.Tooltip
     public boolean korokCompanionCropBoost = true;
@@ -513,7 +554,6 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(min = 0, max = 20)
     public int hestuNaturalSpawnWeight = 1;
 
-    // Navi Companion
     @ConfigEntry.Category("navi")
     @ConfigEntry.Gui.Tooltip
     public boolean naviStartWithPlayer = false;
@@ -536,7 +576,6 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public boolean naviKorokRadar = true;
 
-    // Ocarina of Time
     @ConfigEntry.Category("ocarina")
     @ConfigEntry.Gui.Tooltip
     public boolean ocarinaEnable = true;
@@ -565,7 +604,6 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.Gui.Tooltip
     public boolean ocarinaSoaringCrossDimension = true;
 
-    // Loot
     @ConfigEntry.Category("loot")
     @ConfigEntry.Gui.Tooltip
     public boolean addLegendaryChestLoot = true;

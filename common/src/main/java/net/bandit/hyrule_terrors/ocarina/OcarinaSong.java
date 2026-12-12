@@ -7,10 +7,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 import java.util.function.Supplier;
 
-/**
- * The 4 authentic playable Ocarina melodies, each matching its exact canonical 6-note Ocarina of Time / Majora's Mask
- * note sequence.
- */
 public enum OcarinaSong {
 
     ZELDAS_LULLABY(
@@ -88,7 +84,6 @@ public enum OcarinaSong {
         return this == SUNS_SONG || this == SONG_OF_STORMS;
     }
 
-    /** Returns the song whose 6-note pattern matches the suffix of {@code played}, or {@code null}. */
     @Nullable
     public static OcarinaSong matchSuffix(List<OcarinaNote> played) {
         int size = played.size();
@@ -111,9 +106,6 @@ public enum OcarinaSong {
         return null;
     }
 
-    /**
-     * Returns the longest suffix of {@code played} that matches a prefix of this song (for live Songbook highlight!).
-     */
     public int matchingPrefixLength(List<OcarinaNote> played) {
         int maxCheck = Math.min(played.size(), this.notes.length);
         for (int len = maxCheck; len >= 1; len--) {

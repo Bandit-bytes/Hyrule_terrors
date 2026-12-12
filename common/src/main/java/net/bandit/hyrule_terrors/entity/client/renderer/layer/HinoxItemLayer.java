@@ -10,10 +10,6 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.UUID;
 
-/**
- * Renders the Hinox's grabbed tree log / boulder on RightItem during its throw windup, and visibly hangs its stealable
- * Hyrule Terrors weapons on the 3 necklace locator bones!
- */
 public class HinoxItemLayer extends AzBlockAndItemLayer<UUID, Hinox> {
 
     private static final String BONE_RIGHT_HAND = "RightItem";
@@ -63,12 +59,12 @@ public class HinoxItemLayer extends AzBlockAndItemLayer<UUID, Hinox> {
     ) {
         String name = bone.getName();
         if (BONE_RIGHT_HAND.equals(name)) {
-            // Scale up the grabbed boulder / oak log so it fits a giant's fist!
+
             context.poseStack().scale(1.9F, 1.9F, 1.9F);
             context.poseStack().mulPose(Axis.XP.rotationDegrees(270));
             context.poseStack().translate(0.0D, 0.0D, -0.05D);
         } else {
-            // Hang weapons vertically downward from the braided chest rope like BotW!
+
             context.poseStack().translate(0.0D, -0.25D, -0.06D);
             context.poseStack().mulPose(Axis.ZP.rotationDegrees(135));
             context.poseStack().scale(0.85F, 0.85F, 0.85F);

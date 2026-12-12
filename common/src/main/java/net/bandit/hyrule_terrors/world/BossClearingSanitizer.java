@@ -10,26 +10,10 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * One-time vegetation &amp; canopy sanitizer for structure-spawned Hinox Clearings and Ancient Guardian Ruins. Removes
- * encroaching natural trees, overhanging canopies, vines, and huge mushrooms around the boss spawn without dropping
- * messy items or disturbing intentional structure blocks (such as Hinox Clearing fallen logs, rim stumps, and ruin
- * stonework).
- */
 public final class BossClearingSanitizer {
 
     private BossClearingSanitizer() {}
 
-    /**
-     * Sweeps a cylindrical dome around {@code center} and removes natural foliage/trunks obstructing the boss arena.
-     *
-     * @param level              server level
-     * @param center             boss feet position (floor level + 1)
-     * @param clearRadius        inner clearing radius where trunks and foliage are removed
-     * @param canopyRadius       wider upper-canopy radius (dy &gt;= 2) for overhanging branches and leaves
-     * @param height             vertical sweep height above {@code center.getY()}
-     * @param preserveFallenLogs if true, preserves Hinox Clearing's decorative rim horizontal logs and 1-2 block stumps
-     */
     public static void sanitize(
         ServerLevel level,
         BlockPos center,
@@ -55,7 +39,6 @@ public final class BossClearingSanitizer {
                 int wx = center.getX() + dx;
                 int wz = center.getZ() + dz;
 
-                // Evaluate once per column whether a standing tree trunk occupies this column
                 boolean upperTreeInColumn = false;
                 if (preserveFallenLogs && inCore && distSq >= 24) {
                     upperTreeInColumn = hasUpperTrunkInColumn(level, wx, baseY, wz, maxY);
@@ -96,12 +79,10 @@ public final class BossClearingSanitizer {
         boolean preserveFallenLogs,
         boolean upperTreeInColumn
     ) {
-        // Natural (non-persistent) tree leaves
         if (state.is(BlockTags.LEAVES)) {
             return !state.hasProperty(LeavesBlock.PERSISTENT) || !state.getValue(LeavesBlock.PERSISTENT);
         }
 
-        // Natural vines, saplings, bee nests, cocoa, bamboo, mangrove roots, huge mushrooms
         if (
             state.is(BlockTags.SAPLINGS)
                 || state.is(Blocks.VINE)
@@ -118,7 +99,6 @@ public final class BossClearingSanitizer {
             return true;
         }
 
-        // Tall obstructing flora inside the inner clearing
         if (
             inCore && (state.is(Blocks.CACTUS) || state.is(Blocks.SUGAR_CANE) || state.is(Blocks.BIG_DRIPLEAF)
                 || state.is(Blocks.BIG_DRIPLEAF_STEM))
@@ -126,26 +106,24 @@ public final class BossClearingSanitizer {
             return true;
         }
 
-        // Floating snow layers that were resting on removed canopy leaves (keep ground snow at dy == 0)
         if (dy >= 1 && state.is(Blocks.SNOW)) {
             return true;
         }
 
-        // Standing tree trunks & overhanging branches
         if (state.is(BlockTags.LOGS)) {
             if (!inCore) {
-                // Outside core clearing, only trim upper overhanging branches/trunks at dy >= 3
+
                 return dy >= 3;
             }
             if (!preserveFallenLogs) {
                 return true;
             }
             boolean vertical = isVerticalPillar(state);
-            // Preserve Hinox Clearing's decorative horizontal fallen logs along the outer rim
+
             if (dy == 0 && !vertical && distSq >= 20) {
                 return false;
             }
-            // Preserve Hinox Clearing's 1-2 block decorative rim stumps (no trunk at dy>=2 above them)
+
             if (dy <= 1 && vertical && distSq >= 24 && !upperTreeInColumn) {
                 return false;
             }

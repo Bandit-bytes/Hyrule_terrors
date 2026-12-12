@@ -10,7 +10,6 @@ import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-/** Monster part dropped by the Hinox (Toenail, Tooth, Guts) with Shift-to-inspect lore & usage tooltips. */
 public class HinoxPartItem extends Item {
 
     private final String translationKey;

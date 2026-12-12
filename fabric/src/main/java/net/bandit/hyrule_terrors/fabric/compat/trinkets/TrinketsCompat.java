@@ -13,10 +13,6 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
-/**
- * Optional Fabric Trinkets integration for the Fairy Charm. Loaded strictly when {@code trinkets} is present at
- * runtime.
- */
 public final class TrinketsCompat {
 
     private TrinketsCompat() {}
@@ -48,7 +44,6 @@ public final class TrinketsCompat {
 
                 @Override
                 public boolean canEquipFromUse(ItemStack stack, LivingEntity entity) {
-                    // Keep right-clicking the charm in hand as a smooth summon/dismiss toggle.
                     return false;
                 }
 

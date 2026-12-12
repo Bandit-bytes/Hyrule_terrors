@@ -21,7 +21,6 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/** White Chuchu Jelly: right-click to release a burst of frost that freezes nearby monsters. */
 public class ChuchuJellyWhite extends Item {
 
     private static final double RADIUS = 5.0D;

@@ -17,10 +17,6 @@ import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 
-/**
- * Fire, Ice and Electric Keese. They share the Keese model and AI, but every hit applies their element, and they burst
- * when killed, just like in Breath of the Wild.
- */
 public class ElementalKeese extends Keese {
 
     public enum Element {
@@ -90,7 +86,7 @@ public class ElementalKeese extends Keese {
                 0.0D
             );
         }
-        // Ice Keese melt in the Nether, Fire Keese are snuffed out by water.
+
         if (!level().isClientSide && tickCount % 20 == 0) {
             if (element == Element.FIRE && isInWaterRainOrBubble()) {
                 hurt(damageSources().drown(), 2.0F);
@@ -124,7 +120,7 @@ public class ElementalKeese extends Keese {
     @Override
     public void die(DamageSource source) {
         super.die(source);
-        // Elemental burst on death.
+
         if (level() instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(element.particle, getX(), getY() + 0.3D, getZ(), 30, 0.6D, 0.6D, 0.6D, 0.05D);
             serverLevel.playSound(

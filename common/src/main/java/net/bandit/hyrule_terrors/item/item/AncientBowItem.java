@@ -21,11 +21,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/**
- * Breath of the Wild Ancient Bow — high-precision Sheikah compound recurve bow with an electric-blue hard-light
- * bowstring. Fires arrows with flatter, faster long-range velocity, pinpoint accuracy, and amplified ancient damage
- * while remaining fully compatible with vanilla Bow enchantments and Ancient Arrows.
- */
 public class AncientBowItem extends BowItem {
 
     private static final float VELOCITY_MULTIPLIER = 1.32F;
@@ -61,7 +56,6 @@ public class AncientBowItem extends BowItem {
         float angle,
         @Nullable LivingEntity target
     ) {
-        // Laser-flat BotW Ancient Bow precision sniper launch!
         super.shootProjectile(
             shooter,
             projectile,

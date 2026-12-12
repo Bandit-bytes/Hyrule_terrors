@@ -34,14 +34,12 @@ public class BoulderBreaker extends SwordItem {
             level.playSound(null, attacker.blockPosition(), SoundEvents.STONE_BREAK, SoundSource.PLAYERS, 1.0F, 0.75F);
         }
 
-        // Armor-crusher: extra damage against armored foes.
         if (target.getArmorCoverPercentage() > 0.25f && attacker instanceof Player player) {
             CombatHelper.dealBonusDamage(target, level.damageSources().playerAttack(player), 3.0F);
         }
 
         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1, false, false));
 
-        // hurtEnemy only runs on the server, so particles have to be sent from here.
         if (level instanceof ServerLevel serverLevel) {
             BlockState stateBelow = level.getBlockState(target.blockPosition().below());
             if (!stateBelow.isAir()) {
@@ -72,7 +70,6 @@ public class BoulderBreaker extends SwordItem {
 
     @Override
     public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
-        // Without this, stone broke quickly but dropped nothing.
         if (state.is(BlockTags.MINEABLE_WITH_PICKAXE)) {
             return !state.is(getTier().getIncorrectBlocksForDrops());
         }

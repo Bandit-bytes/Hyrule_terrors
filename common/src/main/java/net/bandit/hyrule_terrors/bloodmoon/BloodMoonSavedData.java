@@ -11,10 +11,6 @@ import net.minecraft.world.level.saveddata.SavedData;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Per-Overworld persistent state for Blood Moon nights and cleared Hinox Clearing glades awaiting Blood Moon
- * resurrection.
- */
 public class BloodMoonSavedData extends SavedData {
 
     private static final String DATA_NAME = "hyrule_terrors_blood_moon";

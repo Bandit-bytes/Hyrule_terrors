@@ -38,10 +38,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/**
- * Hestu's Gift — gleaming golden swirled trophy resting on a veined emerald Korok leaf platter! Placeable as a proud
- * golden centerpiece; right-click to admire its shimmer and maraca chime.
- */
 public class HestusGiftBlock extends BaseEntityBlock {
 
     public static final MapCodec<HestusGiftBlock> CODEC = simpleCodec(HestusGiftBlock::new);

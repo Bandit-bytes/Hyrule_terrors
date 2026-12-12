@@ -42,10 +42,6 @@ public class HylianShieldItem extends ShieldItem {
 
     private static final int BURST_SLOW_AMPLIFIER = 2;
 
-    /**
-     * Per-player storm cooldown, tracked as the game time when the shield can next call lightning. Kept off the
-     * ItemStack on purpose: rewriting stack data every tick resyncs the item constantly and makes it bob in hand.
-     */
     private static final Map<UUID, Long> NEXT_STORM_TIME = new HashMap<>();
 
     public HylianShieldItem(Properties props) {
@@ -97,8 +93,7 @@ public class HylianShieldItem extends ShieldItem {
         var bolt = EntityType.LIGHTNING_BOLT.create(level);
         if (bolt != null) {
             bolt.moveTo(player.getX(), player.getY(), player.getZ());
-            // Mark the bolt as caused by the player so it doesn't count as a natural strike, and the shield
-            // bearer is protected below.
+
             if (player instanceof ServerPlayer serverPlayer) {
                 bolt.setCause(serverPlayer);
             }
@@ -124,7 +119,6 @@ public class HylianShieldItem extends ShieldItem {
         }
     }
 
-    /** The bearer of a raised Hylian Shield is not harmed by the lightning it calls down. */
     public static boolean shouldNegateLightning(LivingEntity entity) {
         return entity.isUsingItem() && entity.getUseItem().getItem() instanceof HylianShieldItem;
     }

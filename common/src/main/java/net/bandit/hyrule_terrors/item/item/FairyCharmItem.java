@@ -16,10 +16,6 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/**
- * Fairy Charm — golden pendant cradling a luminous cyan-blue fairy core. Right-click to summon or tuck away Navi, your
- * floating blue Fairy companion!
- */
 public class FairyCharmItem extends Item {
 
     public FairyCharmItem(Properties properties) {

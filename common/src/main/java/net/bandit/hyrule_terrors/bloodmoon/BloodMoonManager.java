@@ -16,6 +16,7 @@ import net.bandit.hyrule_terrors.entity.mobs.AbstractFlyTerrorMob;
 import net.bandit.hyrule_terrors.entity.mobs.AbstractTerrorMob;
 import net.bandit.hyrule_terrors.entity.mobs.GuardianStalker;
 import net.bandit.hyrule_terrors.entity.mobs.Hinox;
+import net.bandit.hyrule_terrors.entity.mobs.MaliceGuardian;
 import net.bandit.hyrule_terrors.entity.mobs.MasterKohga;
 import net.bandit.hyrule_terrors.navi.NaviManager;
 import net.bandit.hyrule_terrors.registry.EntityRegistry;
@@ -50,16 +51,6 @@ import net.minecraft.world.phys.AABB;
 import java.util.Iterator;
 import java.util.List;
 
-/**
- * Server-side Breath of the Wild Blood Moon manager.
- * <ul>
- * <li>Rises automatically on configurable night intervals (default every 8 nights) at dusk and fades at dawn.</li>
- * <li>Syncs active state to clients for crimson moon/sky/fog visuals and floating crimson embers.</li>
- * <li>Spawns extra Hyrule ambush packs, showers bonus Rupees/parts on Hyrule mob kills, and resurrects defeated
- * persistent Hinoxes back asleep in their forest clearings.</li>
- * <li>Exposes {@code /hyruleterrors bloodmoon start|stop|status} for admins and testing.</li>
- * </ul>
- */
 public final class BloodMoonManager {
 
     private static final long DUSK_START = 12600L;
@@ -71,7 +62,6 @@ public final class BloodMoonManager {
     private BloodMoonManager() {}
 
     public static void init() {
-        // Networking: register S2C receiver on client, payload type only on dedicated server
         if (Platform.getEnvironment() == Env.SERVER) {
             NetworkManager.registerS2CPayloadType(BloodMoonSyncPacket.TYPE, BloodMoonSyncPacket.STREAM_CODEC);
         }
@@ -131,7 +121,6 @@ public final class BloodMoonManager {
         long timeOfDay = dayTime % 24000L;
         boolean isNightWindow = timeOfDay >= DUSK_START && timeOfDay < DAWN_END;
 
-        // Check dusk trigger once per night
         if (isNightWindow && !data.isActive() && day > data.getLastCheckedDay()) {
             int interval = cfg != null ? Math.max(1, cfg.bloodMoonIntervalDays) : 8;
             long daysSinceLast = data.getLastBloodMoonDay() < 0 ? day : (day - data.getLastBloodMoonDay());
@@ -146,17 +135,14 @@ public final class BloodMoonManager {
             }
         }
 
-        // End cleanly at dawn
         if (data.isActive() && !isNightWindow) {
             endBloodMoon(level, data, true);
         }
 
-        // Periodic Blood Moon ambush packs while active
         if (data.isActive() && gameTime % 240L == 0L) {
             spawnAmbushPacks(level);
         }
 
-        // Periodically resurrect any pending cleared Hinox glades, Guardian ruins & Yiga arenas once their chunks load!
         if (gameTime % 60L == 0L) {
             if (cfg == null || cfg.bloodMoonRespawnHinox) {
                 processPendingHinoxRespawns(level, data);
@@ -177,7 +163,6 @@ public final class BloodMoonManager {
         HyruleTerrorsConfig cfg = HyruleTerrorsMod.config;
         BloodMoonSavedData data = BloodMoonSavedData.get(level);
 
-        // If forced during daytime, shift to nightfall so the crimson moon rises immediately!
         if (forcedByCommand) {
             long dayTime = level.getDayTime();
             long timeOfDay = dayTime % 24000L;
@@ -268,7 +253,7 @@ public final class BloodMoonManager {
             if (player.isSpectator() || player.isCreative()) {
                 continue;
             }
-            // Only ambush players near the surface (not deep underground)
+
             if (!level.canSeeSky(player.blockPosition().above(2))) {
                 continue;
             }
@@ -282,7 +267,6 @@ public final class BloodMoonManager {
                 continue;
             }
 
-            // Spawn 1 small Hyrule monster pack per player cycle (size scaled by config)
             int count = Math.min(packBudget + 1, 4);
             double angle = rng.nextDouble() * Math.PI * 2.0D;
             double dist = 22.0D + rng.nextDouble() * 14.0D;
@@ -355,7 +339,7 @@ public final class BloodMoonManager {
             if (!entry.pendingRespawn || !level.isLoaded(entry.pos)) {
                 continue;
             }
-            // Don't double-spawn if a Hinox is already nearby
+
             List<Hinox> existing = level.getEntitiesOfClass(
                 Hinox.class,
                 new AABB(entry.pos).inflate(26.0D),
@@ -507,12 +491,15 @@ public final class BloodMoonManager {
             return EventResult.pass();
         }
 
-        // Track cleared Hinox Clearing & Guardian Ruin homes so future Blood Moons resurrect them!
         if (entity instanceof Hinox hinox && hinox.isPersistenceRequired()) {
             BlockPos home = hinox.getHomeGlade() != null ? hinox.getHomeGlade() : hinox.blockPosition();
             BloodMoonSavedData.get(level).recordClearedHinoxGlade(home);
         }
-        if (entity instanceof GuardianStalker guardian && guardian.isPersistenceRequired()) {
+        if (
+            entity instanceof GuardianStalker guardian
+                && !(entity instanceof MaliceGuardian)
+                && guardian.isPersistenceRequired()
+        ) {
             BlockPos home = guardian.getHomeRuin() != null ? guardian.getHomeRuin() : guardian.blockPosition();
             BloodMoonSavedData.get(level).recordClearedGuardianRuin(home);
         }
@@ -521,7 +508,6 @@ public final class BloodMoonManager {
             BloodMoonSavedData.get(level).recordClearedYigaArena(home);
         }
 
-        // Blood Moon bonus drops on Hyrule monster kills by players!
         if (
             isBloodMoonActive(level)
                 && source.getEntity() instanceof Player

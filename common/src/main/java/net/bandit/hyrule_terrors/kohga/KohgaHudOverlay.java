@@ -18,19 +18,8 @@ import net.minecraft.util.Mth;
 
 import java.util.List;
 
-/**
- * Client-side Breath of the Wild / Tears of the Kingdom HUD presentation for Master Kohga:
- * <ul>
- * <li><b>Boss Intro Title Card:</b> Large warm-ivory stylized title ("MASTER KOHGA"), animated center-expanding ivory
- * divider rule, subtle cinematic shadow band, and crisp italic subtitle ("Leader of the Yiga Clan").</li>
- * <li><b>BotW Dialogue Box:</b> Sleek lower-screen beveled translucent dark panel above the hotbar with a floating
- * speaker nameplate pill, miniature pixel Yiga Eye emblem, typewriter text reveal with soft blips, and animated
- * bouncing continue pip — completely replacing chat spam!</li>
- * </ul>
- */
 public final class KohgaHudOverlay {
 
-    // Active Title Card state
     private static Component titleText = Component.empty();
 
     private static Component subtitleText = Component.empty();
@@ -41,7 +30,6 @@ public final class KohgaHudOverlay {
 
     private static int titleAccent = 0xD92B34;
 
-    // Active Dialogue Box state
     private static String dialogueFullText = "";
 
     private static Component dialogueSpeaker = Component.empty();
@@ -106,7 +94,7 @@ public final class KohgaHudOverlay {
             dialogueIsNavi = false;
             lastTypedChars = 0;
         } else if (packet.kind() == KohgaHudPacket.KIND_NAVI_DIALOGUE) {
-            // Never cut off an active boss dialogue line with ambient fairy chatter!
+
             if (dialogueDuration > 0 && !dialogueIsNavi) {
                 return;
             }
@@ -136,7 +124,7 @@ public final class KohgaHudOverlay {
         }
         if (dialogueDuration > 0) {
             dialogueElapsed++;
-            // Soft BotW typewriter dialogue blip every few revealed characters
+
             int revealed = Math.min(dialogueFullText.length(), (int) (dialogueElapsed * 2.2F));
             if (revealed > lastTypedChars && revealed <= dialogueFullText.length()) {
                 if (revealed - lastTypedChars >= 2 && (dialogueElapsed % 2 == 0)) {
@@ -183,8 +171,6 @@ public final class KohgaHudOverlay {
         RenderSystem.disableBlend();
     }
 
-    // ------------------------------------------------------------------ 1. BotW / TotK Boss Intro Title Card
-
     private static void renderTitleCard(GuiGraphics g, Font font, float pt) {
         float t = titleElapsed + pt;
         float fadeIn = Mth.clamp(t / 10.0F, 0.0F, 1.0F);
@@ -199,7 +185,6 @@ public final class KohgaHudOverlay {
         int cx = sw / 2;
         int cy = (int) (sh * 0.28F);
 
-        // Smooth ease-out expansion for the crisp BotW ivory divider line!
         float lineProgress = 1.0F - (float) Math.pow(1.0F - Mth.clamp(t / 16.0F, 0.0F, 1.0F), 3.0D);
         float titleScale = 2.45F;
         int scaledTitleW = (int) (font.width(titleText) * titleScale);
@@ -207,7 +192,6 @@ public final class KohgaHudOverlay {
         int targetHalfLine = Math.max(Math.max(scaledTitleW, subW) / 2 + 28, 118);
         int halfLine = Math.max(4, (int) (targetHalfLine * lineProgress));
 
-        // Subtle cinematic smoky vignette backdrop band (top & bottom fade cleanly to 0 alpha!)
         int bandHalfW = targetHalfLine + 44;
         int bgMidAlpha = (int) (alpha * 112.0F);
         int bgMidCol = (bgMidAlpha << 24) | 0x0E0B0D;
@@ -215,7 +199,6 @@ public final class KohgaHudOverlay {
         g.fill(cx - bandHalfW, cy - 6, cx + bandHalfW, cy + 16, bgMidCol);
         g.fillGradient(cx - bandHalfW, cy + 16, cx + bandHalfW, cy + 36, bgMidCol, 0x000E0B0D);
 
-        // Large warm cream-ivory title ("MASTER KOHGA") with soft depth shadow
         int ivoryCol = withAlpha(0xFFF7EED6, alpha);
         int shadowCol = withAlpha(0xFF1A100E, alpha * 0.78F);
         float slideY = (1.0F - lineProgress) * 4.0F;
@@ -228,7 +211,6 @@ public final class KohgaHudOverlay {
         g.drawString(font, titleText, -rawTitleW / 2, 0, ivoryCol, false);
         g.pose().popPose();
 
-        // Crisp center-expanding BotW ivory horizontal rule + subtle crimson-gold center diamond pip
         int lineY = cy + 2;
         int ruleCol = withAlpha(0xFFF2EDE0, alpha * 0.92F);
         int ruleShadow = withAlpha(0xFF120C0C, alpha * 0.55F);
@@ -240,15 +222,12 @@ public final class KohgaHudOverlay {
             g.fill(cx + halfLine, lineY, cx + halfLine + 2, lineY + 1, tipCol);
         }
 
-        // Crisp italic subtitle ("Leader of the Yiga Clan") gently gliding into place beneath the line
         float subAlpha = Mth.clamp((t - 4.0F) / 10.0F, 0.0F, 1.0F) * fadeOut;
         if (subAlpha > 0.02F) {
             int subCol = withAlpha(0xFFF3EFE6, subAlpha);
             g.drawString(font, subtitleText, cx - subW / 2, lineY + 7 + (int) slideY, subCol, true);
         }
     }
-
-    // ------------------------------------------------------------------ 2. BotW / TotK Lower-Screen Dialogue Box
 
     private static void renderDialogueBox(GuiGraphics g, Font font, float pt) {
         float t = dialogueElapsed + pt;
@@ -277,7 +256,6 @@ public final class KohgaHudOverlay {
         int x1 = x0 + boxW;
         int y1 = y0 + boxH;
 
-        // Soft beveled BotW dark charcoal translucent dialogue card (rounded pixel corners!)
         int fillCol = withAlpha(0xFF131116, alpha * 0.78F);
         int borderCol = withAlpha(0xFF3E383A, alpha * 0.85F);
         int accentCol = withAlpha(0xFF000000 | dialogueAccent, alpha * 0.92F);
@@ -285,13 +263,12 @@ public final class KohgaHudOverlay {
         g.fill(x0 + 2, y0, x1 - 2, y1, fillCol);
         g.fill(x0, y0 + 2, x0 + 2, y1 - 2, fillCol);
         g.fill(x1 - 2, y0 + 2, x1, y1 - 2, fillCol);
-        // Thin clean perimeter trim + subtle colored top highlight
+
         g.fill(x0 + 2, y0, x1 - 2, y0 + 1, accentCol);
         g.fill(x0 + 2, y1 - 1, x1 - 2, y1, borderCol);
         g.fill(x0, y0 + 2, x0 + 1, y1 - 2, borderCol);
         g.fill(x1 - 1, y0 + 2, x1, y1 - 2, borderCol);
 
-        // Floating BotW Speaker Nameplate Pill tucked on the top-left corner!
         int speakerW = font.width(dialogueSpeaker);
         int pillX0 = x0 + 10;
         int pillY0 = y0 - 11;
@@ -303,7 +280,6 @@ public final class KohgaHudOverlay {
         g.fill(pillX0 + 1, pillY0, pillX0 + pillW - 1, pillY0 + 1, accentCol);
         g.fill(pillX0 + 1, pillY0 + pillH - 1, pillX0 + pillW - 1, pillY0 + pillH, borderCol);
 
-        // Speaker emblem inside the floating nameplate pill (glowing Fairy wings for Navi, Yiga Eye for Kohga!)
         if (dialogueIsNavi) {
             drawMiniFairyEmblem(g, pillX0 + 5, pillY0 + 3, alpha, dialogueAccent);
         } else {
@@ -313,14 +289,12 @@ public final class KohgaHudOverlay {
         int speakerCol = withAlpha(dialogueIsNavi ? 0xFFB8F2FF : 0xFFF6E7C8, alpha);
         g.drawString(font, dialogueSpeaker, pillX0 + 17, pillY0 + 3, speakerCol, true);
 
-        // Typewriter dialogue lines cleanly wrapped inside the panel
         int textCol = withAlpha(0xFFF5F3EE, alpha);
         int ty = y0 + padY + 1;
         for (int i = 0; i < Math.min(3, lines.size()); i++) {
             g.drawString(font, lines.get(i), x0 + padX, ty + i * 11, textCol, true);
         }
 
-        // Bouncing prompt triangle in the bottom-right corner once typing finishes!
         if (revealLen >= dialogueFullText.length()) {
             int bob = (int) Math.round(Math.sin(t * 0.35F) * 1.4F);
             int px = x1 - 11;
@@ -336,27 +310,27 @@ public final class KohgaHudOverlay {
         int wing = withAlpha(0xFFD8F7FF, alpha * 0.92F);
         int orb = withAlpha(0xFF000000 | accentRgb, alpha);
         int core = withAlpha(0xFFFFFFFF, alpha);
-        // 8x8 luminous miniature winged fairy icon
-        g.fill(x, y + 1, x + 2, y + 4, wing); // Left upper wing
-        g.fill(x + 6, y + 1, x + 8, y + 4, wing); // Right upper wing
-        g.fill(x + 1, y + 5, x + 2, y + 7, wing); // Left lower wing
-        g.fill(x + 6, y + 5, x + 7, y + 7, wing); // Right lower wing
-        g.fill(x + 2, y + 2, x + 6, y + 6, orb); // Glowing fairy orb tinted by mood
-        g.fill(x + 3, y + 3, x + 5, y + 5, core); // Bright white core
+
+        g.fill(x, y + 1, x + 2, y + 4, wing);
+        g.fill(x + 6, y + 1, x + 8, y + 4, wing);
+        g.fill(x + 1, y + 5, x + 2, y + 7, wing);
+        g.fill(x + 6, y + 5, x + 7, y + 7, wing);
+        g.fill(x + 2, y + 2, x + 6, y + 6, orb);
+        g.fill(x + 3, y + 3, x + 5, y + 5, core);
     }
 
     private static void drawMiniYigaEmblem(GuiGraphics g, int x, int y, float alpha) {
         int red = withAlpha(0xFFD9262E, alpha);
         int ivory = withAlpha(0xFFF7EED6, alpha);
         int gold = withAlpha(0xFFFFC83C, alpha);
-        // 8x8 tiny iconic Inverted Yiga Eye sigil
-        g.fill(x + 3, y, x + 5, y + 2, gold); // Top teardrop stem
-        g.fill(x + 1, y + 2, x + 7, y + 5, ivory); // Almond eye sclera
-        g.fill(x + 2, y + 3, x + 6, y + 4, red); // Crimson eye iris
-        g.fill(x + 3, y + 3, x + 5, y + 4, gold); // Glowing pupil dot
-        g.fill(x + 1, y + 6, x + 2, y + 7, red); // Left eyelash
-        g.fill(x + 3, y + 6, x + 5, y + 8, red); // Center eyelash
-        g.fill(x + 6, y + 6, x + 7, y + 7, red); // Right eyelash
+
+        g.fill(x + 3, y, x + 5, y + 2, gold);
+        g.fill(x + 1, y + 2, x + 7, y + 5, ivory);
+        g.fill(x + 2, y + 3, x + 6, y + 4, red);
+        g.fill(x + 3, y + 3, x + 5, y + 4, gold);
+        g.fill(x + 1, y + 6, x + 2, y + 7, red);
+        g.fill(x + 3, y + 6, x + 5, y + 8, red);
+        g.fill(x + 6, y + 6, x + 7, y + 7, red);
     }
 
     private static int withAlpha(int argb, float alpha) {

@@ -148,10 +148,6 @@ public class MasterSword extends SwordItem {
         return super.hurtEnemy(stack, target, attacker);
     }
 
-    /**
-     * Sword beam: like in Breath of the Wild, the Master Sword fires a beam of light when its wielder is at full
-     * health.
-     */
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
@@ -196,11 +192,6 @@ public class MasterSword extends SwordItem {
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
-    /**
-     * Called every player tick (see HyruleTerrorsEvents). Removes the awakened knockback bonus once the player is no
-     * longer holding an awakened Master Sword, including when it was dropped or moved, which inventoryTick alone could
-     * not detect.
-     */
     public static void tickKnockbackCleanup(Player player) {
         if (player.level().isClientSide)
             return;

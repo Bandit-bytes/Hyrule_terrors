@@ -12,10 +12,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 
-/**
- * Renders the Stage-2 Guardian plasma laser bolt as a blazing multi-layered glowing energy beam aligned to its travel
- * vector (intense Sheikah cyan + magenta outer aura when fired; blazing gold-cyan when Perfect-Parried back!).
- */
 public class GuardianLaserRenderer extends EntityRenderer<GuardianLaserEntity> {
 
     private static final ResourceLocation TEXTURE = HyruleTerrorsMod.modResource(
@@ -45,6 +41,7 @@ public class GuardianLaserRenderer extends EntityRenderer<GuardianLaserEntity> {
         Vec3 side2 = dir.cross(side1).normalize();
 
         boolean reflected = entity.isReflected();
+        boolean malice = entity.isMalice();
         double beamLen = reflected ? 4.8D : 4.2D;
         Vec3 tailStart = dir.scale(-beamLen);
         Vec3 beamDelta = dir.scale(beamLen + 0.45D);
@@ -55,28 +52,42 @@ public class GuardianLaserRenderer extends EntityRenderer<GuardianLaserEntity> {
         VertexConsumer vc = bufferSource.getBuffer(RenderType.lightning());
 
         if (reflected) {
-            // Perfect Parry reflected hyper-beam: radiant gold outer sheath + bright cyan-white core!
-            GuardianStalkerRenderer.emitCrossBeam(vc, mat, beamDelta, side1, side2, 0.36F, 255, 200, 55, 175);
-            GuardianStalkerRenderer.emitCrossBeam(vc, mat, beamDelta, side1, side2, 0.21F, 120, 245, 255, 225);
-            GuardianStalkerRenderer.emitCrossBeam(vc, mat, beamDelta, side1, side2, 0.11F, 250, 255, 255, 255);
+            if (malice) {
+
+                GuardianStalkerRenderer.emitCrossBeam(vc, mat, beamDelta, side1, side2, 0.36F, 255, 195, 50, 185);
+                GuardianStalkerRenderer.emitCrossBeam(vc, mat, beamDelta, side1, side2, 0.21F, 255, 115, 45, 230);
+                GuardianStalkerRenderer.emitCrossBeam(vc, mat, beamDelta, side1, side2, 0.11F, 255, 252, 225, 255);
+            } else {
+
+                GuardianStalkerRenderer.emitCrossBeam(vc, mat, beamDelta, side1, side2, 0.36F, 255, 200, 55, 175);
+                GuardianStalkerRenderer.emitCrossBeam(vc, mat, beamDelta, side1, side2, 0.21F, 120, 245, 255, 225);
+                GuardianStalkerRenderer.emitCrossBeam(vc, mat, beamDelta, side1, side2, 0.11F, 250, 255, 255, 255);
+            }
+        } else if (malice) {
+
+            GuardianStalkerRenderer.emitCrossBeam(vc, mat, beamDelta, side1, side2, 0.35F, 220, 20, 32, 165);
+            GuardianStalkerRenderer.emitCrossBeam(vc, mat, beamDelta, side1, side2, 0.21F, 255, 85, 22, 230);
+            GuardianStalkerRenderer.emitCrossBeam(vc, mat, beamDelta, side1, side2, 0.10F, 255, 240, 175, 255);
         } else {
-            // Hostile Guardian plasma blast: magenta-blue outer sheath + electric cyan body + white-hot core!
+
             GuardianStalkerRenderer.emitCrossBeam(vc, mat, beamDelta, side1, side2, 0.33F, 255, 45, 145, 140);
             GuardianStalkerRenderer.emitCrossBeam(vc, mat, beamDelta, side1, side2, 0.20F, 35, 215, 255, 220);
             GuardianStalkerRenderer.emitCrossBeam(vc, mat, beamDelta, side1, side2, 0.10F, 235, 255, 255, 255);
         }
 
-        // Bright leading plasma head flare
+        int flareR = (reflected || malice) ? 255 : 140;
+        int flareG = malice ? (reflected ? 225 : 110) : 245;
+        int flareB = malice ? (reflected ? 120 : 35) : 255;
         GuardianStalkerRenderer.emitStarFlare(
             vc,
             mat,
             (float) beamDelta.x,
             (float) beamDelta.y,
             (float) beamDelta.z,
-            reflected ? 0.54F : 0.44F,
-            reflected ? 255 : 140,
-            245,
-            255,
+            reflected ? 0.54F : 0.46F,
+            flareR,
+            flareG,
+            flareB,
             245
         );
 

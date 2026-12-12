@@ -25,10 +25,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Breath of the Wild Forest Dweller's Bow — Korok-crafted triple-shot recurve bow! Drawing to at least half charge
- * fires 3 arrows in a tight woodland spread while consuming only 1 arrow.
- */
 public class ForestDwellersBowItem extends BowItem {
 
     private static final float SPREAD_ANGLE_DEGREES = 8.5F;
@@ -55,7 +51,7 @@ public class ForestDwellersBowItem extends BowItem {
         List<ItemStack> drawn = draw(stack, ammoStack, player);
         if (level instanceof ServerLevel serverLevel && !drawn.isEmpty()) {
             List<ItemStack> volley = new ArrayList<>(drawn);
-            // Triple-shot fan when drawn >= 50% (consumes only 1 arrow!)
+
             if (power >= 0.5F && drawn.size() == 1) {
                 ItemStack template = drawn.get(0);
                 volley.add(template.copy());
@@ -123,7 +119,6 @@ public class ForestDwellersBowItem extends BowItem {
         float angle,
         @Nullable LivingEntity target
     ) {
-        // Fan the 3 arrows cleanly: center (0°), left (-8.5°), right (+8.5°)
         float spreadAngle = switch (index) {
             case 1 -> -SPREAD_ANGLE_DEGREES;
             case 2 -> SPREAD_ANGLE_DEGREES;

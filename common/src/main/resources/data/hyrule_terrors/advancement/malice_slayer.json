@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_scrap"
+    },
+    "title": {
+      "translate": "advancements.hyrule_terrors.malice_slayer.title"
+    },
+    "description": {
+      "translate": "advancements.hyrule_terrors.malice_slayer.description"
+    },
+    "announce_to_chat": true,
+    "show_toast": true,
+    "frame": "challenge"
+  },
+  "parent": "hyrule_terrors:guardian_slayer",
+  "criteria": {
+    "killed_malice_guardian": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "hyrule_terrors:malice_guardian"
+        }
+      }
+    }
+  }
+}

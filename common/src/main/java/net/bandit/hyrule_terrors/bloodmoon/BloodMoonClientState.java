@@ -12,10 +12,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-/**
- * Client-side Blood Moon visual controller. Smoothly ramps crimson sky/moon/fog intensity and spawns drifting crimson
- * ash & ember particles around the player outdoors.
- */
 public final class BloodMoonClientState {
 
     private static boolean active = false;
@@ -47,7 +43,6 @@ public final class BloodMoonClientState {
         return active;
     }
 
-    /** Returns smooth Blood Moon visual intensity in [0, 1], or 0 when visuals are disabled in config. */
     public static float getIntensity() {
         if (HyruleTerrorsMod.config != null && !HyruleTerrorsMod.config.bloodMoonVisuals) {
             return 0.0F;
@@ -70,7 +65,6 @@ public final class BloodMoonClientState {
         float target = (active && visualsEnabled) ? 1.0F : 0.0F;
         intensity = Mth.approach(intensity, target, 0.015F);
 
-        // Drifting crimson embers & ash outdoors during Blood Moon!
         if (intensity > 0.2F && !mc.isPaused() && level.canSeeSky(player.blockPosition().above())) {
             RandomSource rng = level.random;
             int count = intensity > 0.7F ? 4 : 2;

@@ -42,7 +42,6 @@ public class ItemRegistry {
             .arch$tab(TabRegistry.HYRULE_TERRORS_TAB);
     }
 
-    // Eggies
     public static final RegistrySupplier<Item> BOKOBLIN_SPAWN_EGG = ITEMS.register(
         "bokoblin_spawn_egg",
         () -> new ArchitecturySpawnEggItem(
@@ -51,7 +50,7 @@ public class ItemRegistry {
             0xA85807,
             new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
         )
-    ); // Orange
+    );
 
     public static final RegistrySupplier<Item> LIZALFOS_SPAWN_EGG = ITEMS.register(
         "lizalfos_spawn_egg",
@@ -61,7 +60,7 @@ public class ItemRegistry {
             0xF2C849,
             new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
         )
-    ); // Green/Yellow
+    );
 
     public static final RegistrySupplier<Item> STALMOBLIN_SPAWN_EGG = ITEMS.register(
         "stalmoblin_spawn_egg",
@@ -71,7 +70,7 @@ public class ItemRegistry {
             0x3B3220,
             new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
         )
-    ); // Bone/Dark spots
+    );
 
     public static final RegistrySupplier<Item> CHUCHU_SPAWN_EGG = ITEMS.register(
         "chuchu_spawn_egg",
@@ -81,7 +80,7 @@ public class ItemRegistry {
             0x9DD3F7,
             new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
         )
-    ); // Blue/Cyan/Light Blue
+    );
 
     public static final RegistrySupplier<Item> RED_CHUCHU_SPAWN_EGG = ITEMS.register(
         "red_chuchu_spawn_egg",
@@ -91,7 +90,7 @@ public class ItemRegistry {
             0xFF6D00,
             new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
         )
-    ); // red/orange
+    );
 
     public static final RegistrySupplier<Item> YELLOW_CHUCHU_SPAWN_EGG = ITEMS.register(
         "yellow_chuchu_spawn_egg",
@@ -101,7 +100,7 @@ public class ItemRegistry {
             0xFFF28A,
             new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
         )
-    ); // yellow/light yellow
+    );
 
     public static final RegistrySupplier<Item> KEESE_SPAWN_EGG = ITEMS.register(
         "keese_spawn_egg",
@@ -111,7 +110,7 @@ public class ItemRegistry {
             0x888888,
             new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
         )
-    ); // Black/Gray
+    );
 
     public static final RegistrySupplier<Item> WHITE_CHUCHU_SPAWN_EGG = ITEMS.register(
         "white_chuchu_spawn_egg",
@@ -161,7 +160,7 @@ public class ItemRegistry {
             0xF2D43C,
             new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.RARE)
         )
-    ); // Reddish-maroon skin / yellow cyclops eye
+    );
 
     public static final RegistrySupplier<Item> GUARDIAN_STALKER_SPAWN_EGG = ITEMS.register(
         "guardian_stalker_spawn_egg",
@@ -171,9 +170,17 @@ public class ItemRegistry {
             0xFF288C,
             new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.EPIC)
         )
-    ); // Weathered ancient stone / glowing magenta Malice conduits
+    );
 
-    // Items
+    public static final RegistrySupplier<Item> MALICE_GUARDIAN_SPAWN_EGG = ITEMS.register(
+        "malice_guardian_spawn_egg",
+        () -> new ArchitecturySpawnEggItem(
+            EntityRegistry.MALICE_GUARDIAN,
+            0x1D161A,
+            0xE81C2C,
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.EPIC)
+        )
+    );
 
     public static final RegistrySupplier<Item> BOKOBLIN_FANG = ITEMS.register(
         "bokoblin_fang",
@@ -251,7 +258,6 @@ public class ItemRegistry {
         )
     );
 
-    // Ancient Sheikah Parts
     public static final RegistrySupplier<Item> ANCIENT_SCREW = ITEMS.register(
         "ancient_screw",
         () -> new AncientPartItem(
@@ -308,7 +314,6 @@ public class ItemRegistry {
         )
     );
 
-    // Elixirs
     private static final int ELIXIR_MINUTES_3 = 20 * 60 * 3;
 
     private static final int ELIXIR_MINUTES_5 = 20 * 60 * 5;
@@ -517,7 +522,6 @@ public class ItemRegistry {
         )
     );
 
-    // Korok Rewards & Gear
     public static final RegistrySupplier<Item> KOROK_SEED = ITEMS.register(
         "korok_seed",
         () -> new KorokSeedItem(
@@ -550,13 +554,10 @@ public class ItemRegistry {
         )
     );
 
-    /** Render-only item used by the Master Sword's beam projectile. Not shown in the creative tab. */
     public static final RegistrySupplier<Item> SWORD_BEAM = ITEMS.register(
         "sword_beam",
         () -> new Item(new Item.Properties())
     );
-
-    // ARMOR
 
     public static final RegistrySupplier<Item> ZORA_HELMET = ITEMS.register(
         "zora_helmet",
@@ -587,8 +588,6 @@ public class ItemRegistry {
         () -> new ZoraArmorItem(ArmorItem.Type.BOOTS, armorProps(ArmorItem.Type.BOOTS, DIAMOND_DURABILITY, Rarity.RARE))
     );
 
-    // Hero Set
-
     public static final RegistrySupplier<Item> HERO_HELMET = ITEMS.register(
         "hero_helmet",
         () -> new HeroArmorItem(
@@ -618,7 +617,6 @@ public class ItemRegistry {
         () -> new HeroArmorItem(ArmorItem.Type.BOOTS, armorProps(ArmorItem.Type.BOOTS, DIAMOND_DURABILITY, Rarity.RARE))
     );
 
-    // Barbarian Armor
     public static final RegistrySupplier<Item> BARBARIAN_HELMET = ITEMS.register(
         "barbarian_helmet",
         () -> new BarbarianArmorItem(
@@ -651,7 +649,6 @@ public class ItemRegistry {
         )
     );
 
-    // Knight Armor
     public static final RegistrySupplier<Item> KNIGHT_HELMET = ITEMS.register(
         "knight_helmet",
         () -> new KnightArmorItem(
@@ -684,7 +681,6 @@ public class ItemRegistry {
         )
     );
 
-    // Evil Spirit Armor
     public static final RegistrySupplier<Item> EVIL_SPIRIT_HELMET = ITEMS.register(
         "evil_spirit_helmet",
         () -> new EvilSpiritArmorItem(
@@ -717,7 +713,6 @@ public class ItemRegistry {
         )
     );
 
-    // Phantom Armor
     public static final RegistrySupplier<Item> PHANTOM_HELMET = ITEMS.register(
         "phantom_helmet",
         () -> new PhantomArmorItem(
@@ -750,7 +745,6 @@ public class ItemRegistry {
         )
     );
 
-    // Sheikah Stealth Armor
     private static final int STEALTH_DURABILITY = 26;
 
     public static final RegistrySupplier<Item> STEALTH_HELMET = ITEMS.register(
@@ -785,7 +779,6 @@ public class ItemRegistry {
         )
     );
 
-    // BotW Ingredients & 3D Cooked Foods
     public static final RegistrySupplier<Item> MIGHTY_BANANAS = ITEMS.register(
         "mighty_bananas",
         () -> new MightyBananasItem(
@@ -979,7 +972,7 @@ public class ItemRegistry {
         () -> new MasterSword(
             new Item.Properties().attributes(SwordItem.createAttributes(Tiers.NETHERITE, 9, -2.0F))
                 .rarity(Rarity.EPIC)
-                .durability(2031) // Netherite
+                .durability(2031)
                 .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
         )
     );
@@ -1001,7 +994,7 @@ public class ItemRegistry {
             Tiers.DIAMOND,
             new Item.Properties().attributes(SwordItem.createAttributes(Tiers.DIAMOND, 4, -2.5F))
                 .rarity(Rarity.RARE)
-                .durability(1561) // Diamond
+                .durability(1561)
                 .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
         )
     );
@@ -1022,7 +1015,7 @@ public class ItemRegistry {
             Tiers.DIAMOND,
             new Item.Properties().attributes(SwordItem.createAttributes(Tiers.DIAMOND, 9, -3.0F))
                 .rarity(Rarity.RARE)
-                .durability(1561) // Diamond
+                .durability(1561)
                 .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
         )
     );
@@ -1033,7 +1026,7 @@ public class ItemRegistry {
             Tiers.NETHERITE,
             new Item.Properties().attributes(SwordItem.createAttributes(Tiers.NETHERITE, 9, -3.0F))
                 .rarity(Rarity.EPIC)
-                .durability(2031) // Netherite
+                .durability(2031)
                 .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
         )
     );
@@ -1042,7 +1035,7 @@ public class ItemRegistry {
         "bokoblin_arm",
         () -> new BokoblinArm(
             new Item.Properties().attributes(SwordItem.createAttributes(HyruleWeaponMaterials.BOKOBLIN_TIER, 2, -1f))
-                .durability(100) // intentionally weak joke weapon
+                .durability(100)
                 .rarity(Rarity.UNCOMMON)
                 .arch$tab(TabRegistry.HYRULE_TERRORS_TAB)
         )
@@ -1060,7 +1053,6 @@ public class ItemRegistry {
         )
     );
 
-    // Master Kohga & Yiga Clan Rewards
     public static final RegistrySupplier<Item> WINDCLEAVER = ITEMS.register(
         "windcleaver",
         () -> new WindcleaverItem(

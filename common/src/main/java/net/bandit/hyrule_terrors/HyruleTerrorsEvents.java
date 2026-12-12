@@ -35,7 +35,6 @@ import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
-/** Loader-agnostic gameplay hooks, registered once from {@link HyruleTerrorsMod#init()}. */
 public final class HyruleTerrorsEvents {
 
     private HyruleTerrorsEvents() {}
@@ -62,7 +61,6 @@ public final class HyruleTerrorsEvents {
     private static void onPlayerTick(Player player) {
         MasterSword.tickKnockbackCleanup(player);
 
-        // Frost Resistance thaws the player every tick.
         if (player.getTicksFrozen() > 0 && player.hasEffect(EffectRegistry.FROST_RESISTANCE)) {
             player.setTicksFrozen(0);
         }
@@ -99,8 +97,6 @@ public final class HyruleTerrorsEvents {
             return;
         }
 
-        // Natural Jungle Leaves occasionally drop Mighty Bananas (excluding Shears and player-placed persistent
-        // leaves).
         if (key.equals(Blocks.JUNGLE_LEAVES.getLootTable())) {
             context.addPool(
                 LootPool.lootPool()
@@ -126,15 +122,14 @@ public final class HyruleTerrorsEvents {
             return;
         }
 
-        // The Master Sword sleeps deep in the Ancient Cities, where it senses the sculk's corruption.
         if (key.equals(BuiltInLootTables.ANCIENT_CITY)) {
             context.addPool(rarePool(ItemRegistry.MASTER_SWORD.get(), 4, 96));
         }
-        // The Hylian Shield turns up in forgotten strongholds.
+
         if (key.equals(BuiltInLootTables.STRONGHOLD_CORRIDOR) || key.equals(BuiltInLootTables.STRONGHOLD_CROSSING)) {
             context.addPool(rarePool(ItemRegistry.HYLIAN_SHIELD.get(), 5, 95));
         }
-        // Jungle Temples hold stashes of Mighty Bananas.
+
         if (key.equals(BuiltInLootTables.JUNGLE_TEMPLE)) {
             context.addPool(
                 LootPool.lootPool()
@@ -147,7 +142,7 @@ public final class HyruleTerrorsEvents {
                     .add(EmptyLootItem.emptyItem().setWeight(55))
             );
         }
-        // Rupees, Mighty Bananas, and elixirs make dungeon loot feel Hylian.
+
         if (
             key.equals(BuiltInLootTables.SIMPLE_DUNGEON) || key.equals(BuiltInLootTables.ABANDONED_MINESHAFT)
                 || key.equals(BuiltInLootTables.DESERT_PYRAMID) || key.equals(BuiltInLootTables.JUNGLE_TEMPLE)

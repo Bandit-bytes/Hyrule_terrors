@@ -6,7 +6,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-/** Client-to-server packet sent when the player completes one of the 4 canonical Ocarina melodies. */
 public record OcarinaPlaySongPacket(int songId) implements CustomPacketPayload {
 
     public static final Type<OcarinaPlaySongPacket> TYPE = new Type<>(

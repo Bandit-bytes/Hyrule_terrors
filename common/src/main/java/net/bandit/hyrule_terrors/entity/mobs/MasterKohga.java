@@ -61,21 +61,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Master Kohga, Leader of the Yiga Clan — 3-phase puzzle/action boss residing in the Yiga Hideout Canyon Arena.
- * <ul>
- * <li><b>Crimson Yiga Barrier:</b> Protects him while floating; drops during boulder cast windows, dizzy self-bonk
- * stuns, and Mighty Banana distractions.</li>
- * <li><b>Phase 1 (100%-66% HP):</b> Teleports in crimson talisman bursts, floats, and summons a Spiky Stone Boulder
- * overhead (shoot him or the boulder to bonk him into a stun, or deflect the thrown boulder back).</li>
- * <li><b>Phase 2 (66%-33% HP):</b> Summons two orbiting Spiky Stone Boulders and weaves ground-tracking Yiga Earthwake
- * sandstone shockwave pillars.</li>
- * <li><b>Phase 3 (33%-0% HP):</b> Unleashes "The Big One!" — a giant rolling spiked iron ball that can be interrupted
- * during summon, deflected back with a shield/weapon, or kited straight back into Master Kohga.</li>
- * <li><b>Mighty Bananas Bait:</b> Dropping Mighty Bananas nearby causes Kohga to drop his barrier and eagerly waddle
- * over to snack, giving melee-only players a faithful, reliable opening!</li>
- * </ul>
- */
 public class MasterKohga extends Monster {
 
     public static final int STATE_IDLE = 0;
@@ -132,7 +117,6 @@ public class MasterKohga extends Monster {
 
     public final MoveAnalysis moveAnalysis;
 
-    // Server-side boss fight tracking
     private boolean engaged = false;
 
     private boolean arenaSanitized = false;
@@ -164,19 +148,15 @@ public class MasterKohga extends Monster {
 
     private boolean secondOrbitThrown = false;
 
-    // Active owned boulders (Phase 1-3)
     private final List<UUID> ownedBoulders = new ArrayList<>();
 
-    // Active Earthwake shockwave pillar telegraphs
     private final List<EarthwakePillar> activePillars = new ArrayList<>();
 
-    // Tracked dropped Mighty Bananas target
     @Nullable
     private UUID baitBananaUuid;
 
     private boolean ateBaitBanana = false;
 
-    // Client-side animation tracking
     private int lastAnimState = -1;
 
     private int lastActionSeq = -1;
@@ -280,8 +260,6 @@ public class MasterKohga extends Monster {
         );
     }
 
-    // ------------------------------------------------------------------ state & accessors
-
     public int getBossState() {
         return this.entityData.get(DATA_STATE);
     }
@@ -336,8 +314,6 @@ public class MasterKohga extends Monster {
         this.targetHoverY = floorY + heightAboveFloor;
     }
 
-    // ------------------------------------------------------------------ spawning & boss bar
-
     @Nullable
     @Override
     public SpawnGroupData finalizeSpawn(
@@ -386,14 +362,12 @@ public class MasterKohga extends Monster {
         return false;
     }
 
-    // ------------------------------------------------------------------ damage, barrier & self-bonk
-
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (this.isInvulnerableTo(source) || !this.isAlive()) {
             return false;
         }
-        // Always let /kill and void pass through
+
         if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             return super.hurt(source, amount);
         }
@@ -405,7 +379,6 @@ public class MasterKohga extends Monster {
             engageFight(attacker);
         }
 
-        // Crimson Yiga Barrier check: repels direct hits while barrier is up!
         if (hasBarrier()) {
             if (this.level() instanceof ServerLevel sl) {
                 sl.sendParticles(
@@ -452,18 +425,16 @@ public class MasterKohga extends Monster {
             return false;
         }
 
-        // Hitting Kohga while he is casting/holding a boulder overhead immediately drops the boulder onto his head!
         int state = getBossState();
         if (state == STATE_CAST_STONE || state == STATE_CAST_ORBIT || state == STATE_CAST_IRON) {
             if (dropHoveringBouldersOnSelf(attacker)) {
-                // Still register the interrupting hit!
+
                 boolean hitOk = super.hurt(source, amount);
                 checkPhaseTransitions();
                 return hitOk;
             }
         }
 
-        // Bonus punish damage while Master Kohga is dizzy and stunned on the ground!
         if (state == STATE_STUNNED) {
             amount *= 1.25F;
         } else if (state == STATE_BANANA_BAIT) {
@@ -477,14 +448,14 @@ public class MasterKohga extends Monster {
             checkPhaseTransitions();
             if (state == STATE_STUNNED || state == STATE_BANANA_BAIT) {
                 this.stunDamageTaken += dealt;
-                // Prevent 1-stun melt with Awakened Master Sword: escape in a radial Yiga smoke-bomb blast!
+
                 float burstCap = this.getMaxHealth() * 0.27F;
                 if (this.stunDamageTaken >= burstCap) {
                     escapeWithSmokeBomb();
                     return true;
                 }
             }
-            // If hurt while idling or banana-eating (after eating), get back into action soon
+
             if (state == STATE_BANANA_BAIT && this.ateBaitBanana && this.stateTicks > 22) {
                 poofTeleportAndFloat();
             }
@@ -492,7 +463,6 @@ public class MasterKohga extends Monster {
         return hurtOk;
     }
 
-    /** Called by {@link KohgaBoulderEntity} when a player pulls off a timed shield deflect or sword bat! */
     public void onBoulderReflected() {
         if (!this.level().isClientSide && this.isAlive()) {
             broadcastQuip("message.hyrule_terrors.kohga_reflected", ChatFormatting.GOLD);
@@ -512,7 +482,7 @@ public class MasterKohga extends Monster {
                 0.9F,
                 1.35F
             );
-            // Push melee attackers back with the Yiga smoke burst so Kohga escapes cleanly!
+
             List<LivingEntity> nearby = sl.getEntitiesOfClass(
                 LivingEntity.class,
                 this.getBoundingBox().inflate(5.2D),
@@ -529,16 +499,14 @@ public class MasterKohga extends Monster {
         poofTeleportAndFloat();
     }
 
-    /** Called by {@link KohgaBoulderEntity} when a dropped, reflected, or kited boulder slams right into Kohga! */
     public void onBoulderSelfBonk(KohgaBoulderEntity boulder, boolean giantIron, @Nullable LivingEntity cause) {
         if (!this.isAlive() || this.level().isClientSide) {
             return;
         }
-        // Drop barrier immediately and clear any other hovering boulders cleanly
+
         setBarrier(false);
         clearOtherOwnedBoulders(boulder.getUUID());
 
-        // Deal chunky slapstick self-bonk damage (bypasses barrier!)
         float selfDmg = giantIron ? 22.0F : 12.0F;
         DamageSource bonkSource = cause != null
             ? damageSources().mobAttack(cause)
@@ -553,7 +521,6 @@ public class MasterKohga extends Monster {
         int baseStun = HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.kohgaStunDurationTicks : 90;
         int stunTicks = giantIron ? Math.max(baseStun + 24, 110) : Math.max(40, baseStun);
 
-        // Drop swiftly onto the arena floor in a dizzy stun!
         transitionState(STATE_STUNNED, stunTicks, false, false);
         this.setDeltaMovement(0.0D, -0.45D, 0.0D);
         this.attackCooldown = 25;
@@ -648,8 +615,6 @@ public class MasterKohga extends Monster {
         }
     }
 
-    // ------------------------------------------------------------------ main tick & animation sync
-
     @Override
     public void tick() {
         super.tick();
@@ -702,7 +667,7 @@ public class MasterKohga extends Monster {
         if (this.homeArena == null) {
             this.homeArena = this.blockPosition().immutable();
         }
-        // Clear any stray wild desert cacti/trees inside the inner courtyard without touching perimeter Yiga towers
+
         if (!this.arenaSanitized && this.isPersistenceRequired() && this.level() instanceof ServerLevel sl) {
             this.arenaSanitized = true;
             if (this.blockPosition().closerThan(this.homeArena, 6.0D)) {
@@ -730,12 +695,10 @@ public class MasterKohga extends Monster {
         tickEarthwakePillars();
         pruneOwnedBoulders();
 
-        // Boss bar visibility & progress
         boolean allowBar = HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.kohgaShowBossBar;
         this.bossEvent.setVisible(allowBar && this.engaged && this.isAlive());
         this.bossEvent.setProgress(Mth.clamp(this.getHealth() / Math.max(1.0F, this.getMaxHealth()), 0.0F, 1.0F));
 
-        // Check for arena engagement when idle
         if (!this.engaged) {
             if (this.tickCount % 6 == 0) {
                 Player challenger = this.level()
@@ -753,14 +716,12 @@ public class MasterKohga extends Monster {
             return;
         }
 
-        // Disengage cleanly if no valid combatant remains within 44 blocks
         LivingEntity target = refreshCombatTarget();
         if (target == null) {
             resetToIdle();
             return;
         }
 
-        // Check Mighty Bananas distraction gimmick!
         int state = getBossState();
         if (
             this.bananaCooldown <= 0
@@ -775,12 +736,10 @@ public class MasterKohga extends Monster {
             }
         }
 
-        // Smooth levitation height control when floating
         if (isLevitating()) {
             maintainHoverHeight();
         }
 
-        // Face combat target smoothly (except when dizzy stunned or chasing bananas)
         if (state != STATE_STUNNED && state != STATE_BANANA_BAIT) {
             faceEntitySmooth(target, 16.0F);
         }
@@ -799,8 +758,6 @@ public class MasterKohga extends Monster {
             default -> poofTeleportAndFloat();
         }
     }
-
-    // ------------------------------------------------------------------ state handlers
 
     private void engageFight(LivingEntity challenger) {
         this.engaged = true;
@@ -873,10 +830,9 @@ public class MasterKohga extends Monster {
             sl.sendParticles(YIGA_RED_DUST, this.getX(), this.getY() + 0.6D, this.getZ(), 3, 0.5D, 0.4D, 0.5D, 0.02D);
         }
 
-        // Wait until any Phase 3 rolling iron ball is finished (or timeout) before summoning another
         boolean hasRollingIron = hasActiveRollingIronBall();
         if (hasRollingIron && this.stateTicks < 160) {
-            // Keep pressure up from aloft with tracking Yiga Earthwake pillars while "The Big One!" chases the player!
+
             if (this.stateTicks == 34 || this.stateTicks == 84 || this.stateTicks == 134) {
                 queueEarthwakeLine(target, 5);
                 this.playSound(SoundEvents.EVOKER_CELEBRATE, 0.95F, 1.12F);
@@ -892,7 +848,6 @@ public class MasterKohga extends Monster {
     private void chooseNextAttack(LivingEntity target) {
         int phase = getPhase();
 
-        // In Phase 2 & 3, mix in ground-tracking Yiga Earthwake pillar shockwaves!
         if (phase >= 2 && this.earthwakeCooldown <= 0 && this.random.nextFloat() < 0.36F) {
             startEarthwakeAttack(target);
             return;
@@ -907,7 +862,7 @@ public class MasterKohga extends Monster {
                 startCastStone();
             }
         } else {
-            // Phase 3: signature "The Big One!" giant spiked iron ball, mixed with dual orbit!
+
             if (this.random.nextFloat() < 0.68F) {
                 startCastIron();
             } else {
@@ -925,7 +880,7 @@ public class MasterKohga extends Monster {
 
     private void tickCastStone(LivingEntity target) {
         if (this.stateTicks == 10) {
-            // Summon Smooth Yiga Iron Orb overhead & DROP BARRIER for the crisp BotW shot window!
+
             float dmg = HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.kohgaBoulderDamage : 13.0F;
             KohgaBoulderEntity boulder = KohgaBoulderEntity.createStone(this.level(), this, dmg);
             boulder.setHoverHeight(3.35F);
@@ -935,7 +890,7 @@ public class MasterKohga extends Monster {
             this.playSound(SoundEvents.STONE_PLACE, 1.4F, 0.65F);
             this.playSound(SoundEvents.BEACON_ACTIVATE, 0.75F, 1.35F);
         } else if (this.stateTicks == 46) {
-            // Launch the orb swiftly toward the target and snap barrier back up!
+
             setBarrier(true);
             for (KohgaBoulderEntity b : getOwnedBoulders()) {
                 if (b.getMode() == KohgaBoulderEntity.MODE_HOVER) {
@@ -968,11 +923,11 @@ public class MasterKohga extends Monster {
                 this.level().addFreshEntity(boulder);
                 this.ownedBoulders.add(boulder.getUUID());
             }
-            // Drop barrier while spinning dual orbs so sharp archers & melee deflectors have an opening!
+
             setBarrier(false);
             this.playSound(SoundEvents.BEACON_ACTIVATE, 0.85F, 1.2F);
         } else if (this.stateTicks == 36 && !this.midOrbitWakeFired) {
-            // Pressure players with a mid-orbit Earthwake so they have to move while lining up their shot!
+
             this.midOrbitWakeFired = true;
             queueEarthwakeLine(target, 4);
         } else if (this.stateTicks == 56 && !this.firstOrbitThrown) {
@@ -1010,7 +965,7 @@ public class MasterKohga extends Monster {
             iron.setHoverHeight(3.75F);
             this.level().addFreshEntity(iron);
             this.ownedBoulders.add(iron.getUUID());
-            // Barrier drops briefly while Kohga strains to lift "The Big One!"
+
             setBarrier(false);
             this.playSound(SoundEvents.ANVIL_USE, 1.3F, 0.55F);
         } else if (this.stateTicks == 46 && !this.ironBallReleased) {
@@ -1080,7 +1035,7 @@ public class MasterKohga extends Monster {
                 }
                 continue;
             }
-            // Erupt!
+
             sl.sendParticles(
                 new BlockParticleOption(ParticleTypes.BLOCK, Blocks.RED_SANDSTONE.defaultBlockState()),
                 p.x,
@@ -1111,8 +1066,6 @@ public class MasterKohga extends Monster {
         }
     }
 
-    // ------------------------------------------------------------------ Mighty Bananas distraction gimmick!
-
     @Nullable
     private ItemEntity findNearbyMightyBananas() {
         List<ItemEntity> drops = this.level()
@@ -1142,7 +1095,7 @@ public class MasterKohga extends Monster {
         clearOtherOwnedBoulders(null);
         this.baitBananaUuid = bananaEntity.getUUID();
         this.ateBaitBanana = false;
-        // Immediately drop barrier & land on the ground to waddle eagerly toward the Mighty Bananas!
+
         transitionState(STATE_BANANA_BAIT, 105, false, false);
         this.bananaCooldown = 260;
         broadcastQuip("message.hyrule_terrors.kohga_banana_bait", ChatFormatting.YELLOW);
@@ -1186,7 +1139,7 @@ public class MasterKohga extends Monster {
         this.getNavigation().moveTo(banana, 1.25D);
 
         if (this.distanceToSqr(banana) <= 2.35D * 2.35D) {
-            // Munch 1 Mighty Banana with joyful particles, leaving Kohga gleeful & wide open for ~1.6s!
+
             ItemStack stack = banana.getItem();
             stack.shrink(1);
             if (stack.isEmpty()) {
@@ -1258,8 +1211,6 @@ public class MasterKohga extends Monster {
         }
     }
 
-    // ------------------------------------------------------------------ teleport & levitation helpers
-
     private void poofTeleportAndFloat() {
         BlockPos anchor = this.homeArena != null ? this.homeArena : this.blockPosition();
         double destX = anchor.getX() + 0.5D;
@@ -1272,7 +1223,7 @@ public class MasterKohga extends Monster {
             double dist = 4.5D + this.random.nextDouble() * 5.5D;
             double cx = anchor.getX() + 0.5D + Math.cos(angle) * dist;
             double cz = anchor.getZ() + 0.5D + Math.sin(angle) * dist;
-            // Prefer keeping some breathing room from the player when teleporting
+
             if (target != null && target.distanceToSqr(cx, target.getY(), cz) < 5.0D * 5.0D && attempt < 10) {
                 continue;
             }
@@ -1291,7 +1242,7 @@ public class MasterKohga extends Monster {
         }
 
         teleportWithPoof(destX, destY, destZ);
-        // In Phase 2 & 3, pop 2 fake crimson talisman decoy smoke puffs elsewhere in the courtyard!
+
         if (getPhase() >= 2 && this.level() instanceof ServerLevel sl) {
             for (int i = 0; i < 2; i++) {
                 double da = this.random.nextDouble() * Math.PI * 2.0D;
@@ -1364,8 +1315,6 @@ public class MasterKohga extends Monster {
         this.setYHeadRot(stepped);
     }
 
-    // ------------------------------------------------------------------ boulder management
-
     private List<KohgaBoulderEntity> getOwnedBoulders() {
         List<KohgaBoulderEntity> out = new ArrayList<>();
         if (!(this.level() instanceof ServerLevel sl)) {
@@ -1419,8 +1368,6 @@ public class MasterKohga extends Monster {
         }
         this.ownedBoulders.clear();
     }
-
-    // ------------------------------------------------------------------ dialogue & death
 
     private void broadcastQuip(String translationKey, ChatFormatting color) {
         if (!(this.level() instanceof ServerLevel sl)) {

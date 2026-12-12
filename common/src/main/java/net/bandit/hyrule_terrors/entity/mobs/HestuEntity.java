@@ -55,15 +55,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Hestu, the joyful maraca-shaking Korok musician!
- * <ul>
- * <li>Right-click while holding a Korok Satchel to expand its inventory capacity (9 -> 18 -> 27 -> 36 -> 54 slots) in
- * exchange for Korok Seeds, complete with his signature "Shaka-laka!" dance!</li>
- * <li>Right-click otherwise to open Hestu's Korok Shop and trade Korok Seeds for a Korok Satchel, Forest Dweller's
- * Sword, triple-shot Forest Dweller's Bow, Hestu's Gift, and woodland treasures.</li>
- * </ul>
- */
 public class HestuEntity extends PathfinderMob implements Merchant {
 
     public static final int STATE_IDLE = 0;
@@ -140,7 +131,7 @@ public class HestuEntity extends PathfinderMob implements Merchant {
         ) {
             return true;
         }
-        // Keep wandering Hestu genuinely rare even in low-animal-weight biomes (Meadows, Cherry Groves)
+
         if (random.nextInt(12) != 0) {
             return false;
         }
@@ -324,14 +315,11 @@ public class HestuEntity extends PathfinderMob implements Merchant {
             }
         }
 
-        // Keep Hestu from wandering too far from his Korok Grove clearing
         if (this.homePos != null && this.tickCount % 80 == 0 && this.blockPosition().distSqr(this.homePos) > 196.0D) {
             this.getNavigation()
                 .moveTo(this.homePos.getX() + 0.5D, this.homePos.getY(), this.homePos.getZ() + 0.5D, 0.85D);
         }
     }
-
-    // ------------------------------------------------------------------ interaction: satchel upgrade & shop
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
@@ -340,7 +328,6 @@ public class HestuEntity extends PathfinderMob implements Merchant {
         }
         ItemStack held = player.getItemInHand(hand);
 
-        // 1. Holding a Korok Satchel -> direct Hestu expansion ritual!
         if (held.getItem() instanceof KorokSatchelItem) {
             if (!this.level().isClientSide) {
                 handleSatchelUpgrade(player, held);
@@ -348,7 +335,6 @@ public class HestuEntity extends PathfinderMob implements Merchant {
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
 
-        // 2. Otherwise -> open Hestu's Korok Seed Shop!
         if (!this.level().isClientSide) {
             if (this.tradingPlayer != null && this.tradingPlayer != player) {
                 return InteractionResult.CONSUME;
@@ -450,8 +436,6 @@ public class HestuEntity extends PathfinderMob implements Merchant {
         }
     }
 
-    // ------------------------------------------------------------------ Merchant implementation
-
     @Override
     public void setTradingPlayer(@Nullable Player player) {
         this.tradingPlayer = player;
@@ -474,11 +458,11 @@ public class HestuEntity extends PathfinderMob implements Merchant {
     private MerchantOffers buildOffers() {
         MerchantOffers list = new MerchantOffers();
         Item seed = ItemRegistry.KOROK_SEED.get();
-        // 1. Korok Satchel (Tier 1, 9 slots) — expand it right in your hand by right-clicking Hestu!
+
         list.add(
             new MerchantOffer(new ItemCost(seed, 2), new ItemStack(ItemRegistry.KOROK_SATCHEL.get()), 999, 2, 0.0F)
         );
-        // 2. Forest Dweller's Sword
+
         list.add(
             new MerchantOffer(
                 new ItemCost(seed, 6),
@@ -488,7 +472,7 @@ public class HestuEntity extends PathfinderMob implements Merchant {
                 0.0F
             )
         );
-        // 3. Forest Dweller's Bow (Triple-Shot!)
+
         list.add(
             new MerchantOffer(
                 new ItemCost(seed, 8),
@@ -498,7 +482,7 @@ public class HestuEntity extends PathfinderMob implements Merchant {
                 0.0F
             )
         );
-        // 4. Hestu's Gift (Gleaming Golden Trophy Block!)
+
         list.add(
             new MerchantOffer(
                 new ItemCost(seed, 16),
@@ -508,9 +492,9 @@ public class HestuEntity extends PathfinderMob implements Merchant {
                 0.0F
             )
         );
-        // 5. Golden Apples (for befriending Koroks!)
+
         list.add(new MerchantOffer(new ItemCost(seed, 2), new ItemStack(Items.GOLDEN_APPLE, 2), 999, 2, 0.0F));
-        // 6. Green & Red Rupees
+
         list.add(new MerchantOffer(new ItemCost(seed, 1), new ItemStack(ItemRegistry.RUPEE.get(), 3), 999, 1, 0.0F));
         list.add(
             new MerchantOffer(new ItemCost(seed, 5), new ItemStack(ItemRegistry.RUPEE_RED.get(), 1), 999, 4, 0.0F)
@@ -563,8 +547,6 @@ public class HestuEntity extends PathfinderMob implements Merchant {
     public boolean isClientSide() {
         return this.level().isClientSide;
     }
-
-    // ------------------------------------------------------------------ gentle protection & persistence
 
     @Override
     public boolean hurt(DamageSource source, float amount) {

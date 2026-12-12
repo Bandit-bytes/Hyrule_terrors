@@ -24,11 +24,6 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Ancient Arrow projectile infused with Sheikah energy. Flies straighter than vanilla arrows with a glowing cyan trail,
- * vaporizes Guardian Stalkers on direct eye hits (handled in {@link GuardianStalker#hurt}), and releases a concentrated
- * Sheikah blue-energy burst on impact.
- */
 public class AncientArrowEntity extends AbstractArrow {
 
     public AncientArrowEntity(EntityType<? extends AncientArrowEntity> type, Level level) {
@@ -58,7 +53,7 @@ public class AncientArrowEntity extends AbstractArrow {
 
     @Override
     protected double getDefaultGravity() {
-        return 0.025D; // Flatter, high-tech Sheikah trajectory than vanilla arrows (0.05)
+        return 0.025D;
     }
 
     @Override
@@ -93,7 +88,7 @@ public class AncientArrowEntity extends AbstractArrow {
     @Override
     protected void onHitEntity(EntityHitResult result) {
         Entity target = result.getEntity();
-        // GuardianStalker handles Ancient Arrow eye instant-kill & body burst directly inside hurt()!
+
         if (target instanceof GuardianStalker) {
             super.onHitEntity(result);
             if (!this.level().isClientSide) {

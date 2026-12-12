@@ -30,10 +30,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * The glowing enchanted lotus bud at the heart of a Great Fairy Fountain. Right-clicking with any Hyrule Terrors armor
- * piece enhances it up to 4 stars ({@code ★★★★}) using Rupees and Hyrule monster parts.
- */
 public class GreatFairyFountainBlock extends BaseEntityBlock {
 
     public static final MapCodec<GreatFairyFountainBlock> CODEC = simpleCodec(GreatFairyFountainBlock::new);

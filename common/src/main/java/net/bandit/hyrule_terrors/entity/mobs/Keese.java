@@ -29,10 +29,6 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * Keese: cave bats that swarm the player. Built on vanilla {@link Bat} for its flight physics, but tagged as an
- * {@link Enemy} so it behaves like a hostile mob (Peaceful despawn, golem targeting, no sleeping nearby).
- */
 public class Keese extends Bat implements Enemy {
 
     public AnimationDispatcher dispatcher;
@@ -84,7 +80,6 @@ public class Keese extends Bat implements Enemy {
 
     @Override
     protected void customServerAiStep() {
-        // Bat's own AI randomly steers every tick and fights the attack goal. Let goals drive while hunting.
         if (this.getTarget() != null) {
             if (this.isResting()) {
                 this.setResting(false);
@@ -108,7 +103,6 @@ public class Keese extends Bat implements Enemy {
         return hit;
     }
 
-    /** Hook for elemental Keese variants. */
     protected void onElementalHit(LivingEntity target) {}
 
     @Override

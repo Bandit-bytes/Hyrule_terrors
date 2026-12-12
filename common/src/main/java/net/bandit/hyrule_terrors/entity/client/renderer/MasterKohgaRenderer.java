@@ -15,10 +15,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 
-/**
- * AzureLib renderer for Master Kohga, Leader of the Yiga Clan. Renders his glowing crimson Yiga Barrier rings whenever
- * his barrier is active and dizzy orbiting gold stars above his head whenever he self-bonks into a stun!
- */
 public class MasterKohgaRenderer extends AzEntityRenderer<MasterKohga> {
 
     private static final ResourceLocation MODEL = HyruleTerrorsMod.modResource(
@@ -75,7 +71,6 @@ public class MasterKohgaRenderer extends AzEntityRenderer<MasterKohga> {
 
         VertexConsumer vc = bufferSource.getBuffer(RenderType.lightning());
 
-        // Primary crimson hexagonal ward ring
         poseStack.pushPose();
         poseStack.translate(0.0F, centerY, 0.0F);
         poseStack.mulPose(Axis.YP.rotationDegrees(time * 3.8F));
@@ -85,7 +80,6 @@ public class MasterKohgaRenderer extends AzEntityRenderer<MasterKohga> {
         KohgaBoulderRenderer.emitRing(vc, m1, radius * 0.96F, 0.035F, 6, 255, 196, 84, 210);
         poseStack.popPose();
 
-        // Counter-rotating tilted outer Yiga sigil ring
         poseStack.pushPose();
         poseStack.translate(0.0F, centerY, 0.0F);
         poseStack.mulPose(Axis.YP.rotationDegrees(-time * 5.2F));

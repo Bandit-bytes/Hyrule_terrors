@@ -22,10 +22,6 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 import java.util.function.Supplier;
 
-/**
- * Breath of the Wild 3D cooked meal or tonic prepared in a Cooking Pot. Restores hunger, optionally heals bonus hearts
- * immediately, applies meal status buffs, and (for bottled tonics like Fairy Tonic) returns an empty Glass Bottle.
- */
 public class HyruleFoodItem extends Item {
 
     private final float instantHealHp;

@@ -23,10 +23,6 @@ import net.minecraft.world.item.component.CustomData;
 
 import java.util.List;
 
-/**
- * Forest Dweller's Sword — nimble Korok-carved wooden blade. Every 3rd strike unleashes a Woodland Flourish burst of
- * swirling emerald leaves for bonus nature damage and brief vine-tangle Slowness!
- */
 public class ForestDwellersSwordItem extends SwordItem {
 
     private static final String TAG_COMBO = "ForestFlourishCombo";

@@ -21,10 +21,6 @@ import net.minecraft.world.phys.AABB;
 
 import java.util.List;
 
-/**
- * Powers the Great Fairy Fountain sanctuary: emits gentle fairy sparkles, drives proximity note-block fountain music on
- * the client, grants soothing spring regeneration, and periodically spawns catchable Fairies around the blossom pool.
- */
 public class GreatFairyFountainBlockEntity extends BlockEntity {
 
     private int fairySpawnCooldown = 40;
@@ -81,7 +77,6 @@ public class GreatFairyFountainBlockEntity extends BlockEntity {
     public static void serverTick(Level level, BlockPos pos, BlockState state, GreatFairyFountainBlockEntity be) {
         HyruleTerrorsConfig cfg = HyruleTerrorsMod.config;
 
-        // 1. Healing spring aura every second
         if (level.getGameTime() % 20L == 0L && (cfg == null || cfg.greatFairyHealingSpring)) {
             AABB sanctuary = new AABB(pos).inflate(11.0D, 5.0D, 11.0D);
             List<Player> players = level.getEntitiesOfClass(
@@ -96,7 +91,6 @@ public class GreatFairyFountainBlockEntity extends BlockEntity {
             }
         }
 
-        // 2. Spawn & gently replenish catchable BotW Fairies around the fountain!
         if (cfg != null && !cfg.fairySpawningAtFountains) {
             return;
         }
@@ -108,7 +102,6 @@ public class GreatFairyFountainBlockEntity extends BlockEntity {
             return;
         }
 
-        // Only maintain fairies while a player is within 36 blocks
         Player nearbyPlayer = sl.getNearestPlayer(
             pos.getX() + 0.5D,
             pos.getY() + 1.0D,
@@ -129,7 +122,6 @@ public class GreatFairyFountainBlockEntity extends BlockEntity {
             return;
         }
 
-        // Greet a freshly discovered empty fountain with up to 3 fairies right away, then replenish 1 every ~30s
         int toSpawn = currentCount == 0 ? Math.min(3, maxFairies) : 1;
         RandomSource rng = sl.random;
         for (int i = 0; i < toSpawn; i++) {
@@ -151,6 +143,6 @@ public class GreatFairyFountainBlockEntity extends BlockEntity {
                 sl.sendParticles(ParticleTypes.END_ROD, fx, fy + 0.2D, fz, 8, 0.25D, 0.25D, 0.25D, 0.04D);
             }
         }
-        be.fairySpawnCooldown = 600; // 30 seconds between replenishments
+        be.fairySpawnCooldown = 600;
     }
 }

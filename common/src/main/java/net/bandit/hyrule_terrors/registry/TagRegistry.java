@@ -13,7 +13,6 @@ public class TagRegistry {
         HyruleTerrorsMod.modResource("terror_attack_targets")
     );
 
-    // MOB BIOME SPAWN TAGS
     public static TagKey<Biome> CHUCHU_BIOMES = TagKey.create(
         Registries.BIOME,
         HyruleTerrorsMod.modResource("chuchu_spawn_in")
@@ -55,6 +54,8 @@ public class TagRegistry {
     public static TagKey<Biome> HINOX_BIOMES = biome("hinox_spawn_in");
 
     public static final TagKey<Biome> GUARDIAN_BIOMES = biome("guardian_spawn_in");
+
+    public static final TagKey<Biome> MALICE_GUARDIAN_BIOMES = biome("malice_guardian_spawn_in");
 
     public static final TagKey<Biome> FAIRY_BIOMES = biome("fairy_spawn_in");
 

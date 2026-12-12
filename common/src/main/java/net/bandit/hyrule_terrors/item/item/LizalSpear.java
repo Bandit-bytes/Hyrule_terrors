@@ -126,8 +126,6 @@ public class LizalSpear extends SwordItem {
         if (target == null)
             return;
 
-        // A single real attack (enchantments, crits, durability) plus a small lunge bonus. Previously this dealt the
-        // full hit twice: once via hurt() and again via attack().
         player.attack(target);
         boolean hurt = CombatHelper.dealBonusDamage(target, player.damageSources().playerAttack(player), 2.0F);
         if (hurt) {

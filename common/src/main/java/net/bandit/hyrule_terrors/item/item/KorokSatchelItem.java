@@ -28,10 +28,6 @@ import net.minecraft.world.level.Level;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Upgradeable Korok Satchel — portable woodland pouch whose inventory expands from 9 slots up to 54 slots when upgraded
- * with Korok Seeds by Hestu!
- */
 public class KorokSatchelItem extends Item {
 
     public static final int MIN_TIER = 1;
@@ -203,7 +199,6 @@ public class KorokSatchelItem extends Item {
         }
     }
 
-    /** Backed directly by the held Korok Satchel ItemStack's CONTAINER component. */
     private static class SatchelContainer extends SimpleContainer {
 
         private final ItemStack satchelStack;
@@ -247,7 +242,6 @@ public class KorokSatchelItem extends Item {
         }
     }
 
-    /** Prevents moving or nesting the open Korok Satchel while viewing its contents. */
     private static class SatchelMenu extends ChestMenu {
 
         private final int lockedHotbarSlot;
@@ -275,7 +269,7 @@ public class KorokSatchelItem extends Item {
             if (clickType == ClickType.SWAP && lockedHotbarSlot >= 0 && button == lockedHotbarSlot) {
                 return;
             }
-            // Reject putting nested satchels/shulkers into the satchel slots
+
             if (slotId >= 0 && slotId < containerSlotCount) {
                 ItemStack carried = this.getCarried();
                 if (!carried.isEmpty() && !canInsertIntoSatchel(carried)) {

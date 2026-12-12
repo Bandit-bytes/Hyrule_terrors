@@ -43,13 +43,10 @@ public class ChuchuJelly extends Item {
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        // Roll the effect first, then let vanilla handle eating (hunger, saturation, stack shrink). The old code
-        // skipped
-        // super entirely, so the jelly never actually fed you.
         if (!level.isClientSide && entity instanceof Player player) {
             RandomSource random = level.getRandom();
 
-            int roll = random.nextInt(6); // 0 to 5
+            int roll = random.nextInt(6);
             switch (roll) {
                 case 0 -> player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
                 case 1 -> player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0));

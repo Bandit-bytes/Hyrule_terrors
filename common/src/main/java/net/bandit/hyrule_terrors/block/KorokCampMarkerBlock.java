@@ -19,10 +19,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Carved Korok Stump placed inside Korok Backpack Camps (grove=false) and Hestu's Korok Groves (grove=true). Safely
- * spawns the camp's waving friend + nearby Lost Backpack Korok (or Hestu + dancing Koroks) once a player nears!
- */
 public class KorokCampMarkerBlock extends BaseEntityBlock {
 
     public static final MapCodec<KorokCampMarkerBlock> CODEC = simpleCodec(KorokCampMarkerBlock::new);

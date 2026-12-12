@@ -6,14 +6,10 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 
-/**
- * Musical wooden chimes, maraca rattles, and fluttering leaf bursts for Koroks, Korok puzzles, and Hestu's dance.
- */
 public final class KorokAudioHelper {
 
     private KorokAudioHelper() {}
 
-    /** Playful rising three-note woodland xylophone chime when a Korok pops out ("Yahaha!"). */
     public static void playYahahaChime(Level level, double x, double y, double z) {
         level.playSound(null, x, y, z, SoundEvents.AZALEA_LEAVES_BREAK, SoundSource.NEUTRAL, 0.9F, 1.35F);
         level.playSound(null, x, y, z, SoundEvents.NOTE_BLOCK_XYLOPHONE.value(), SoundSource.NEUTRAL, 0.85F, 1.189F);
@@ -21,13 +17,11 @@ public final class KorokAudioHelper {
         level.playSound(null, x, y, z, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.NEUTRAL, 0.7F, 1.5F);
     }
 
-    /** Cheerful wooden maraca shake step used during Korok cheering & sunrise celebrations. */
     public static void playMaracaShake(Level level, double x, double y, double z, float pitch) {
         level.playSound(null, x, y, z, SoundEvents.BAMBOO_WOOD_STEP, SoundSource.NEUTRAL, 0.55F, 1.45F * pitch);
         level.playSound(null, x, y, z, SoundEvents.SAND_STEP, SoundSource.NEUTRAL, 0.45F, 1.65F * pitch);
     }
 
-    /** Beat-synced musical cue called each tick of Hestu's 1.6-second dance loop (tick 0..31). */
     public static void tickHestuDanceAudio(ServerLevel level, double x, double y, double z, int danceTick) {
         int step = danceTick % 32;
         switch (step) {
@@ -84,7 +78,7 @@ public final class KorokAudioHelper {
                 );
             }
             case 23 -> {
-                // Big triumphant jump & maraca flourish!
+
                 playMaracaShake(level, x, y + 2.0D, z, 1.38F);
                 level.playSound(
                     null,
@@ -119,7 +113,6 @@ public final class KorokAudioHelper {
         }
     }
 
-    /** Joyful emerald leaf & golden sparkle confetti burst for Korok discoveries and reunions. */
     public static void spawnKorokConfetti(ServerLevel level, double x, double y, double z, int intensity) {
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y + 0.5D, z, 10 * intensity, 0.45D, 0.45D, 0.45D, 0.06D);
         level.sendParticles(ParticleTypes.CHERRY_LEAVES, x, y + 0.7D, z, 6 * intensity, 0.55D, 0.4D, 0.55D, 0.04D);

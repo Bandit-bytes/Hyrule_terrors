@@ -11,11 +11,6 @@ import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-/**
- * Breath of the Wild Ancient Shield — crafted from Guardian salvage and hard-light Sheikah tech. Automatically reflects
- * incoming Guardian Stalker lasers straight back into the Guardian's eye while raised, with zero durability cost when
- * timed as a Perfect Parry.
- */
 public class AncientShieldItem extends ShieldItem {
 
     public AncientShieldItem(Properties properties) {

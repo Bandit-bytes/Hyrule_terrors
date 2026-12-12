@@ -6,7 +6,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-/** Client-to-server packet broadcast whenever the player plays an individual Ocarina note live. */
 public record OcarinaNotePacket(int noteId) implements CustomPacketPayload {
 
     public static final Type<OcarinaNotePacket> TYPE = new Type<>(HyruleTerrorsMod.modResource("ocarina_note"));

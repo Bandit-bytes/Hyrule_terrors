@@ -29,16 +29,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Handles Breath of the Wild Ancient Horse Armor mechanics:
- * <ul>
- * <li><b>Ancient Bridle:</b> Transient speed (+22%), jump (+18%), step height (+0.5), and safe fall (+4.0) boosts while
- * equipped, plus subtle electric-cyan gallop trail sparks.</li>
- * <li><b>Ancient Saddle Whistle:</b> Persistently binds a tamed Ancient-armored horse to its rider so pressing the
- * configurable whistle keybind plays the whistle call and warps the steed right beside the player in a burst of Sheikah
- * cyan energy (even from unloaded chunks or across dimensions).</li>
- * </ul>
- */
 public final class AncientHorseManager {
 
     private static final ResourceLocation SPEED_MOD_ID = HyruleTerrorsMod.modResource("ancient_bridle_speed");
@@ -72,7 +62,6 @@ public final class AncientHorseManager {
         return horse instanceof Horse && horse.getBodyArmorItem().getItem() instanceof AncientHorseArmorItem;
     }
 
-    /** Called every tick from {@link net.bandit.hyrule_terrors.mixin.AbstractHorseAncientMixin}. */
     public static void tickHorse(AbstractHorse horse) {
         boolean ancient = isWearingAncientArmor(horse);
 
@@ -101,7 +90,6 @@ public final class AncientHorseManager {
             return;
         }
 
-        // 1. Apply or remove transient Ancient Bridle attributes
         syncModifier(
             horse.getAttribute(Attributes.MOVEMENT_SPEED),
             SPEED_MOD_ID,
@@ -141,7 +129,6 @@ public final class AncientHorseManager {
         MinecraftServer server = serverLevel.getServer();
         AncientHorseSavedData data = AncientHorseSavedData.get(server);
 
-        // 2. Bind when ridden by a player, or when its owner equips Ancient Horse Armor
         if (horse.getControllingPassenger() instanceof ServerPlayer rider) {
             boolean newlyBound = data.bindOrUpdate(
                 rider.getUUID(),
@@ -233,12 +220,10 @@ public final class AncientHorseManager {
             return;
         }
 
-        // If already riding this exact bound steed, nothing to warp
         if (player.getVehicle() != null && player.getVehicle().getUUID().equals(bound.horseUuid)) {
             return;
         }
 
-        // Play the whistle call immediately!
         destLevel.playSound(
             null,
             player.getX(),
@@ -279,7 +264,6 @@ public final class AncientHorseManager {
             return;
         }
 
-        // Departure Sheikah warp particles (no extra pew sound — pure whistle!)
         if (horse.level() instanceof ServerLevel originLevel) {
             spawnSheikahBurst(originLevel, horse.position().add(0.0D, 1.0D, 0.0D), true);
         }

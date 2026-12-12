@@ -31,10 +31,6 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-/**
- * White (Ice) Chuchu. Its touch and its attacks freeze, it bursts into a frost cloud when killed, and fire melts it
- * back into a Blue Chuchu.
- */
 public class ChuchuWhite extends AbstractTerrorMob {
 
     public AnimationDispatcher dispatcher;
@@ -112,7 +108,6 @@ public class ChuchuWhite extends AbstractTerrorMob {
             return;
         }
 
-        // Fire melts it back into a regular Blue Chuchu.
         if (this.isOnFire()) {
             Chuchu blue = this.convertTo(EntityRegistry.CHUCHU.get(), true);
             if (blue != null) {

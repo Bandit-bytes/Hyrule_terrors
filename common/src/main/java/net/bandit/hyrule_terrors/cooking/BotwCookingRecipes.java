@@ -13,10 +13,6 @@ import net.minecraft.world.item.TieredItem;
 
 import java.util.List;
 
-/**
- * Breath of the Wild style dynamic cooking resolver. Combines 1–5 tossed ingredients into iconic 3D Hyrule dishes,
- * rewarding hearty/mighty/tough/fairy pairings, larger batches, and Blood Moon critical cooks.
- */
 public final class BotwCookingRecipes {
 
     public record CookResult(
@@ -27,10 +23,6 @@ public final class BotwCookingRecipes {
 
     private BotwCookingRecipes() {}
 
-    /**
-     * Allows tossing any natural food, spice, bottled fairy, or monster part into the Cooking Pot while protecting
-     * tools, weapons, armor, shields, and already-cooked BotW dishes from accidental loss.
-     */
     public static boolean canAcceptIngredient(ItemStack stack) {
         if (stack.isEmpty()) {
             return false;
@@ -135,14 +127,12 @@ public final class BotwCookingRecipes {
         int count = ingredients.size();
         int batchCount = count >= 5 ? 3 : (count >= 3 ? 2 : 1);
 
-        // 1. Fairy Tonic: any Bottled Fairy in the pot creates shimmering Fairy Tonic!
         if (fairies > 0 && junk == 0) {
             boolean critical = bloodMoon || random.nextFloat() < 0.12F;
             int outCount = Math.min(4, fairies + (count >= 4 ? 1 : 0) + (critical ? 1 : 0));
             return new CookResult(new ItemStack(ItemRegistry.FAIRY_TONIC.get(), outCount), false, critical);
         }
 
-        // 2. Dubious Food: inedible junk/monster parts without a real culinary pairing!
         if (junk > 0 || totalEdible == 0) {
             return new CookResult(new ItemStack(ItemRegistry.DUBIOUS_FOOD.get(), 1), true, false);
         }
@@ -150,7 +140,6 @@ public final class BotwCookingRecipes {
         boolean critical = bloodMoon || random.nextFloat() < 0.10F;
         int outCount = Math.min(4, batchCount + (critical ? 1 : 0));
 
-        // 3. Special buffed BotW dishes (Hearty > Mighty > Tough)
         if (hearty > 0) {
             return new CookResult(
                 new ItemStack(ItemRegistry.HEARTY_SIMMERED_FRUIT.get(), outCount),
@@ -165,7 +154,6 @@ public final class BotwCookingRecipes {
             return new CookResult(new ItemStack(ItemRegistry.TOUGH_MEAT_SKEWER.get(), outCount), false, critical);
         }
 
-        // 4. Classic BotW dishes chosen by dominant ingredient category!
         if (meats >= seafood && meats >= mushrooms && meats >= fruits && meats > 0) {
             return new CookResult(new ItemStack(ItemRegistry.MEAT_SKEWER.get(), outCount), false, critical);
         }

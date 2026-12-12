@@ -16,31 +16,12 @@ import net.minecraft.world.entity.player.Player;
 
 import java.util.List;
 
-/**
- * Client-side Minecraft Note Block boss music sequencer for Master Kohga!
- * <p>
- * Plays a 100% original, streamer-safe 8-bar (64-step) Japanese-pentatonic / Hyrule-clan mischievous boss theme in A
- * Minor / A Miyako-bushi using vanilla Minecraft Note Block instruments:
- * <ul>
- * <li>{@code BANJO} (plucked shamisen lead &amp; rhythmic chords)</li>
- * <li>{@code FLUTE} (soaring shinobue ninja melody)</li>
- * <li>{@code BASS} &amp; {@code DIDGERIDOO} (bouncy pompous Kohga bassline)</li>
- * <li>{@code BASEDRUM}, {@code SNARE}, {@code HAT} &amp; {@code COW_BELL} (taiko &amp; kabuki percussion)</li>
- * <li><b>Dynamic Boss Adaptation:</b> Drops into a goofy comic stagger groove when Kohga is stunned or chasing Mighty
- * Bananas, accelerates tempo &amp; adds {@code PLING} / {@code BELL} urgency in Phase 3 ("The Big One!"), and plays a
- * crisp Note Block victory fanfare on defeat.</li>
- * </ul>
- */
 public final class KohgaMusicController {
 
     private static final double MUSIC_RADIUS = 44.0D;
 
-    /**
-     * Original 8-bar (64 eighth-note steps) Japanese-pentatonic mischievous ninja boss melody in A minor / A
-     * Miyako-bushi (clicks relative to F#3 = 0; -1 = rest).
-     */
     private static final int[] LEAD_MELODY = {
-        // Bar 1 (Am): cheeky staccato clan swagger
+
         15,
         -1,
         15,
@@ -49,7 +30,7 @@ public final class KohgaMusicController {
         15,
         10,
         -1,
-        // Bar 2 (Bb -> Am): Japanese Miyako-bushi sneaky half-step crouch
+
         16,
         -1,
         15,
@@ -58,7 +39,7 @@ public final class KohgaMusicController {
         10,
         15,
         -1,
-        // Bar 3 (Dm -> Am): playful leaping shamisen phrase
+
         20,
         -1,
         18,
@@ -67,7 +48,7 @@ public final class KohgaMusicController {
         13,
         10,
         13,
-        // Bar 4 (E7): dramatic kabuki tension snap
+
         14,
         -1,
         17,
@@ -76,7 +57,7 @@ public final class KohgaMusicController {
         -1,
         17,
         14,
-        // Bar 5 (Am): bold soaring chorus crest
+
         22,
         -1,
         22,
@@ -85,7 +66,7 @@ public final class KohgaMusicController {
         20,
         18,
         17,
-        // Bar 6 (F -> G): triumphant adventure lift
+
         18,
         -1,
         15,
@@ -94,7 +75,7 @@ public final class KohgaMusicController {
         -1,
         17,
         13,
-        // Bar 7 (Dm -> Bb): dramatic clan drop & cheeky Phrygian slide
+
         15,
         18,
         20,
@@ -103,7 +84,7 @@ public final class KohgaMusicController {
         20,
         16,
         15,
-        // Bar 8 (E7 -> Am): driving kabuki turnaround climax
+
         14,
         15,
         17,
@@ -114,11 +95,8 @@ public final class KohgaMusicController {
         -1
     };
 
-    /**
-     * Plucked Shamisen ({@code BANJO}) rhythmic counter-riff weaving beneath the lead melody.
-     */
     private static final int[] SHAMISEN_RIFF = {
-        // Bar 1 (Am)
+
         10,
         15,
         10,
@@ -127,7 +105,7 @@ public final class KohgaMusicController {
         15,
         12,
         10,
-        // Bar 2 (Bb -> Am)
+
         11,
         16,
         11,
@@ -136,7 +114,7 @@ public final class KohgaMusicController {
         15,
         10,
         -1,
-        // Bar 3 (Dm -> Am)
+
         8,
         15,
         8,
@@ -145,7 +123,7 @@ public final class KohgaMusicController {
         15,
         10,
         13,
-        // Bar 4 (E7)
+
         10,
         14,
         10,
@@ -154,7 +132,7 @@ public final class KohgaMusicController {
         14,
         10,
         -1,
-        // Bar 5 (Am)
+
         15,
         10,
         15,
@@ -163,7 +141,7 @@ public final class KohgaMusicController {
         10,
         13,
         10,
-        // Bar 6 (F -> G)
+
         11,
         15,
         11,
@@ -172,7 +150,7 @@ public final class KohgaMusicController {
         17,
         13,
         17,
-        // Bar 7 (Dm -> Bb)
+
         8,
         15,
         8,
@@ -181,7 +159,7 @@ public final class KohgaMusicController {
         11,
         16,
         11,
-        // Bar 8 (E7)
+
         10,
         14,
         17,
@@ -192,11 +170,8 @@ public final class KohgaMusicController {
         14
     };
 
-    /**
-     * Bouncy low bassline ({@code BASS} &amp; cheeky {@code DIDGERIDOO} accents).
-     */
     private static final int[] BASS_LINE = {
-        // Bar 1 (Am)
+
         3,
         -1,
         10,
@@ -205,7 +180,7 @@ public final class KohgaMusicController {
         -1,
         10,
         13,
-        // Bar 2 (Bb -> Am)
+
         4,
         -1,
         11,
@@ -214,7 +189,7 @@ public final class KohgaMusicController {
         -1,
         10,
         -1,
-        // Bar 3 (Dm -> Am)
+
         8,
         -1,
         3,
@@ -223,7 +198,7 @@ public final class KohgaMusicController {
         -1,
         10,
         -1,
-        // Bar 4 (E7)
+
         10,
         -1,
         5,
@@ -232,7 +207,7 @@ public final class KohgaMusicController {
         14,
         5,
         -1,
-        // Bar 5 (Am)
+
         3,
         3,
         10,
@@ -241,7 +216,7 @@ public final class KohgaMusicController {
         -1,
         13,
         -1,
-        // Bar 6 (F -> G)
+
         11,
         -1,
         6,
@@ -250,7 +225,7 @@ public final class KohgaMusicController {
         -1,
         8,
         -1,
-        // Bar 7 (Dm -> Bb)
+
         8,
         -1,
         3,
@@ -259,7 +234,7 @@ public final class KohgaMusicController {
         -1,
         11,
         -1,
-        // Bar 8 (E7)
+
         10,
         -1,
         14,
@@ -270,7 +245,6 @@ public final class KohgaMusicController {
         -1
     };
 
-    /** Original celebratory 8-step Hyrule-style victory chime resolving cleanly to A5 (A4-C5-D5-E5 - D5-E5-A5). */
     private static final int[] VICTORY_FANFARE = { 15, 18, 20, 22, -1, 20, 22, 27 };
 
     private static float currentGain = 0.0F;
@@ -317,7 +291,6 @@ public final class KohgaMusicController {
             return;
         }
 
-        // Play celebratory Note Block victory chime right after Master Kohga is defeated!
         if (fanfareStep >= 0) {
             tickVictoryFanfare(mc);
             return;
@@ -387,7 +360,6 @@ public final class KohgaMusicController {
 
         mc.getMusicManager().stopPlaying();
 
-        // Phase 3 ("The Big One!") speeds up from 3 ticks/step (100 BPM) to urgent 2 ticks/step (150 BPM)!
         int ticksPerStep = (!comicBreak && phase >= 3) ? 2 : 3;
         if (tickAccumulator == 0) {
             playStep(mc, stepIndex, currentGain, phase, comicBreak);
@@ -404,7 +376,6 @@ public final class KohgaMusicController {
         int riff = SHAMISEN_RIFF[step];
         int bass = BASS_LINE[step];
 
-        // 1. Goofy comic stagger mode while Kohga is dizzy-stunned or distracted by Mighty Bananas!
         if (comicBreak) {
             if (bass >= 0) {
                 playNote(mc, SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), bass, 0.55F * gain);
@@ -419,26 +390,23 @@ public final class KohgaMusicController {
             return;
         }
 
-        // 2. Plucked Shamisen (Banjo) rhythmic engine
         if (riff >= 0) {
             float riffVol = (beatStep % 2 == 0 ? 0.56F : 0.38F) * gain;
             playNote(mc, SoundEvents.NOTE_BLOCK_BANJO.value(), riff, riffVol);
         }
 
-        // 3. Lead Ninja Melody (Shamisen Banjo + soaring Shinobue Flute in Chorus & Phase 2+)
         if (lead >= 0) {
             playNote(mc, SoundEvents.NOTE_BLOCK_BANJO.value(), lead, 0.78F * gain);
             if (isChorus || phase >= 2) {
                 int fluteClick = Math.max(0, lead - 12);
                 playNote(mc, SoundEvents.NOTE_BLOCK_FLUTE.value(), fluteClick, (isChorus ? 0.52F : 0.36F) * gain);
             }
-            // Phase 3 urgency sparkle: crisp Pling/Bell double on downbeats & chorus peaks!
+
             if (phase >= 3 && (beatStep % 2 == 0 || isChorus)) {
                 playNote(mc, SoundEvents.NOTE_BLOCK_PLING.value(), lead, 0.42F * gain);
             }
         }
 
-        // 4. Bouncy Master Kohga Bassline (Bass + cheeky Didgeridoo swagger on bar downbeats)
         if (bass >= 0) {
             float bassVol = (beatStep == 0 ? 0.88F : 0.68F) * gain;
             playNote(mc, SoundEvents.NOTE_BLOCK_BASS.value(), bass, bassVol);
@@ -447,7 +415,6 @@ public final class KohgaMusicController {
             }
         }
 
-        // 5. Taiko War Drum & Kabuki Clapper Percussion Groove
         if (beatStep == 0 || beatStep == 4) {
             playNote(mc, SoundEvents.NOTE_BLOCK_BASEDRUM.value(), beatStep == 0 ? 6 : 8, 0.86F * gain);
         } else if (beatStep == 3 && (isChorus || phase >= 2)) {
@@ -482,7 +449,7 @@ public final class KohgaMusicController {
                 playNote(mc, SoundEvents.NOTE_BLOCK_HARP.value(), harpClick, 0.85F);
                 playNote(mc, SoundEvents.NOTE_BLOCK_FLUTE.value(), Mth.clamp(note - 12, 0, 24), 0.65F);
                 if (fanfareStep == VICTORY_FANFARE.length - 1) {
-                    // Shimmering tonic A octave + 5th chord (A2 + A4 + E5 + A5)
+
                     playNote(mc, SoundEvents.NOTE_BLOCK_HARP.value(), 22, 0.55F);
                     playNote(mc, SoundEvents.NOTE_BLOCK_BELL.value(), 3, 0.78F);
                     playNote(mc, SoundEvents.NOTE_BLOCK_CHIME.value(), 3, 0.58F);

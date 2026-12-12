@@ -15,10 +15,6 @@ import net.minecraft.world.level.levelgen.structure.structures.JigsawStructure;
 
 import java.util.Optional;
 
-/**
- * Dry-land Jigsaw structure wrapper that inspects the exact rotated structure bounding box (+ 1-block dry border) and
- * rejects lakes, rivers, ponds, coastal shorelines, and steep cliff slopes before accepting placement.
- */
 public class DrySurfaceJigsawStructure extends Structure {
 
     public static final MapCodec<DrySurfaceJigsawStructure> CODEC = JigsawStructure.CODEC.xmap(
@@ -88,7 +84,6 @@ public class DrySurfaceJigsawStructure extends Structure {
                     ctx.randomState()
                 );
 
-                // Reject if water/liquid sits above terrain floor or terrain sits at/below sea level
                 if (surfaceY != floorY || surfaceY <= seaLevel) {
                     return Optional.empty();
                 }
@@ -116,7 +111,6 @@ public class DrySurfaceJigsawStructure extends Structure {
         return Optional.of(new GenerationStub(stub.position(), Either.right(builder)));
     }
 
-    /** Samples an axis at ~3-block intervals, always covering both endpoints and the midpoint. */
     private static int[] sampleAxis(int min, int max) {
         int span = Math.max(1, max - min);
         int steps = Math.max(2, (span + 2) / 3);

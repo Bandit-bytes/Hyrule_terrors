@@ -6,7 +6,6 @@ import dev.architectury.networking.NetworkManager;
 import net.minecraft.client.KeyMapping;
 import org.lwjgl.glfw.GLFW;
 
-/** Configurable client-side whistle keybind (defaults to {@code H}, rebindable in Controls → Hyrule Terrors). */
 public final class AncientHorseClient {
 
     public static final KeyMapping SUMMON_KEY = new KeyMapping(

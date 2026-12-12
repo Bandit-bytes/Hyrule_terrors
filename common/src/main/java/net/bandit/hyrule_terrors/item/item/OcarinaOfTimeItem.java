@@ -16,11 +16,6 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/**
- * The iconic cobalt-blue Ocarina of Time. Right-click to open the interactive OoT Musical Staff HUD and play live
- * ceramic flute notes or perform 4 magical Hyrule melodies (Zelda's Lullaby, Sun's Song, Song of Storms, and Song of
- * Soaring).
- */
 public class OcarinaOfTimeItem extends Item {
 
     public OcarinaOfTimeItem(Properties properties) {

@@ -36,7 +36,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 
 public class HyruleTerrorsClientMod {
 
-    /** Client-only setup shared by both loaders. */
     public static void initClient() {
         TooltipHelper.setShiftSupplier(Screen::hasShiftDown);
         BloodMoonClientState.initClient();
@@ -47,7 +46,6 @@ public class HyruleTerrorsClientMod {
         NaviClient.initClient();
     }
 
-    /** Entity renderers shared by both loaders; each loader passes its own registration callback. */
     public static void registerEntityRenderers(EntityRendererSink sink) {
         sink.register(EntityRegistry.BOKOBLIN.get(), BokoblinRenderer::new);
         sink.register(EntityRegistry.CHUCHU.get(), ChuchuRenderer::new);
@@ -58,6 +56,7 @@ public class HyruleTerrorsClientMod {
         sink.register(EntityRegistry.STALMOBLIN.get(), StalmoblinRenderer::new);
         sink.register(EntityRegistry.HINOX.get(), HinoxRenderer::new);
         sink.register(EntityRegistry.GUARDIAN_STALKER.get(), GuardianStalkerRenderer::new);
+        sink.register(EntityRegistry.MALICE_GUARDIAN.get(), MaliceGuardianRenderer::new);
         sink.register(EntityRegistry.GUARDIAN_LASER.get(), GuardianLaserRenderer::new);
         sink.register(EntityRegistry.ANCIENT_ARROW.get(), AncientArrowRenderer::new);
         sink.register(EntityRegistry.HINOX_BOULDER.get(), ctx -> new ThrownItemRenderer<>(ctx, 2.4F, false));

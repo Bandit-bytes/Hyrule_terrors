@@ -69,23 +69,13 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/**
- * Server-side controller for the Ocarina of Time:
- * <ul>
- * <li>Broadcasts live playable Ocarina notes and musical note particles to nearby players.</li>
- * <li>Executes the 4 canonical melodies (<b>Zelda's Lullaby</b>, <b>Sun's Song</b>, <b>Song of Storms</b>, and <b>Song
- * of Soaring</b>) with full multiplayer anti-grief protections: configurable personal &amp; global server cooldowns,
- * broadcast attribution, combat-interruptible Soaring windup, local-only fallback, and an optional majority-vote prompt
- * ({@code /hyruleterrors ocarina vote}).</li>
- * </ul>
- */
 public final class OcarinaManager {
 
     private static final ResourceLocation OCARINA_ADVANCEMENT = HyruleTerrorsMod.modResource("ocarina_virtuoso");
 
-    private static final int SOARING_CHANNEL_TICKS = 60; // 3.0s owl-wing windup (cancelled if hit!)
+    private static final int SOARING_CHANNEL_TICKS = 60;
 
-    private static final long VOTE_WINDOW_TICKS = 500L; // 25s multiplayer vote window
+    private static final long VOTE_WINDOW_TICKS = 500L;
 
     private static final Map<UUID, Long> LAST_NOTE_TICK = new HashMap<>();
 
@@ -143,7 +133,6 @@ public final class OcarinaManager {
         );
     }
 
-    /** Opens the interactive Musical Staff HUD on the player's client with synced cooldown timers. */
     public static void openOcarinaScreen(ServerPlayer player) {
         HyruleTerrorsConfig cfg = HyruleTerrorsMod.config;
         if (cfg != null && !cfg.ocarinaEnable) {
@@ -178,8 +167,6 @@ public final class OcarinaManager {
         );
     }
 
-    // ------------------------------------------------------------------ live note jamming
-
     private static void handleLiveNote(ServerPlayer player, OcarinaNote note) {
         if (!isHoldingOcarina(player) || player.isSpectator()) {
             return;
@@ -192,8 +179,6 @@ public final class OcarinaManager {
         }
         LAST_NOTE_TICK.put(player.getUUID(), tick);
 
-        // Broadcast to nearby players so multiplayer servers can hear someone jamming live!
-        // Sender plays their own note with zero latency on client; send to others around them.
         for (ServerPlayer other : level.players()) {
             if (other != player && other.distanceToSqr(player) <= 24.0D * 24.0D) {
                 other.playNotifySound(note.sound(), SoundSource.PLAYERS, 0.72F, 1.0F);
@@ -212,8 +197,6 @@ public final class OcarinaManager {
             1.0D
         );
     }
-
-    // ------------------------------------------------------------------ song dispatch
 
     private static void handleSongPlayed(ServerPlayer player, OcarinaSong song) {
         HyruleTerrorsConfig cfg = HyruleTerrorsMod.config;
@@ -237,8 +220,6 @@ public final class OcarinaManager {
         }
     }
 
-    // ------------------------------------------------------------------ 1. Zelda's Lullaby
-
     private static void executeZeldasLullaby(ServerPlayer player, long nowSec) {
         HyruleTerrorsConfig cfg = HyruleTerrorsMod.config;
         int cd = cfg != null ? cfg.ocarinaLullabyCooldownSeconds : 120;
@@ -261,11 +242,10 @@ public final class OcarinaManager {
             1.0F
         );
 
-        // Radiant golden Triforce ring particles
         spawnRingParticles(level, player.position().add(0.0D, 0.9D, 0.0D), 3.6D, 0xFFE066, ParticleTypes.END_ROD);
 
         AABB area = player.getBoundingBox().inflate(14.0D);
-        // Heal & bless nearby players, tamed companions, and villagers
+
         for (
             LivingEntity ent : level.getEntitiesOfClass(
                 LivingEntity.class,
@@ -292,7 +272,7 @@ public final class OcarinaManager {
                     0.02D
                 );
             }
-            // Calm angry neutral mobs (Iron Golems, Wolves, Endermen, Piglins, Bees, etc.)
+
             if (ent instanceof NeutralMob neutral && neutral.isAngry()) {
                 neutral.stopBeingAngry();
                 level.sendParticles(
@@ -307,7 +287,7 @@ public final class OcarinaManager {
                     0.02D
                 );
             }
-            // Gently repel hostile monsters with serene royal light
+
             if (ent instanceof Monster monster) {
                 Vec3 push = monster.position().subtract(player.position());
                 double len = push.horizontalDistance();
@@ -317,8 +297,6 @@ public final class OcarinaManager {
             }
         }
 
-        // Great Fairy Fountain synergy: standing near a Fountain (or on the sanctuary's Royal Triforce) refreshes
-        // hunger & summons a fresh wild Fairy!
         BlockPos fountainPos = findNearbyFountain(level, player.blockPosition(), 14);
         if (fountainPos != null) {
             player.getFoodData().eat(8, 0.8F);
@@ -351,8 +329,6 @@ public final class OcarinaManager {
 
         onSongSucceeded(player, OcarinaSong.ZELDAS_LULLABY);
     }
-
-    // ------------------------------------------------------------------ 2. Song of Soaring (3s windup -> Bed/Spawn)
 
     private static void executeSongOfSoaring(ServerPlayer player, long nowSec) {
         HyruleTerrorsConfig cfg = HyruleTerrorsMod.config;
@@ -441,9 +417,6 @@ public final class OcarinaManager {
         onSongSucceeded(player, OcarinaSong.SONG_OF_SOARING);
     }
 
-    // ------------------------------------------------------------------ 3 & 4. Sun's Song & Song of Storms
-    // (Server-Safe!)
-
     private static void executeWorldOrLocalSong(
         MinecraftServer server,
         ServerPlayer player,
@@ -451,14 +424,13 @@ public final class OcarinaManager {
         long nowSec
     ) {
         HyruleTerrorsConfig cfg = HyruleTerrorsMod.config;
-        int mode = cfg != null ? cfg.ocarinaWorldSongsMode : 0; // 0 = Global Cooldown, 1 = MP Vote, 2 = Local Only
+        int mode = cfg != null ? cfg.ocarinaWorldSongsMode : 0;
         int globalCd = cfg != null ? cfg.ocarinaGlobalWorldCooldownSeconds : 600;
         int localCd = 90;
 
         ServerLevel level = player.serverLevel();
         boolean inOverworld = level.dimension().equals(Level.OVERWORLD);
 
-        // Local-only check first (if outside Overworld OR config set to Local Only)
         if (!inOverworld || mode >= 2) {
             int rem = remainingSec(LAST_LOCAL_WORLD_SONG_SEC.getOrDefault(player.getUUID(), 0L), localCd, nowSec);
             if (rem > 0 && !player.isCreative()) {
@@ -476,7 +448,6 @@ public final class OcarinaManager {
             return;
         }
 
-        // Check Blood Moon protection for Sun's Song (keeps Blood Moons unskippable, still sears undead!)
         if (song == OcarinaSong.SUNS_SONG && BloodMoonManager.isBloodMoonActive(level)) {
             int rem = remainingSec(LAST_LOCAL_WORLD_SONG_SEC.getOrDefault(player.getUUID(), 0L), localCd, nowSec);
             if (rem > 0 && !player.isCreative()) {
@@ -495,23 +466,20 @@ public final class OcarinaManager {
             return;
         }
 
-        // Global server cooldown check
         OcarinaSavedData data = OcarinaSavedData.get(server);
         int globalRem = remainingSec(data.getLastWorldSongEpochSec(), globalCd, nowSec);
         if (globalRem > 0 && !player.isCreative()) {
-            // Still allow local dungeon/tempest effect on personal cooldown, or report global cooldown cleanly!
+
             sendCooldownMsg(player, song, globalRem);
             return;
         }
 
-        // Mode 1 = Multiplayer Vote when >1 Overworld player is online
         List<ServerPlayer> overworldPlayers = server.overworld().players();
         if (mode == 1 && overworldPlayers.size() > 1) {
             startOrSupportVote(server, player, song);
             return;
         }
 
-        // Execute full world shift + local effect!
         performWorldSongShift(server, player, song, nowSec);
     }
 
@@ -658,7 +626,6 @@ public final class OcarinaManager {
         onSongSucceeded(player, song);
     }
 
-    /** Canon OoT dungeon effect: freezes & sears nearby Undead & Stalmoblins + grants Night Vision. */
     private static void applyLocalSunsRadiance(ServerLevel level, ServerPlayer player) {
         spawnRingParticles(level, player.position().add(0.0D, 1.0D, 0.0D), 4.0D, 0xFFD952, ParticleTypes.FLAME);
         player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 2400, 0));
@@ -688,11 +655,9 @@ public final class OcarinaManager {
         }
     }
 
-    /** Local Song of Storms tempest: douses fires, hydrates nearby farmland, and zaps up to 2 nearby monsters! */
     private static void applyLocalTempest(ServerLevel level, ServerPlayer player) {
         spawnRingParticles(level, player.position().add(0.0D, 1.2D, 0.0D), 3.8D, 0x6AA3FF, ParticleTypes.SPLASH);
 
-        // Extinguish nearby burning players/pets & fire blocks, hydrate dry farmland within 8 blocks
         BlockPos center = player.blockPosition();
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int dx = -8; dx <= 8; dx++) {
@@ -714,7 +679,6 @@ public final class OcarinaManager {
             }
         }
 
-        // Strike up to 2 nearby hostile monsters with controlled visual-only lightning + magic shock (no grief/fire!)
         List<Monster> foes = level.getEntitiesOfClass(
             Monster.class,
             player.getBoundingBox().inflate(12.0D),
@@ -736,10 +700,7 @@ public final class OcarinaManager {
         }
     }
 
-    // ------------------------------------------------------------------ ticks, interrupt & commands
-
     private static void onServerTick(MinecraftServer server) {
-        // Expire stale multiplayer votes
         if (activeVote != null && server.overworld().getGameTime() > activeVote.expiresAtTick) {
             Component expired = Component.translatable("message.hyrule_terrors.ocarina_vote_expired")
                 .withStyle(ChatFormatting.GRAY);
@@ -763,7 +724,6 @@ public final class OcarinaManager {
             PendingSoar soar = entry.getValue();
             soar.ticksLeft--;
 
-            // Rising golden-cyan owl feather swirl during windup!
             if (soar.ticksLeft % 2 == 0) {
                 double progress = 1.0D - (soar.ticksLeft / (double) SOARING_CHANNEL_TICKS);
                 double angle = progress * Math.PI * 6.0D;
@@ -821,8 +781,6 @@ public final class OcarinaManager {
                 )
         );
     }
-
-    // ------------------------------------------------------------------ helpers
 
     private static void onSongSucceeded(ServerPlayer player, OcarinaSong song) {
         AdvancementHolder adv = player.server.getAdvancements().get(OCARINA_ADVANCEMENT);

@@ -18,11 +18,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/**
- * Breath of the Wild Ancient Arrow — forged with an Ancient Core arrowhead. Instant-kills Guardian Stalkers on a direct
- * eye shot, deals heavy ancient burst damage to Guardian bodies & bosses, and obliterates ordinary foes in a burst of
- * Sheikah blue light.
- */
 public class AncientArrowItem extends ArrowItem {
 
     public AncientArrowItem(Properties properties) {

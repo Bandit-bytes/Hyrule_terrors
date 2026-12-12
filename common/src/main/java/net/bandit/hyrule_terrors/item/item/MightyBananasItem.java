@@ -20,10 +20,6 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/**
- * Sweet tropical fruit native to Hyrule's jungles and prized by the Yiga Clan. Eating raw restores hunger and grants a
- * brief Strength boost; cooking in a Hyrule Cooking Pot or brewing with Chuchu Jelly unlocks stronger Mighty buffs.
- */
 public class MightyBananasItem extends Item {
 
     private static final FoodProperties MIGHTY_BANANAS_FOOD = new FoodProperties.Builder()
@@ -41,7 +37,7 @@ public class MightyBananasItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         ItemStack result = super.finishUsingItem(stack, level, entity);
         if (!level.isClientSide && KohgaMaskItem.isWearingMask(entity)) {
-            // Kohga's Mask Mighty Banana Mastery: Strength II (1:15) + Speed I (0:45) + 2 bonus hearts!
+
             entity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 75, 1));
             entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 45, 0));
             entity.heal(4.0F);

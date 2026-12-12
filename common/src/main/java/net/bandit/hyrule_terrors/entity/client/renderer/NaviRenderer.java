@@ -9,11 +9,6 @@ import net.bandit.hyrule_terrors.entity.mobs.NaviEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 
-/**
- * AzureLib renderer for Navi, reusing the glowing Zelda Fairy model &amp; animations while dynamically shifting
- * fullbright glowing textures based on Navi's current mood (Blue Idle, Green Discovery, Yellow Hostile, Crimson-Rose
- * Boss).
- */
 public class NaviRenderer extends AzEntityRenderer<NaviEntity> {
 
     private static final ResourceLocation MODEL = HyruleTerrorsMod.modResource("geo/entity/fairy.geo.json");

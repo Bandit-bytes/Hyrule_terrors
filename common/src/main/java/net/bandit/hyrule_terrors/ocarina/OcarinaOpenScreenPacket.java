@@ -6,10 +6,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
-/**
- * Server-to-client packet opening the interactive Ocarina of Time Musical Staff HUD with live synced cooldown seconds
- * for each of the 4 melodies.
- */
 public record OcarinaOpenScreenPacket(
     int lullabyRemainingSec,
     int sunsRemainingSec,

@@ -40,10 +40,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumSet;
 
-/**
- * Skeletal Moblin that rises at night. Undead (via the vanilla entity type tags), so Smite hurts it, healing potions
- * harm it, and it crumbles (burns) in daylight like the Stal monsters of Breath of the Wild.
- */
 public class Stalmoblin extends AbstractTerrorMob {
 
     public Stalmoblin(EntityType<? extends Monster> entityType, Level level) {
@@ -63,10 +59,6 @@ public class Stalmoblin extends AbstractTerrorMob {
             .add(Attributes.MOVEMENT_SPEED, HyruleTerrorsMod.config.stalmoblinMovementSpeed);
     }
 
-    /**
-     * Stalmoblins rise naturally across Hyrule after dark (without being rejected by vanilla's cave-biased sky-light
-     * coin flips) and can also spawn in genuinely dark underground areas.
-     */
     public static boolean checkStalmoblinSpawnRules(
         EntityType<Stalmoblin> type,
         ServerLevelAccessor level,
@@ -109,10 +101,6 @@ public class Stalmoblin extends AbstractTerrorMob {
         );
     }
 
-    /**
-     * Expand vanilla's attack box to match the Stalmoblin's hunched forward overhang and tall downward club swing so
-     * standing beneath its ribcage or on a slight ledge below it never creates a dead zone.
-     */
     @Override
     protected AABB getAttackBoundingBox() {
         return super.getAttackBoundingBox().inflate(0.85D, 1.1D, 0.85D);
@@ -135,10 +123,9 @@ public class Stalmoblin extends AbstractTerrorMob {
         @Nullable SpawnGroupData spawnData
     ) {
         SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, spawnData);
-        // Always hold weapons in the right hand so the club matches the right-arm overhead smash animation.
+
         this.setLeftHanded(false);
 
-        // Usually a Spiked Moblin Club; otherwise whatever is lying around, often a monster's own arm.
         int roll = this.random.nextInt(10);
         ItemStack weapon = switch (roll) {
             case 0, 1, 2, 3, 4 -> new ItemStack(ItemRegistry.SPIKED_MOBLIN_CLUB.get());
@@ -178,37 +165,18 @@ public class Stalmoblin extends AbstractTerrorMob {
         this.playSound(SoundEvents.SKELETON_STEP, 0.2F, 0.8F);
     }
 
-    /**
-     * Custom windup-synced melee combat AI for the Stalmoblin.
-     * <p>
-     * Fixes three issues with vanilla {@code MeleeAttackGoal} on this tall, hunched skeleton:
-     * <ul>
-     * <li>Triggers the {@code attack} animation first and delivers damage at tick 10 ({@code 0.50s}), matching the
-     * exact visual club slam peak instead of dealing instant damage before the windup starts.</li>
-     * <li>Waits out the full 24-tick animation + transition window before allowing another swing, preventing AzureLib's
-     * {@code PLAY_ONCE} controller from silently dropping repeat attacks.</li>
-     * <li>Accounts for the Stalmoblin's forward-leaning upper body and long club with generous horizontal and downward
-     * underfoot reach, without letting low leaves or overhangs cancel close-range swings.</li>
-     * </ul>
-     */
     private static final class StalmoblinMeleeAttackGoal extends Goal {
 
-        /** Full attack animation (1.05s = 21 ticks) + 3-tick transition blend so attack_controller resets cleanly. */
         private static final int SWING_DURATION_TICKS = 24;
 
-        /** Exact impact moment matching the 0.50s downward slam keyframe in stalmoblin.animation.json. */
         private static final int IMPACT_TICK = 10;
 
-        /** Brief pause after recovery before beginning the next windup. */
         private static final int POST_SWING_COOLDOWN = 6;
 
-        /** Horizontal reach to begin a swing (accounts for 1.35-block forward overhang + club length). */
         private static final double START_HORIZ_REACH = 2.95D;
 
-        /** Forgiving horizontal impact reach when the heavy club slams down. */
         private static final double IMPACT_HORIZ_REACH = 3.35D;
 
-        /** Close underfoot radius where the smash hits regardless of facing angle. */
         private static final double UNDERFOOT_RADIUS = 1.65D;
 
         private final Stalmoblin mob;
@@ -283,13 +251,11 @@ public class Stalmoblin extends AbstractTerrorMob {
 
             double horizDist = horizontalDistance(target);
 
-            // Start overhead club swing as soon as the target is in front of or underneath the Stalmoblin.
             if (this.cooldownTicks <= 0 && isInStartRange(target, horizDist)) {
                 beginSwing(horizDist);
                 return;
             }
 
-            // Chase aggressively; keep pursuing even if low leaves temporarily break head-height LOS.
             if (--this.repathDelay <= 0) {
                 this.repathDelay = horizDist > 8.0D ? 8 : 4;
                 if (horizDist > 1.35D) {
@@ -312,7 +278,6 @@ public class Stalmoblin extends AbstractTerrorMob {
         private void tickActiveSwing(@Nullable LivingEntity target) {
             this.swingTicks++;
 
-            // Take a short closing step during windup if the target steps back, then plant feet on slam.
             if (target != null && target.isAlive() && this.swingTicks < IMPACT_TICK) {
                 double horizDist = horizontalDistance(target);
                 if (horizDist > 2.2D && horizDist < 4.5D) {
@@ -348,7 +313,7 @@ public class Stalmoblin extends AbstractTerrorMob {
             if (horizDist > START_HORIZ_REACH + target.getBbWidth() * 0.5D) {
                 return false;
             }
-            // At point-blank / underfoot range, always attack even if leaves/overhangs obstruct eye-height LOS.
+
             return horizDist <= 2.8D || this.mob.getSensing().hasLineOfSight(target);
         }
 
@@ -363,11 +328,11 @@ public class Stalmoblin extends AbstractTerrorMob {
             if (horizDist > maxReach) {
                 return false;
             }
-            // Standing directly under or pressed against the Stalmoblin always gets smashed.
+
             if (horizDist <= UNDERFOOT_RADIUS + target.getBbWidth() * 0.5D) {
                 return true;
             }
-            // Otherwise ensure the target is roughly in front of the downward club arc (~160-degree forward cone).
+
             float yawRad = this.mob.getYRot() * Mth.DEG_TO_RAD;
             double lookX = -Mth.sin(yawRad);
             double lookZ = Mth.cos(yawRad);
@@ -380,7 +345,7 @@ public class Stalmoblin extends AbstractTerrorMob {
             double mobMaxY = mobMinY + this.mob.getBbHeight();
             double targetMinY = target.getY();
             double targetMaxY = targetMinY + target.getBbHeight();
-            // Generous downward reach (-1.5 blocks below feet) so standing under/below the Stalmoblin always connects.
+
             return targetMaxY >= mobMinY - 1.5D && targetMinY <= mobMaxY + 0.65D;
         }
 

@@ -25,10 +25,6 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
-/**
- * Heavy boulder or tree log hurled by the Hinox when targets try to kite from afar. Renders as a giant thrown block
- * item and shatters into splinters/rubble with splash knockback on impact.
- */
 public class HinoxBoulder extends ThrowableItemProjectile {
 
     private static final int MAX_LIFETIME = 120;
@@ -90,7 +86,6 @@ public class HinoxBoulder extends ThrowableItemProjectile {
             return;
         }
 
-        // Splash impact shockwave so near misses still rattle players like a BotW thrown tree/rock.
         Entity owner = getOwner();
         AABB splash = this.getBoundingBox().inflate(2.5D);
         List<LivingEntity> nearby = level().getEntitiesOfClass(

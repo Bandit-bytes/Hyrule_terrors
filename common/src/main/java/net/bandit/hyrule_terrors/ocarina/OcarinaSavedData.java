@@ -5,10 +5,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
 
-/**
- * Persists server-wide global cooldown timestamps for Ocarina world songs (Sun's Song &amp; Song of Storms) so
- * multiplayer anti-grief cooldowns persist cleanly across restarts.
- */
 public final class OcarinaSavedData extends SavedData {
 
     private static final String DATA_NAME = "hyrule_terrors_ocarina";

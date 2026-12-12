@@ -22,10 +22,6 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 import java.util.function.Supplier;
 
-/**
- * Breath of the Wild style elixir: brewed from monster parts and Chuchu jelly, drunk like a potion and returns the
- * bottle.
- */
 public class ElixirItem extends Item {
 
     private final Supplier<List<MobEffectInstance>> effects;

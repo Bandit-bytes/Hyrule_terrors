@@ -8,6 +8,8 @@ import net.bandit.hyrule_terrors.item.item.HylianShieldItem;
 import net.bandit.hyrule_terrors.registry.EntityRegistry;
 import net.bandit.hyrule_terrors.registry.SoundRegistry;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -24,22 +26,24 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Stage-2 Guardian Stalker plasma laser bolt. Travels fast in a straight line with zero gravity, explodes on impact,
- * and supports true-to-BotW Perfect Shield Parry (reflecting straight back into the Guardian's eye) as well as
- * automatic Ancient Shield reflection.
- */
 public class GuardianLaserEntity extends ThrowableProjectile {
 
     private static final int MAX_LIFETIME_TICKS = 60;
 
     private static final EntityDataAccessor<Boolean> DATA_REFLECTED = SynchedEntityData.defineId(
+        GuardianLaserEntity.class,
+        EntityDataSerializers.BOOLEAN
+    );
+
+    private static final EntityDataAccessor<Boolean> DATA_MALICE = SynchedEntityData.defineId(
         GuardianLaserEntity.class,
         EntityDataSerializers.BOOLEAN
     );
@@ -61,10 +65,19 @@ public class GuardianLaserEntity extends ThrowableProjectile {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(DATA_REFLECTED, false);
+        builder.define(DATA_MALICE, false);
     }
 
     public boolean isReflected() {
         return this.entityData.get(DATA_REFLECTED);
+    }
+
+    public boolean isMalice() {
+        return this.entityData.get(DATA_MALICE);
+    }
+
+    public void setMalice(boolean malice) {
+        this.entityData.set(DATA_MALICE, malice);
     }
 
     @Override
@@ -84,7 +97,6 @@ public class GuardianLaserEntity extends ThrowableProjectile {
             return;
         }
 
-        // Reflected Perfect Parry laser gently homes back straight into the firing Guardian's eye!
         if (!this.level().isClientSide && isReflected() && this.originalShooterId >= 0) {
             Entity orig = this.level().getEntity(this.originalShooterId);
             if (orig instanceof GuardianStalker guardian && guardian.isAlive()) {
@@ -101,19 +113,19 @@ public class GuardianLaserEntity extends ThrowableProjectile {
             return;
         }
 
-        // Cancel ThrowableProjectile air/water drag so the plasma laser maintains crisp straight-line speed
         if (preVel.lengthSqr() > 1.0E-5D && !isReflected()) {
             this.setDeltaMovement(preVel);
         }
 
         if (this.level().isClientSide) {
             boolean ref = isReflected();
+            boolean malice = isMalice();
             Vec3 vel = this.getDeltaMovement();
             for (int i = 0; i < 2; i++) {
                 double frac = i * 0.5D;
                 this.level()
                     .addParticle(
-                        ref ? ParticleTypes.END_ROD : ParticleTypes.SOUL_FIRE_FLAME,
+                        ref ? ParticleTypes.END_ROD : (malice ? ParticleTypes.FLAME : ParticleTypes.SOUL_FIRE_FLAME),
                         this.getX() - vel.x * frac,
                         this.getY() - vel.y * frac,
                         this.getZ() - vel.z * frac,
@@ -121,6 +133,18 @@ public class GuardianLaserEntity extends ThrowableProjectile {
                         0.0D,
                         0.0D
                     );
+                if (malice && !ref && i == 0) {
+                    this.level()
+                        .addParticle(
+                            ParticleTypes.SMOKE,
+                            this.getX(),
+                            this.getY(),
+                            this.getZ(),
+                            0.0D,
+                            0.01D,
+                            0.0D
+                        );
+                }
             }
         }
     }
@@ -140,13 +164,17 @@ public class GuardianLaserEntity extends ThrowableProjectile {
         }
         Entity hit = result.getEntity();
 
-        // Check for Shield Block / Perfect Parry / Ancient Shield Auto-Reflect on Players!
         if (!isReflected() && hit instanceof Player player && tryShieldDeflect(player)) {
             return;
         }
 
         HyruleTerrorsConfig cfg = HyruleTerrorsMod.config;
-        float damage = cfg != null ? cfg.guardianLaserDamage : 28.0F;
+        float damage;
+        if (isMalice()) {
+            damage = cfg != null ? cfg.maliceGuardianLaserDamage : 32.0F;
+        } else {
+            damage = cfg != null ? cfg.guardianLaserDamage : 28.0F;
+        }
         if (isReflected()) {
             damage = Math.max(damage * 2.5F, 70.0F);
         }
@@ -154,7 +182,7 @@ public class GuardianLaserEntity extends ThrowableProjectile {
         Entity owner = this.getOwner();
         hit.hurt(this.damageSources().indirectMagic(this, owner != null ? owner : this), damage);
         if (hit instanceof LivingEntity living && !living.fireImmune()) {
-            living.igniteForSeconds(5.0F);
+            living.igniteForSeconds(isMalice() ? 7.0F : 5.0F);
         }
 
         detonateImpact(result.getLocation());
@@ -170,10 +198,9 @@ public class GuardianLaserEntity extends ThrowableProjectile {
             return false;
         }
 
-        // Verify the player is facing toward the incoming beam (generous front shield arc)
         Vec3 incoming = this.getDeltaMovement().normalize();
         Vec3 look = player.getViewVector(1.0F);
-        // Incoming points TOWARD player, so -incoming points FROM player toward laser
+
         if (look.dot(incoming.scale(-1.0D)) < -0.15D) {
             return false;
         }
@@ -188,7 +215,7 @@ public class GuardianLaserEntity extends ThrowableProjectile {
         boolean timedParry = useTicks <= parryWindow;
 
         if (timedParry || isAncientShield) {
-            // PERFECT PARRY OR ANCIENT SHIELD AUTO-REFLECT!
+
             this.entityData.set(DATA_REFLECTED, true);
             this.setOwner(player);
             this.tickCount = 0;
@@ -202,10 +229,9 @@ public class GuardianLaserEntity extends ThrowableProjectile {
             this.setDeltaMovement(reflectDir.scale(3.25D));
 
             if (isAncientShield && !timedParry) {
-                // Passive Ancient Shield auto-reflection costs a modest amount of durability (true to BotW)
+
                 shield.hurtAndBreak(10, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
             }
-            // Timed Perfect Parry takes ZERO durability on ANY shield!
 
             if (this.level() instanceof ServerLevel sl) {
                 sl.playSound(
@@ -264,7 +290,6 @@ public class GuardianLaserEntity extends ThrowableProjectile {
             return true;
         }
 
-        // PASSIVE BLOCK (shield held past parry window on non-Ancient Shield)
         int durabilityCost = isHylianShield ? 6 : 180;
         shield.hurtAndBreak(durabilityCost, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
         if (!isHylianShield) {
@@ -347,15 +372,44 @@ public class GuardianLaserEntity extends ThrowableProjectile {
             grief,
             grief ? Level.ExplosionInteraction.MOB : Level.ExplosionInteraction.NONE
         );
-        sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, pos.x, pos.y, pos.z, 22, 0.5D, 0.5D, 0.5D, 0.14D);
-        sl.sendParticles(ParticleTypes.FLAME, pos.x, pos.y, pos.z, 16, 0.45D, 0.45D, 0.45D, 0.12D);
-        sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.x, pos.y, pos.z, 18, 0.55D, 0.55D, 0.55D, 0.2D);
+        if (isMalice()) {
+            sl.sendParticles(ParticleTypes.FLAME, pos.x, pos.y, pos.z, 30, 0.55D, 0.55D, 0.55D, 0.16D);
+            sl.sendParticles(ParticleTypes.LAVA, pos.x, pos.y, pos.z, 14, 0.45D, 0.45D, 0.45D, 0.14D);
+            sl.sendParticles(ParticleTypes.CRIMSON_SPORE, pos.x, pos.y, pos.z, 22, 0.65D, 0.55D, 0.65D, 0.10D);
+            boolean allowIgnite = (cfg == null || cfg.maliceGuardianLaserIgnites)
+                && sl.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING);
+            if (!isReflected() && allowIgnite) {
+                igniteImpactPatch(sl, BlockPos.containing(pos));
+            }
+        } else {
+            sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, pos.x, pos.y, pos.z, 22, 0.5D, 0.5D, 0.5D, 0.14D);
+            sl.sendParticles(ParticleTypes.FLAME, pos.x, pos.y, pos.z, 16, 0.45D, 0.45D, 0.45D, 0.12D);
+            sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.x, pos.y, pos.z, 18, 0.55D, 0.55D, 0.55D, 0.2D);
+        }
+    }
+
+    private void igniteImpactPatch(ServerLevel sl, BlockPos center) {
+        int placed = 0;
+        for (int attempt = 0; attempt < 7 && placed < 3; attempt++) {
+            BlockPos candidate = attempt == 0
+                ? center
+                : center.offset(
+                    this.random.nextIntBetweenInclusive(-2, 2),
+                    this.random.nextIntBetweenInclusive(-1, 1),
+                    this.random.nextIntBetweenInclusive(-2, 2)
+                );
+            if (sl.isEmptyBlock(candidate) && BaseFireBlock.canBePlacedAt(sl, candidate, Direction.UP)) {
+                sl.setBlockAndUpdate(candidate, BaseFireBlock.getState(sl, candidate));
+                placed++;
+            }
+        }
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("Reflected", isReflected());
+        tag.putBoolean("Malice", isMalice());
         tag.putInt("OriginalShooter", this.originalShooterId);
     }
 
@@ -363,6 +417,7 @@ public class GuardianLaserEntity extends ThrowableProjectile {
     protected void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         this.entityData.set(DATA_REFLECTED, tag.getBoolean("Reflected"));
+        this.entityData.set(DATA_MALICE, tag.getBoolean("Malice"));
         this.originalShooterId = tag.getInt("OriginalShooter");
     }
 

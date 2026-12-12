@@ -19,17 +19,6 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/**
- * Kohga's Mask — Master Kohga's iconic wearable 3D Yiga Clan Chief mask complete with flame horns, crimson hood, and
- * bobbing pom-pom topknot!
- * <ul>
- * <li>Grants permanent Yiga Master agility (Speed I) while worn.</li>
- * <li><b>Mighty Banana Mastery:</b> Eating Mighty Bananas while wearing Kohga's Mask upgrades them to Strength II,
- * Speed I, and +2 bonus hearts!</li>
- * <li><b>Yiga Technique Synergy:</b> Empowers both the Windcleaver's Wind-Slash crescent and the Yiga Earthwake
- * Scroll's seismic eruption while trimming their cooldowns.</li>
- * </ul>
- */
 public class KohgaMaskItem extends ArmorItem {
 
     public KohgaMaskItem(Properties properties) {

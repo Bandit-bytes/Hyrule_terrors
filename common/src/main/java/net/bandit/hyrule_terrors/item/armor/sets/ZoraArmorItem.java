@@ -14,8 +14,6 @@ public class ZoraArmorItem extends ZeldaSetArmorItem {
 
     @Override
     protected void applySetBonus(Player player) {
-        // Player movement is client-authoritative, so speed has to come from an effect rather than server-side
-        // velocity changes (the old approach compounded 1.2x per armor piece per tick and rubber-banded).
         refresh(player, MobEffects.WATER_BREATHING, 0);
         if (player.isInWaterOrBubble()) {
             refresh(player, MobEffects.DOLPHINS_GRACE, 0);

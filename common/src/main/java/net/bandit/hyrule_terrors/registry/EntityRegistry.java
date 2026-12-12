@@ -167,6 +167,16 @@ public class EntityRegistry {
             .build(HyruleTerrorsMod.modResource("guardian_stalker").toString())
     );
 
+    public static final RegistrySupplier<EntityType<MaliceGuardian>> MALICE_GUARDIAN = ENTITIES.register(
+        "malice_guardian",
+        () -> EntityType.Builder.of(MaliceGuardian::new, MobCategory.MONSTER)
+            .sized(4.1f, 6.2f)
+            .eyeHeight(5.20f)
+            .fireImmune()
+            .clientTrackingRange(12)
+            .build(HyruleTerrorsMod.modResource("malice_guardian").toString())
+    );
+
     public static final RegistrySupplier<EntityType<GuardianLaserEntity>> GUARDIAN_LASER = ENTITIES.register(
         "guardian_laser",
         () -> EntityType.Builder.<GuardianLaserEntity>of(GuardianLaserEntity::new, MobCategory.MISC)
@@ -416,6 +426,15 @@ public class EntityRegistry {
             1
         );
         addSpawn(
+            MALICE_GUARDIAN,
+            SpawnPlacementTypes.ON_GROUND,
+            MaliceGuardian::checkMobSpawnRules,
+            TagRegistry.MALICE_GUARDIAN_BIOMES,
+            cfg.maliceGuardianSpawnWeight,
+            1,
+            1
+        );
+        addSpawn(
             MASTER_KOHGA,
             SpawnPlacementTypes.ON_GROUND,
             MasterKohga::checkMobSpawnRules,
@@ -496,6 +515,7 @@ public class EntityRegistry {
         EntityAttributeRegistry.register(ELECTRIC_KEESE, ElementalKeese::createElementalAttributes);
         EntityAttributeRegistry.register(HINOX, Hinox::createAttributes);
         EntityAttributeRegistry.register(GUARDIAN_STALKER, GuardianStalker::createAttributes);
+        EntityAttributeRegistry.register(MALICE_GUARDIAN, MaliceGuardian::createAttributes);
         EntityAttributeRegistry.register(FAIRY, FairyEntity::createAttributes);
         EntityAttributeRegistry.register(NAVI, NaviEntity::createAttributes);
         EntityAttributeRegistry.register(KOROK_MAPLE, KorokEntity::createAttributes);

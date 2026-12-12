@@ -19,10 +19,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
-/**
- * The Master Sword's beam of light. Flies straight (no gravity), fades out after a short range and hits harder when the
- * sword was awakened and the target is evil.
- */
 public class SwordBeam extends ThrowableItemProjectile {
 
     private static final int MAX_LIFETIME = 20;

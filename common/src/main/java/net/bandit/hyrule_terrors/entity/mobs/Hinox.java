@@ -64,13 +64,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.EnumSet;
 import java.util.List;
 
-/**
- * Breath of the Wild Red Hinox overworld field boss. Features: - Spawns asleep in mossy forest clearings (hidden red
- * boss bar until awakened). - Sneaking or Sneaky Elixir lets players approach and steal weapons hanging on its
- * necklace. - Projectiles (arrows, tridents, Master Sword beams) hitting its cyclops eye deal 2x crit damage and
- * trigger a 3.2s seated eye-stun vulnerability window. - Full 5-move BotW boss kit: Hand Slam, Clap Smash, Stomp,
- * Jumping Belly Flop, and Log/Boulder Throw.
- */
 public class Hinox extends Monster {
 
     public static final int STATE_SLEEPING = 0;
@@ -126,14 +119,12 @@ public class Hinox extends Monster {
 
     public final MoveAnalysis moveAnalysis;
 
-    // Server-side boss action & cooldown state
     private int actionTicks;
 
     private int actionDuration;
 
     private long actionStartTick = -1L;
 
-    /** Server-to-client sync (1 tick) + AzureLib base_controller transitionLength (2 ticks). */
     private static final int ANIM_START_OFFSET_TICKS = 3;
 
     private int globalAttackCooldown;
@@ -157,7 +148,6 @@ public class Hinox extends Monster {
 
     private boolean clearingSanitized;
 
-    // Client-side animation tracking
     private int lastAnimState = -1;
 
     private int lastActionSeq = -1;
@@ -259,8 +249,6 @@ public class Hinox extends Monster {
         );
     }
 
-    // ------------------------------------------------------------------ state & necklace accessors
-
     public int getBossState() {
         return this.entityData.get(DATA_STATE);
     }
@@ -316,7 +304,7 @@ public class Hinox extends Monster {
             return;
         }
         this.necklacePopulated = true;
-        // Classic BotW Red Hinox necklace: 2 Hyrule Terrors weapons on the sides + optional center trophy!
+
         setNecklaceItem(0, rollNecklaceWeapon());
         setNecklaceItem(2, rollNecklaceWeapon());
         if (this.random.nextFloat() < 0.45F) {
@@ -357,8 +345,6 @@ public class Hinox extends Monster {
             this.refreshDimensions();
         }
     }
-
-    // ------------------------------------------------------------------ spawning & boss bar
 
     @Nullable
     @Override
@@ -407,8 +393,6 @@ public class Hinox extends Monster {
         this.bossEvent.setName(this.getDisplayName());
     }
 
-    // ------------------------------------------------------------------ stealth stealing interaction
-
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (HyruleTerrorsMod.config != null && !HyruleTerrorsMod.config.hinoxAllowNecklaceStealing) {
@@ -446,7 +430,7 @@ public class Hinox extends Monster {
                             .withStyle(ChatFormatting.YELLOW),
                         true
                     );
-                    // Small chance to stir him awake unless concealed by a Sneaky Elixir or full Sheikah Stealth armor!
+
                     if (!StealthArmorItem.isSilenced(player) && this.random.nextFloat() < 0.30F) {
                         wakeUp(player);
                     }
@@ -456,8 +440,6 @@ public class Hinox extends Monster {
         }
         return InteractionResult.sidedSuccess(this.level().isClientSide);
     }
-
-    // ------------------------------------------------------------------ waking up, eye weak-spot & hurt
 
     public void wakeUp(@Nullable LivingEntity waker) {
         if (!this.isHinoxSleeping() || !this.isAlive()) {
@@ -495,7 +477,7 @@ public class Hinox extends Monster {
         }
 
         int state = getBossState();
-        // Eye weak-spot check: arrows, tridents, crossbows & Master Sword beams hitting the upper front face!
+
         if (
             state != STATE_SLEEPING
                 && state != STATE_WAKING
@@ -517,7 +499,6 @@ public class Hinox extends Monster {
             return hurtOk;
         }
 
-        // Punish bonus while Hinox is sitting stunned clutching its eye!
         if (state == STATE_EYE_STUN && !(source.getDirectEntity() instanceof Projectile)) {
             amount *= 1.25F;
         }
@@ -586,8 +567,6 @@ public class Hinox extends Monster {
         }
     }
 
-    // ------------------------------------------------------------------ main tick & client animation sync
-
     @Override
     public void tick() {
         super.tick();
@@ -651,7 +630,6 @@ public class Hinox extends Monster {
             }
         }
 
-        // Boss bar visibility & progress
         boolean allowBar = HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.hinoxShowBossBar;
         boolean showBar = allowBar && this.isAlive() && !this.isHinoxSleeping();
         this.bossEvent.setVisible(showBar);
@@ -685,10 +663,10 @@ public class Hinox extends Monster {
 
         snoreTicker++;
         if (snoreTicker == 20) {
-            // Deep giant nasal inhale
+
             this.playSound(SoundEvents.SNIFFER_SNIFFING, 1.15F, 0.42F + this.random.nextFloat() * 0.06F);
         } else if (snoreTicker == 48) {
-            // Heavy pig-ogre snore exhale + smoke puff
+
             this.playSound(SoundEvents.HOGLIN_AMBIENT, 0.75F, 0.38F + this.random.nextFloat() * 0.06F);
             this.playSound(SoundEvents.SNIFFER_IDLE, 0.65F, 0.46F);
             if (this.level() instanceof ServerLevel serverLevel) {
@@ -709,7 +687,6 @@ public class Hinox extends Monster {
             snoreTicker = 0;
         }
 
-        // Check nearby players who are noisy (not crouching / not invisible) or bumping right into him!
         if (this.tickCount % 5 == 0) {
             List<Player> players = this.level()
                 .getEntitiesOfClass(
@@ -730,8 +707,7 @@ public class Hinox extends Monster {
 
     private void tickActiveAction(int state) {
         this.getNavigation().stop();
-        // Skip the same server tick setBossState() ran on so actionTicks counts true elapsed ticks
-        // consistently regardless of whether the state started in Goal.tick() or hurt().
+
         if (this.level().getGameTime() <= this.actionStartTick) {
             return;
         }
@@ -739,7 +715,7 @@ public class Hinox extends Monster {
 
         LivingEntity target = this.getTarget();
         if (target != null && target.isAlive() && state != STATE_EYE_STUN && state != STATE_WAKING) {
-            // Smoothly face target during wind-up, then lock aim right before the strike so attacks can be dodged
+
             int trackUntil = state == STATE_THROW ? 20 : 12;
             if (actionTicks <= trackUntil) {
                 this.getLookControl().setLookAt(target, 30.0F, 30.0F);
@@ -754,8 +730,6 @@ public class Hinox extends Monster {
             }
         }
 
-        // Visual client animation reaches animation time K ticks at server elapsed tick ~K + ANIM_START_OFFSET_TICKS
-        // (1 tick entityData sync + 2 ticks AzureLib controller transition; server->client damage packet adds ~1 tick).
         switch (state) {
             case STATE_WAKING -> {
                 if (actionTicks == 38) {
@@ -765,25 +739,25 @@ public class Hinox extends Monster {
                 }
             }
             case STATE_HAND_SLAM -> {
-                // Animation hits ground at 0.70s..0.82s (14..16.4t) -> client renders impact right as hit arrives
+
                 if (actionTicks == 17) {
                     performHandSlam();
                 }
             }
             case STATE_CLAP_SMASH -> {
-                // Animation claps palms shut at 0.68s..0.88s (13.6..17.6t)
+
                 if (actionTicks == 17) {
                     performClapSmash();
                 }
             }
             case STATE_STOMP -> {
-                // Animation foot stomps down at 0.68s..0.84s (13.6..16.8t)
+
                 if (actionTicks == 17) {
                     performStomp();
                 }
             }
             case STATE_BELLY_FLOP -> {
-                // Animation crouches at 0.36s (7.2t), peaks at 0.76s (15.2t), crashes at 0.94s (18.8t)
+
                 if (actionTicks == 11) {
                     Vec3 dir = target != null
                         ? new Vec3(target.getX() - this.getX(), 0.0D, target.getZ() - this.getZ())
@@ -791,7 +765,7 @@ public class Hinox extends Monster {
                     if (dir.lengthSqr() > 1.0E-4D) {
                         dir = dir.normalize();
                     }
-                    // Tuned arc (~9 ticks airtime) so physics landing syncs with the 0.94s animation crash
+
                     this.setDeltaMovement(dir.x * 0.42D, 0.36D, dir.z * 0.42D);
                     this.playSound(SoundEvents.RAVAGER_ATTACK, 1.3F, 0.55F);
                 } else if (actionTicks == 22) {
@@ -799,7 +773,7 @@ public class Hinox extends Monster {
                 }
             }
             case STATE_THROW -> {
-                // Animation grabs ground at 0.42s (8.4t), coils at 0.90s (18t), hurls forward at 1.10s (22t)
+
                 if (actionTicks == 11) {
                     boolean useLog = this.random.nextBoolean();
                     this.pendingThrowStack = new ItemStack(useLog ? Items.OAK_LOG : Items.MOSSY_COBBLESTONE);
@@ -828,8 +802,6 @@ public class Hinox extends Monster {
             setBossState(STATE_IDLE, 0);
         }
     }
-
-    // ------------------------------------------------------------------ BotW attack impacts
 
     private float baseAttackDamage() {
         return (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
@@ -1019,8 +991,6 @@ public class Hinox extends Monster {
         }
     }
 
-    // ------------------------------------------------------------------ death & necklace drops
-
     @Override
     public void die(DamageSource damageSource) {
         super.die(damageSource);
@@ -1029,7 +999,7 @@ public class Hinox extends Monster {
             this.pendingThrowStack = ItemStack.EMPTY;
             setBossState(STATE_DEAD, 45);
             this.bossEvent.setVisible(false);
-            // Drop any remaining weapons hanging off the Hinox's necklace!
+
             for (int i = 0; i < 3; i++) {
                 ItemStack stack = getNecklaceItem(i);
                 if (!stack.isEmpty()) {
@@ -1048,8 +1018,6 @@ public class Hinox extends Monster {
             this.remove(Entity.RemovalReason.KILLED);
         }
     }
-
-    // ------------------------------------------------------------------ NBT persistence
 
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
@@ -1099,8 +1067,6 @@ public class Hinox extends Monster {
         }
     }
 
-    // ------------------------------------------------------------------ sounds & boss properties
-
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {
         return !this.isPersistenceRequired();
@@ -1130,8 +1096,6 @@ public class Hinox extends Monster {
     protected void playStepSound(BlockPos pos, BlockState state) {
         this.playSound(SoundEvents.IRON_GOLEM_STEP, 1.15F, 0.5F);
     }
-
-    // ------------------------------------------------------------------ boss combat AI goal
 
     private static final class HinoxBossCombatGoal extends Goal {
 
@@ -1183,7 +1147,6 @@ public class Hinox extends Monster {
                 return;
             }
 
-            // 1. Ranged anti-kiting boulder/log throw (9..26 blocks away with line of sight)
             boolean canThrow = HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.hinoxThrowBoulders;
             if (
                 canThrow && distSq >= 9.0D * 9.0D && distSq <= 26.0D * 26.0D && hinox.throwCooldown <= 0
@@ -1197,7 +1160,6 @@ public class Hinox extends Monster {
                 return;
             }
 
-            // 2. Close-range combat kit
             if (distSq <= 6.6D * 6.6D) {
                 int roll = hinox.random.nextInt(100);
                 if (hinox.bellyFlopCooldown <= 0 && roll < 26) {

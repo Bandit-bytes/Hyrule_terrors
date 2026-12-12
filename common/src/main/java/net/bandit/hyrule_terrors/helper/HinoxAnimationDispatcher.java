@@ -4,7 +4,6 @@ import mod.azure.azurelib.common.animation.dispatch.command.AzCommand;
 import mod.azure.azurelib.common.animation.play_behavior.AzPlayBehaviors;
 import net.minecraft.world.entity.Entity;
 
-/** Animation command dispatcher for the Hinox boss (11 animations on a single clean full-body controller). */
 public class HinoxAnimationDispatcher {
 
     private static final String CTRL = "base_controller";

@@ -13,10 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.joml.Matrix4f;
 
-/**
- * Renders the Windcleaver's piercing Wind-Slash projectile as a blazing curved 3D horizontal crimson-and-silver (or
- * gold-crimson when empowered by Kohga's Mask) crescent energy wave.
- */
 public class WindSlashRenderer extends EntityRenderer<WindSlashEntity> {
 
     private static final ResourceLocation TEXTURE = HyruleTerrorsMod.modResource("textures/weapon/windcleaver.png");
@@ -45,21 +41,20 @@ public class WindSlashRenderer extends EntityRenderer<WindSlashEntity> {
         poseStack.translate(0.0F, 0.32F, 0.0F);
         poseStack.mulPose(Axis.YP.rotationDegrees(-entity.getSlashYaw()));
         poseStack.mulPose(Axis.XP.rotationDegrees(entity.getSlashPitch()));
-        // Dramatic slight katana diagonal cant!
+
         poseStack.mulPose(Axis.ZP.rotationDegrees(8.0F));
 
         Matrix4f mat = poseStack.last().pose();
         VertexConsumer vc = bufferSource.getBuffer(RenderType.lightning());
 
-        // Outer crimson wind aura crescent
         emitCrescentRibbon(vc, mat, 1.48F, 0.62F, 0.14F, 10, 225, 24, 38, (int) (145 * lifeFrac));
-        // Core scarlet / Kohga gold-crimson crescent blade
+
         if (empowered) {
             emitCrescentRibbon(vc, mat, 1.38F, 0.42F, 0.08F, 10, 255, 184, 52, (int) (220 * lifeFrac));
         } else {
             emitCrescentRibbon(vc, mat, 1.38F, 0.42F, 0.08F, 10, 255, 76, 56, (int) (215 * lifeFrac));
         }
-        // Razor white-silver cutting front edge
+
         emitCrescentRibbon(vc, mat, 1.32F, 0.18F, 0.03F, 10, 255, 245, 245, (int) (245 * lifeFrac));
 
         poseStack.popPose();
@@ -86,7 +81,6 @@ public class WindSlashRenderer extends EntityRenderer<WindSlashEntity> {
             float ang0 = Mth.lerp(t0, startAngle, endAngle);
             float ang1 = Mth.lerp(t1, startAngle, endAngle);
 
-            // Taper crescent smoothly to razor points at both wingtips!
             float w0 = Mth.sin(t0 * Mth.PI);
             float w1 = Mth.sin(t1 * Mth.PI);
             float innerR0 = radius - maxChord * w0;
@@ -102,7 +96,6 @@ public class WindSlashRenderer extends EntityRenderer<WindSlashEntity> {
             float ix1 = Mth.sin(ang1) * innerR1;
             float iz1 = Mth.cos(ang1) * innerR1 - radius * 0.55F;
 
-            // Top & bottom double-sided horizontal wind-blade planes
             vc.addVertex(mat, ox0, halfThicknessY, oz0).setColor(r, g, b, a);
             vc.addVertex(mat, ox1, halfThicknessY, oz1).setColor(r, g, b, a);
             vc.addVertex(mat, ix1, 0.0F, iz1).setColor(r, g, b, a / 2);

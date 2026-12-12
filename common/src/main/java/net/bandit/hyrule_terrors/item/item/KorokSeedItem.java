@@ -10,10 +10,6 @@ import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-/**
- * Collectible golden Korok Seed discovered from hidden Korok puzzles and Lost Backpack reunions. Bring them to Hestu to
- * expand your Korok Satchel or trade for Forest Dweller gear and Hestu's Gift!
- */
 public class KorokSeedItem extends Item {
 
     public KorokSeedItem(Properties properties) {

@@ -14,9 +14,6 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-/**
- * Spiked Moblin Club, carried by Stalmoblins. Slow, but every hit knocks the target back and can stagger it.
- */
 public class SpikedMoblinClub extends SwordItem {
 
     public SpikedMoblinClub(Tier tier, Properties properties) {

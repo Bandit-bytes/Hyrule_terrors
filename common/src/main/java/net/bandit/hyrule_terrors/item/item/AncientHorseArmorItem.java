@@ -12,11 +12,6 @@ import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-/**
- * Breath of the Wild Ancient Horse Armor (Ancient Bridle &amp; Ancient Saddle). Provides high protection (+14 armor),
- * enhances mounted speed, jump, step height, and fall resilience, and lets the rider teleport their bound steed to
- * their side from anywhere with the Ancient Call whistle key.
- */
 public class AncientHorseArmorItem extends AnimalArmorItem {
 
     private static final ResourceLocation TEXTURE = HyruleTerrorsMod.modResource(

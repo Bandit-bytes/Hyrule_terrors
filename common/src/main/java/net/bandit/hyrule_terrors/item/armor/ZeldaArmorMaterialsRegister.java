@@ -33,8 +33,6 @@ public class ZeldaArmorMaterialsRegister {
             defense.put(type, typeProtection.getOrDefault(type, 0));
         }
 
-        // Registered under our own namespace (previously these landed in "minecraft:", which could collide with
-        // vanilla or other mods using the same names).
         return Registry.registerForHolder(
             BuiltInRegistries.ARMOR_MATERIAL,
             id,

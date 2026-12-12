@@ -18,8 +18,6 @@ public final class HyruleTerrorsNeoForge {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-        // Must run on both sides: AzureLib needs these on the server too so item animations sync in multiplayer.
-        // (Previously this only ran in a client-only model event, so dedicated servers never registered them.)
         event.enqueueWork(HyruleTerrorsMod::initAzIdentityRegistry);
         if (ModList.get().isLoaded("curios")) {
             event.enqueueWork(CuriosCompat::init);

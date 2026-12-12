@@ -3,7 +3,6 @@ package net.bandit.hyrule_terrors.ocarina;
 import dev.architectury.networking.NetworkManager;
 import net.minecraft.client.Minecraft;
 
-/** Client-side networking receiver for opening the interactive Ocarina of Time Musical Staff HUD. */
 public final class OcarinaClient {
 
     private OcarinaClient() {}

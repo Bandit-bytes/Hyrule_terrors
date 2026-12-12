@@ -35,16 +35,6 @@ import org.joml.Vector3f;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Telekinetic spiked stone boulder (Phases 1-2) and giant spiked iron ball ("The Big One!", Phase 3) conjured by Master
- * Kohga.
- * <ul>
- * <li>Hovering/orbiting boulders can be shot or struck to drop straight onto Kohga's head for a comic self-bonk
- * stun.</li>
- * <li>Thrown and rolling boulders can be deflected back into Kohga with a shield block or well-timed strike.</li>
- * <li>Phase 3's giant iron ball rolls along the arena floor and can also be kited right back into Master Kohga.</li>
- * </ul>
- */
 public class KohgaBoulderEntity extends Entity {
 
     public static final int MODE_HOVER = 0;
@@ -205,7 +195,7 @@ public class KohgaBoulderEntity extends Entity {
         Vec3 start = this.position().add(0.0D, this.getBbHeight() * 0.5D, 0.0D);
         Vec3 delta = targetPos.subtract(start);
         double horizDist = Math.hypot(delta.x, delta.z);
-        // Subtle upward lob compensation so fast stone boulders feel crisp and threatening across the 25x25 arena
+
         double arcBoost = Math.min(0.28D, horizDist * 0.015D);
         Vec3 dir = delta.lengthSqr() > 1.0E-4D ? delta.normalize() : new Vec3(0.0D, 0.0D, 1.0D);
         this.setDeltaMovement(dir.x * speed, dir.y * speed + arcBoost, dir.z * speed);
@@ -251,7 +241,7 @@ public class KohgaBoulderEntity extends Entity {
         setMode(MODE_FALL_ON_KOHGA);
         MasterKohga owner = getOwnerEntity();
         if (owner != null && owner.isAlive()) {
-            // Pull hovering or orbiting boulders directly above Kohga's head before crashing down!
+
             Vec3 aboveHead = new Vec3(
                 owner.getX(),
                 Math.max(this.getY(), owner.getY() + owner.getBbHeight() + 1.1D),
@@ -368,12 +358,12 @@ public class KohgaBoulderEntity extends Entity {
         }
         int mode = getMode();
         if (mode == MODE_HOVER || mode == MODE_ORBIT) {
-            // Hitting a hovering or orbiting boulder disrupts Kohga's concentration and drops it on his head!
+
             triggerDropOnKohga(attacker);
             return true;
         }
         if (mode == MODE_THROWN || mode == MODE_ROLLING) {
-            // Melee swings, arrows, or Master Sword beams can bat thrown/rolling boulders right back into Kohga!
+
             reflectBack(attacker);
             return true;
         }
@@ -454,7 +444,6 @@ public class KohgaBoulderEntity extends Entity {
         );
         this.setDeltaMovement(Vec3.ZERO);
 
-        // Orbiting boulders bruise players who carelessly dive directly into the ring!
         if (this.playerHitCooldown <= 0) {
             List<LivingEntity> victims = this.level()
                 .getEntitiesOfClass(
@@ -516,7 +505,6 @@ public class KohgaBoulderEntity extends Entity {
         Vec3 start = this.position().add(0.0D, this.getBbHeight() * 0.5D, 0.0D);
         Vec3 end = start.add(vel);
 
-        // Check entity collisions along flight segment
         AABB sweepBox = this.getBoundingBox().expandTowards(vel).inflate(0.28D);
         List<LivingEntity> candidates = this.level()
             .getEntitiesOfClass(
@@ -539,7 +527,6 @@ public class KohgaBoulderEntity extends Entity {
             return;
         }
 
-        // Check solid terrain impact
         HitResult blockHit = this.level()
             .clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
         if (blockHit.getType() != HitResult.Type.MISS) {
@@ -559,8 +546,7 @@ public class KohgaBoulderEntity extends Entity {
             return;
         }
         Vec3 vel = this.getDeltaMovement();
-        // Gentle homing steer toward Kohga's target so the giant iron ball pressures players,
-        // while keeping enough inertia that skilled players can kite it straight back into Master Kohga!
+
         LivingEntity target = owner != null ? owner.getTarget() : null;
         if (target != null && target.isAlive() && this.modeTicks < 145) {
             Vec3 toTarget = new Vec3(target.getX() - this.getX(), 0.0D, target.getZ() - this.getZ());
@@ -574,7 +560,7 @@ public class KohgaBoulderEntity extends Entity {
                 );
             }
         }
-        // Maintain crisp rolling momentum across the courtyard
+
         double horizSpeed = Math.hypot(vel.x, vel.z);
         if (horizSpeed > 0.02D && horizSpeed < 0.56D) {
             double scale = 0.56D / horizSpeed;
@@ -585,9 +571,8 @@ public class KohgaBoulderEntity extends Entity {
         Vec3 prevVel = vel;
         this.move(MoverType.SELF, vel);
 
-        // Bounce cleanly off canyon arena walls instead of getting stuck!
         if (this.horizontalCollision) {
-            // Try stepping up 1-block dais stairs first; otherwise ricochet off the wall!
+
             BlockPos ahead = BlockPos.containing(
                 this.getX() + prevVel.x * 1.6D,
                 this.getY() + 0.2D,
@@ -615,7 +600,6 @@ public class KohgaBoulderEntity extends Entity {
         }
         this.setDeltaMovement(vel);
 
-        // Rolling rumble + ground sparks
         if (this.tickCount % 6 == 0) {
             this.level()
                 .playSound(
@@ -643,7 +627,6 @@ public class KohgaBoulderEntity extends Entity {
             );
         }
 
-        // Check if player kited the giant iron ball right back into Master Kohga!
         if (owner != null && owner.isAlive() && this.modeTicks >= 24) {
             if (this.getBoundingBox().intersects(owner.getBoundingBox().inflate(0.75D))) {
                 owner.onBoulderSelfBonk(this, true, resolveReflector());
@@ -652,7 +635,6 @@ public class KohgaBoulderEntity extends Entity {
             }
         }
 
-        // Check hits on players/entities in its rolling path
         if (this.playerHitCooldown <= 0) {
             List<LivingEntity> victims = this.level()
                 .getEntitiesOfClass(
@@ -690,7 +672,7 @@ public class KohgaBoulderEntity extends Entity {
             return;
         }
         Vec3 vel = this.getDeltaMovement();
-        // Strong homing guidance back toward Master Kohga so reflections feel heroic & rewarding!
+
         if (owner != null && owner.isAlive()) {
             Vec3 targetCenter = owner.position().add(0.0D, owner.getBbHeight() * 0.55D, 0.0D);
             Vec3 toOwner = targetCenter.subtract(this.position().add(0.0D, this.getBbHeight() * 0.5D, 0.0D));
@@ -730,14 +712,13 @@ public class KohgaBoulderEntity extends Entity {
     }
 
     private void handleShieldImpact(Player player, Vec3 incomingVel, boolean rollingIron) {
-        // Timed Shield Parry (blocking within first 14 ticks / 0.7s) -> GOLDEN DEFLECT back at Master Kohga!
         if (player.getTicksUsingItem() <= 14) {
             player.getUseItem()
                 .hurtAndBreak(rollingIron ? 3 : 1, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
             reflectBack(player);
             return;
         }
-        // Passive shield turtle-hold: blocks damage cleanly, but heavy impact knocks back & staggers on "The Big One!"
+
         player.getUseItem()
             .hurtAndBreak(rollingIron ? 10 : 4, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
         Vec3 push = new Vec3(incomingVel.x, 0.0D, incomingVel.z);
@@ -762,7 +743,7 @@ public class KohgaBoulderEntity extends Entity {
                 rollingIron ? 0.75F : 0.9F
             );
         if (rollingIron) {
-            // Giant spiked iron ball breaks a lazy passive guard briefly — time your raise or bat it with your sword!
+
             player.getCooldowns().addCooldown(player.getUseItem().getItem(), 35);
             player.stopUsingItem();
             this.playerHitCooldown = 18;

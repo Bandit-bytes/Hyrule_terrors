@@ -21,10 +21,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-/**
- * Korok Pinwheel Stump — a mossy carved oak stump topped with a spinning Korok pinwheel! Right-click to spin it up OR
- * shoot it with any arrow/projectile from afar to pop out a Korok and claim a Korok Seed!
- */
 public class KorokPinwheelStumpBlock extends Block {
 
     public static final BooleanProperty SOLVED = BooleanProperty.create("solved");

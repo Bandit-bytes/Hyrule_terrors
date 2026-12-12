@@ -64,16 +64,6 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Playful woodland Korok forest spirit (Maple, Heart, Tall, and Backpack variants).
- * <ul>
- * <li>Pops out cheering with leaf sparkles when discovered from hidden woodland puzzles.</li>
- * <li>Lost Backpack Koroks flop in a struggle pose until carried or guided back to their waving camp friend for 2x
- * Korok Seeds + Rupee loot.</li>
- * <li>Feed an Apple, Golden Apple, or Simmered Fruit to befriend a Korok as a cozy base companion that tends nearby
- * crops, celebrates sunrise, and hovers on its leaf propeller!</li>
- * </ul>
- */
 public class KorokEntity extends PathfinderMob {
 
     public static final int STATE_IDLE = 0;
@@ -152,7 +142,6 @@ public class KorokEntity extends PathfinderMob {
 
     private long lastSunriseDay = -1L;
 
-    // Client-side animation transition trackers
     private int lastAnimState = -1;
 
     private int lastActionSeq = -1;
@@ -255,8 +244,6 @@ public class KorokEntity extends PathfinderMob {
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
     }
 
-    // ------------------------------------------------------------------ state getters & setters
-
     public int getKorokState() {
         return this.entityData.get(DATA_STATE);
     }
@@ -305,7 +292,6 @@ public class KorokEntity extends PathfinderMob {
         this.setKorokState(STATE_CHEER);
     }
 
-    /** Called when a Korok pops out of a solved puzzle. */
     public void triggerDiscoveryCheer() {
         this.setPersistenceRequired();
         this.triggerCheer(70);
@@ -349,8 +335,6 @@ public class KorokEntity extends PathfinderMob {
         }
         return data;
     }
-
-    // ------------------------------------------------------------------ tick & client animations
 
     @Override
     public void tick() {
@@ -407,8 +391,6 @@ public class KorokEntity extends PathfinderMob {
         }
     }
 
-    // ------------------------------------------------------------------ server AI & special behaviors
-
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
@@ -416,13 +398,12 @@ public class KorokEntity extends PathfinderMob {
             return;
         }
 
-        // 1. Piggyback carry handling for Lost Backpack Korok!
         if (this.carrierUuid != null) {
             Player carrier = sl.getPlayerByUUID(this.carrierUuid);
             if (carrier == null || !carrier.isAlive() || carrier.isSpectator() || carrier.level() != this.level()) {
                 releaseCarry(false);
             } else {
-                // Position cleanly tucked behind the player's back so first-person camera is never obstructed
+
                 double yawRad = Math.toRadians(carrier.yBodyRot);
                 double bx = carrier.getX() + Math.sin(yawRad) * 0.78D;
                 double bz = carrier.getZ() - Math.cos(yawRad) * 0.78D;
@@ -446,7 +427,6 @@ public class KorokEntity extends PathfinderMob {
             }
         }
 
-        // 2. Lost Backpack Korok waiting / struggling on the ground
         if (this.isLostBackpack()) {
             this.getNavigation().stop();
             if (this.getKorokState() != STATE_STRUGGLE) {
@@ -462,7 +442,6 @@ public class KorokEntity extends PathfinderMob {
             return;
         }
 
-        // 3. Waiting camp-friend Korok waves/cheers joyfully near the campfire
         if (this.campFriend) {
             if (this.tickCount % 50 == 0 && this.cheerTicks <= 0) {
                 Player nearby = sl.getNearestPlayer(this, 24.0D);
@@ -484,7 +463,6 @@ public class KorokEntity extends PathfinderMob {
             }
         }
 
-        // 4. Cheer timer & rhythmic maraca clicks
         if (this.cheerTicks > 0) {
             this.cheerTicks--;
             if (this.cheerTicks % 9 == 0) {
@@ -496,7 +474,6 @@ public class KorokEntity extends PathfinderMob {
             return;
         }
 
-        // 5. Shy Hide timer
         if (this.hideTicks > 0) {
             this.hideTicks--;
             this.getNavigation().stop();
@@ -506,7 +483,6 @@ public class KorokEntity extends PathfinderMob {
             return;
         }
 
-        // 6. Maple Korok leaf-propeller hover!
         if (this.flyTicks > 0) {
             tickMapleHover(sl);
             return;
@@ -520,7 +496,6 @@ public class KorokEntity extends PathfinderMob {
             }
         }
 
-        // 7. Wild Koroks shyly hide if a monster approaches
         if (!this.isBefriended() && !this.campFriend && this.tickCount % 15 == 0) {
             List<Monster> threats = sl.getEntitiesOfClass(Monster.class, this.getBoundingBox().inflate(5.5D));
             if (!threats.isEmpty()) {
@@ -540,13 +515,12 @@ public class KorokEntity extends PathfinderMob {
             }
         }
 
-        // 8. Cozy Base Companion perks (befriended Koroks!)
         if (this.isBefriended()) {
-            // Natural gentle healing
+
             if (this.tickCount % 60 == 0 && this.getHealth() < this.getMaxHealth()) {
                 this.heal(1.0F);
             }
-            // Sunrise maraca celebration!
+
             HyruleTerrorsConfig cfg = HyruleTerrorsMod.config;
             if (cfg == null || cfg.korokSunriseCelebration) {
                 long dayTime = sl.getDayTime() % 24000L;
@@ -562,7 +536,7 @@ public class KorokEntity extends PathfinderMob {
                     return;
                 }
             }
-            // Gentle crop & sapling tending when staying cozy at home!
+
             if (this.isStaying() && (cfg == null || cfg.korokCompanionCropBoost)) {
                 if (this.cropBoostCooldown > 0) {
                     this.cropBoostCooldown--;
@@ -700,7 +674,6 @@ public class KorokEntity extends PathfinderMob {
             return;
         }
 
-        // Reunited!!
         releaseCarry(true);
         this.entityData.set(DATA_LOST_BACKPACK, false);
         this.friendCampPos = null;
@@ -726,7 +699,6 @@ public class KorokEntity extends PathfinderMob {
         );
         KorokAudioHelper.spawnKorokConfetti(sl, this.getX(), this.getY(), this.getZ(), 3);
 
-        // Reward: 2x Korok Seeds + Blue Rupee (or rare Red Rupee!)
         ItemStack seeds = new ItemStack(ItemRegistry.KOROK_SEED.get(), 2);
         ItemStack rupee = this.random.nextFloat() < 0.25F
             ? new ItemStack(ItemRegistry.RUPEE_RED.get(), 1)
@@ -769,7 +741,6 @@ public class KorokEntity extends PathfinderMob {
         }
     }
 
-    /** Lets a player carrying a Lost Backpack Korok gently set him down by Sneak + Right-clicking any block. */
     public static boolean tryPlaceCarriedKorok(Player player, BlockPos clickedPos, net.minecraft.core.Direction face) {
         if (player.level().isClientSide || !player.isShiftKeyDown() || !player.getMainHandItem().isEmpty()) {
             return false;
@@ -795,8 +766,6 @@ public class KorokEntity extends PathfinderMob {
         return true;
     }
 
-    // ------------------------------------------------------------------ player interaction
-
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (hand != InteractionHand.MAIN_HAND || !this.isAlive()) {
@@ -804,12 +773,10 @@ public class KorokEntity extends PathfinderMob {
         }
         ItemStack held = player.getItemInHand(hand);
 
-        // Let vanilla handle Leads cleanly!
         if (held.is(Items.LEAD)) {
             return super.mobInteract(player, hand);
         }
 
-        // Lost Backpack Korok: right-click to hoist piggyback or set down!
         if (this.isLostBackpack()) {
             if (!this.level().isClientSide) {
                 if (this.carrierUuid != null && this.carrierUuid.equals(player.getUUID())) {
@@ -831,7 +798,7 @@ public class KorokEntity extends PathfinderMob {
                         true
                     );
                 } else {
-                    // Check player isn't already carrying another Korok
+
                     List<KorokEntity> already = this.level()
                         .getEntitiesOfClass(
                             KorokEntity.class,
@@ -879,7 +846,6 @@ public class KorokEntity extends PathfinderMob {
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
 
-        // Befriend with Apple, Golden Apple, or Simmered Fruit!
         boolean isTreat = held.is(Items.APPLE) || held.is(Items.GOLDEN_APPLE) || held.is(
             ItemRegistry.SIMMERED_FRUIT.get()
         );
@@ -918,7 +884,6 @@ public class KorokEntity extends PathfinderMob {
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
 
-        // Toggle Follow / Stay for befriended Korok companions
         if (this.isBefriended() && (this.ownerUuid == null || this.ownerUuid.equals(player.getUUID()))) {
             if (!this.level().isClientSide) {
                 boolean nowStaying = !this.isStaying();
@@ -945,7 +910,6 @@ public class KorokEntity extends PathfinderMob {
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
 
-        // Camp friend waiting for its lost Backpack friend gives a playful hint!
         if (this.campFriend) {
             if (!this.level().isClientSide) {
                 this.triggerCheer(32);
@@ -959,7 +923,6 @@ public class KorokEntity extends PathfinderMob {
             return InteractionResult.sidedSuccess(this.level().isClientSide);
         }
 
-        // Friendly wild Korok greeting!
         if (!this.level().isClientSide) {
             this.triggerCheer(30);
             KorokAudioHelper.playMaracaShake(this.level(), this.getX(), this.getY() + 0.5D, this.getZ(), 1.15F);
@@ -971,8 +934,6 @@ public class KorokEntity extends PathfinderMob {
         return InteractionResult.sidedSuccess(this.level().isClientSide);
     }
 
-    // ------------------------------------------------------------------ gentle woodland spirit protection
-
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (source.is(DamageTypes.GENERIC_KILL) || source.is(DamageTypes.FELL_OUT_OF_WORLD)) {
@@ -981,7 +942,7 @@ public class KorokEntity extends PathfinderMob {
         if (source.getEntity() instanceof Player p && p.isCreative()) {
             return super.hurt(source, amount);
         }
-        // Friendly forest spirits shyly pop into leaves & hide instead of being slain by stray mobs/falls!
+
         if (!this.level().isClientSide) {
             if (this.carrierUuid != null) {
                 return false;
@@ -1048,8 +1009,6 @@ public class KorokEntity extends PathfinderMob {
         return 1.55F + this.random.nextFloat() * 0.25F;
     }
 
-    // ------------------------------------------------------------------ NBT persistence
-
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
@@ -1095,8 +1054,6 @@ public class KorokEntity extends PathfinderMob {
             this.friendCampPos = new BlockPos(tag.getInt("CampX"), tag.getInt("CampY"), tag.getInt("CampZ"));
         }
     }
-
-    // ------------------------------------------------------------------ Companion AI Goals
 
     private static class FollowOwnerKorokGoal extends Goal {
 

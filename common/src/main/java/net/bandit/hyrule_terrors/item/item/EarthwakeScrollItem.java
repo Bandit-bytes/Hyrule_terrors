@@ -24,11 +24,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/**
- * Yiga Earthwake Scroll — secret Yiga Clan technique scroll taught to elite Blademasters. Right-clicking slams the
- * earth to unleash a ground-tracking crimson Earthwake wave that locks onto the nearest foe ahead and erupts into a
- * towering stone geyser! Wearing Kohga's Mask empowers its damage, radius, and cooldown.
- */
 public class EarthwakeScrollItem extends Item {
 
     public EarthwakeScrollItem(Properties properties) {

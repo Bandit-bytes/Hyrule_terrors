@@ -54,11 +54,6 @@ public class GuardianStalkerAnimator extends AzEntityAnimator<GuardianStalker> {
         );
     }
 
-    /**
-     * Independent 360-degree turret head tracking via AzureLib's pose layer so both the main textured pass and
-     * {@code AzAutoGlowingLayer} share the exact same head + eye rotation without polluting animation transitions or
-     * bone-cache snapshots across frames.
-     */
     @Override
     protected void registerPoseModifiers(AzPoseModifierRegistry<GuardianStalker> registry) {
         registry.add("leg_loss_collapse", pose -> {
@@ -81,18 +76,15 @@ public class GuardianStalkerAnimator extends AzEntityAnimator<GuardianStalker> {
                 return;
             }
 
-            // Clamp combined vertical drop so eye_stun / death never sink the hull underground
             Vector3fc animPos = body.animatedPosition();
             float clampedY = Math.max(GuardianStalker.GROUND_FLOOR_DROP, animPos.y() + dropY);
             body.setPosition(animPos.x(), clampedY, animPos.z());
 
-            // Damp leg-loss tilt during death so death's own collapse tilt doesn't over-rotate
             float tiltScale = state == GuardianStalker.STATE_DEAD ? 0.35F : 1.0F;
             float appliedTiltX = tiltX * tiltScale;
             float appliedTiltZ = tiltZ * tiltScale;
             body.rotate(appliedTiltX, 0.0F, appliedTiltZ);
 
-            // Flex surviving legs so low/side legs crouch neatly and high-side legs reach down to brace
             float tiltMag = Mth.sqrt(appliedTiltX * appliedTiltX + appliedTiltZ * appliedTiltZ);
             float dirX = tiltMag > 1.0E-4F ? -appliedTiltZ / tiltMag : 0.0F;
             float dirZ = tiltMag > 1.0E-4F ? appliedTiltX / tiltMag : 0.0F;
@@ -151,11 +143,11 @@ public class GuardianStalkerAnimator extends AzEntityAnimator<GuardianStalker> {
                     || state == GuardianStalker.STATE_TARGET_LOCK
                     || state == GuardianStalker.STATE_LASER_FIRE
             ) {
-                // Keep animated pitch/roll stabilization while locking turret yaw dead-center on target / scan yaw
+
                 Vector3fc animRot = head.animatedRotation();
                 head.setRotation(animRot.x(), relYawRad, animRot.z());
             } else {
-                // Additive during awaken / eye_stun / death so animated flinches & spins start from current aim
+
                 head.rotate(0.0F, relYawRad, 0.0F);
             }
         });
@@ -170,7 +162,6 @@ public class GuardianStalkerAnimator extends AzEntityAnimator<GuardianStalker> {
             return;
         }
 
-        // Hide severed spider leg chains while leaving persistent hip stumps visible
         for (int i = 0; i < 6; i++) {
             AzBone leg = model.getBoneOrNull(LEG_BONES[i]);
             if (leg != null) {

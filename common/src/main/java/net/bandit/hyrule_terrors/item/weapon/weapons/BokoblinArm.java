@@ -26,41 +26,10 @@ public class BokoblinArm extends Item {
         this.dispatcher = new HyruleItemDispatcher();
     }
 
-    // This is an on click method
-    // @Override
-    // public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-    // super.inventoryTick(stack, level, entity, slotId, isSelected);
-    // }
-    //
-    // @Override
-    // public void onUseTick(
-    // @NotNull Level level,
-    // @NotNull LivingEntity livingEntity,
-    // @NotNull ItemStack stack,
-    // int remainingUseDuration
-    // ) {
-    // super.onUseTick(level, livingEntity, stack, remainingUseDuration);
-    // if (livingEntity instanceof Player player && !level.isClientSide()) {
-    // dispatcher.serverFire(player, stack);
-    // }
-    // }
-    //
-    // @Override
-    // public @NotNull InteractionResultHolder<ItemStack> use(
-    // @NotNull Level world,
-    // Player user,
-    // @NotNull InteractionHand hand
-    // ) {
-    // final var itemStack = user.getItemInHand(hand);
-    // user.startUsingItem(hand);
-    // return InteractionResultHolder.consume(itemStack);
-    // }
-    // always animating method
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
         super.inventoryTick(stack, level, entity, slotId, isSelected);
 
-        // Re-sending a looping animation every tick flooded clients with packets; once a second is plenty.
         if (!level.isClientSide() && isSelected && entity instanceof Player player && player.tickCount % 20 == 0) {
             dispatcher.serverFire(player, stack);
         }
@@ -72,7 +41,7 @@ public class BokoblinArm extends Item {
             attacker.level()
                 .playSound(null, attacker.blockPosition(), SoundEvents.SKELETON_HURT, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
-        // Damage the arm before it can slip away, so durability is applied to the stack still in hand.
+
         stack.hurtAndBreak(1, attacker, EquipmentSlot.MAINHAND);
 
         if (attacker instanceof Player player && !player.getAbilities().instabuild && !stack.isEmpty()) {
