@@ -18,7 +18,6 @@ import net.bandit.hyrule_terrors.entity.projectile.WindSlashEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.block.Blocks;
@@ -76,7 +75,8 @@ public class EntityRegistry {
     public static final RegistrySupplier<EntityType<Stalmoblin>> STALMOBLIN = ENTITIES.register(
         "stalmoblin",
         () -> EntityType.Builder.of(Stalmoblin::new, MobCategory.MONSTER)
-            .sized(0.9f, 2.6f)
+            .sized(0.95f, 2.45f)
+            .eyeHeight(1.95f)
             .clientTrackingRange(10)
             .build(HyruleTerrorsMod.modResource("stalmoblin").toString())
     );
@@ -355,7 +355,7 @@ public class EntityRegistry {
         addSpawn(
             STALMOBLIN,
             SpawnPlacementTypes.ON_GROUND,
-            Monster::checkMonsterSpawnRules,
+            Stalmoblin::checkStalmoblinSpawnRules,
             TagRegistry.STALMOBLIN_BIOMES,
             cfg.stalmoblinSpawnWeight,
             1,

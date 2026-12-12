@@ -13,6 +13,10 @@
 - **Master Kohga & Wearable Kohga's Mask Rework**: rebuilt **Master Kohga** (`134 → 46` clean integer elements, compact `128×64` strict `1:1` atlas, zero mixels) and the wearable **Kohga's Mask** (`37 → 9` clean integer elements, `64×64` strict `1:1` atlas + refreshed `16×16` item icon) to match his iconic BotW design in outline-free painterly Minecraft gradients.
   - Added rich 6-step painterly shading across his rounded 2-tier pear potbelly, cool blue-slate iron chest X-harness & pauldrons, clip-free triple-eye front belt + back belt medallion, full 4-side scalloped periwinkle-gold shoulder capelet, jagged forearm ninja fins, deep shadowed burgundy hood cowl, sculpted porcelain `9×11` curved-eye Yiga Mask, sweeping red-veined flame crown, grand flared ivory-gold Kabuki standing collar, and taller wrapped topknot stalk + fluffy bun.
   - Polished the `float` meditation animation leg pose and thigh/cuff proportions to eliminate leg, pelvis, belt, and raised-wrist cuff clipping.
+- **Stalmoblin Spawning, Reach & Attack Animation Sync Fixes**:
+  - Fixed Stalmoblins rarely appearing at night by expanding `stalmoblin_spawn_in` with explicit vanilla biomes/tags plus optional `#c:is_*` entries, adding dedicated night-surface & dark-cave spawn rules (`checkStalmoblinSpawnRules`), and raising default spawn weight (`4 → 18`).
+  - Fixed Stalmoblins failing to attack players standing beneath their hunched torso or slightly below them by calibrating hitbox/eye height (`0.95 × 2.45`, eye `1.95`, step height `1.0`) and replacing vanilla `MeleeAttackGoal` with a custom Moblin melee goal with generous forward + underfoot vertical reach.
+  - Synchronized Stalmoblin damage delivery with the `0.50s` (tick `10`) visual club-slam frame (instead of instant tick-0 hits before windup), locked weapons to the right hand to match the right-arm smash, and spaced swings across the full 24-tick animation window so AzureLib's `PLAY_ONCE` attack controller never silently skips repeat swings.
 
 ## 3.1.0 - Navi, Ocarina of Time & Great Fairy Sanctuary Update
 

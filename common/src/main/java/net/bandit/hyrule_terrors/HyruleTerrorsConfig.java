@@ -148,7 +148,7 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.Category("stalmoblin")
     @ConfigEntry.Gui.NoTooltip
     @ConfigEntry.BoundedDiscrete(max = 100)
-    public int stalmoblinSpawnWeight = 4;
+    public int stalmoblinSpawnWeight = 18;
 
     @ConfigEntry.Category("stalmoblin")
     @ConfigEntry.Gui.NoTooltip
