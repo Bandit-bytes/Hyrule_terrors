@@ -10,6 +10,9 @@
 - **Guardian Stalker Jomon-Urn Model & Texture Redesign**: rebuilt the **Guardian Stalker** in authentic BotW Jomon-urn style (`50 → 44` clean integer elements, compact `128×128` atlas & aligned emissive glowmask, zero mixels, all 6 severable legs and 8 animations preserved).
   - Replaced the boxy brown-framed head and corner filler blocks with a tall dark obsidian turret head, outward-flaring Jomon loop-ear crown handles (single-face flat cutouts), a sleek `4×4` glowing cyan eye framed by a carved magenta arch, a warm clay-taupe bell wrapped in sweeping hand-drawn magenta Jomon spirals, and 6 scalloped cutout hip lobes tucked cleanly between the legs.
   - Repainted all 6 severable `4×4` legs in a smooth Minecraft blue-silver steel gradient with warm antique-bronze joint cuffs, glowing cyan knee gems, and micro-inflate joint offsets to eliminate knee and ankle Z-fighting.
+- **Master Kohga & Wearable Kohga's Mask Rework**: rebuilt **Master Kohga** (`134 → 46` clean integer elements, compact `128×64` strict `1:1` atlas, zero mixels) and the wearable **Kohga's Mask** (`37 → 9` clean integer elements, `64×64` strict `1:1` atlas + refreshed `16×16` item icon) to match his iconic BotW design in outline-free painterly Minecraft gradients.
+  - Added rich 6-step painterly shading across his rounded 2-tier pear potbelly, cool blue-slate iron chest X-harness & pauldrons, clip-free triple-eye front belt + back belt medallion, full 4-side scalloped periwinkle-gold shoulder capelet, jagged forearm ninja fins, deep shadowed burgundy hood cowl, sculpted porcelain `9×11` curved-eye Yiga Mask, sweeping red-veined flame crown, grand flared ivory-gold Kabuki standing collar, and taller wrapped topknot stalk + fluffy bun.
+  - Polished the `float` meditation animation leg pose and thigh/cuff proportions to eliminate leg, pelvis, belt, and raised-wrist cuff clipping.
 
 ## 3.1.0 - Navi, Ocarina of Time & Great Fairy Sanctuary Update
 
