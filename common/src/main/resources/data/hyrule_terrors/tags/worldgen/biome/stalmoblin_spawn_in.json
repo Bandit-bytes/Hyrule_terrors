@@ -3,6 +3,7 @@
   "values": [
     "minecraft:plains",
     "minecraft:sunflower_plains",
+    "minecraft:meadow",
     {
       "id": "#c:plains",
       "required": false
@@ -24,6 +25,29 @@
     "#minecraft:is_taiga",
     {
       "id": "#c:taiga",
+      "required": false
+    },
+    "minecraft:swamp",
+    {
+      "id": "#c:swamp",
+      "required": false
+    },
+    {
+      "id": "#forge:is_swamp",
+      "required": false
+    },
+    "minecraft:desert",
+    {
+      "id": "#c:desert",
+      "required": false
+    },
+    {
+      "id": "#forge:is_desert",
+      "required": false
+    },
+    "#minecraft:is_badlands",
+    {
+      "id": "#c:badlands",
       "required": false
     }
   ]

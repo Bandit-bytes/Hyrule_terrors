@@ -76,7 +76,7 @@ public class EntityRegistry {
     public static final RegistrySupplier<EntityType<Stalmoblin>> STALMOBLIN = ENTITIES.register(
         "stalmoblin",
         () -> EntityType.Builder.of(Stalmoblin::new, MobCategory.MONSTER)
-            .sized(0.9f, 2.6f)
+            .sized(0.95f, 2.45f)
             .clientTrackingRange(10)
             .build(HyruleTerrorsMod.modResource("stalmoblin").toString())
     );
@@ -344,7 +344,7 @@ public class EntityRegistry {
         addSpawn(
             STALMOBLIN,
             SpawnPlacements.Type.ON_GROUND,
-            Monster::checkMonsterSpawnRules,
+            Stalmoblin::checkStalmoblinSpawnRules,
             TagRegistry.STALMOBLIN_BIOMES,
             cfg.stalmoblinSpawnWeight,
             1,
