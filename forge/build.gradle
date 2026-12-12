@@ -41,7 +41,12 @@ repositories {
         name = "AzureDoom Mods"
         url = "https://maven.azuredoom.com/mods"
     }
-    maven { url = "https://repo.spongepowered.org/maven" }
+    maven {
+        url = "https://repo.spongepowered.org/maven"
+        content {
+            includeGroup "org.spongepowered"
+        }
+    }
     maven {
         name = "BlameJared"
         url = "https://maven.blamejared.com/"
