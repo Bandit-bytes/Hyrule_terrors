@@ -1,12 +1,15 @@
 # Changelog
 
-## 3.1.1 - Red Hinox Model & Texture Polish
+## 3.1.1 - Boss Model & Texture Overhaul
 
 ### Improved
 - **Red Hinox Model & Texture Cleanup**: reworked the **Red Hinox** geometry and texture while keeping its iconic silhouette, animations, and hand-painted eye & medallion artwork (`109 → 59` clean integer cubes, zero mixels).
   - Eliminated all fractional cube dimensions and `2×` mixel faces (`snout` and chest trinket now match strict `1:1` pixel density across the entire model).
-  - Simplified overly fragmented micro-parts (multi-jointed fingers, separate toes/claws, segmented chest rope, horn slabs, and sub-tusks) into cleaner Minecraft-native Blockbench shapes, converted thin hanging cloth into single-face flat loincloth panels and seamless open-bottom shoulder drapes, and softened harsh seam borders on the skin texture.
+  - Simplified overly fragmented micro-parts (multi-jointed fingers, separate toes/claws, segmented chest rope, horn slabs, and sub-tusks) into cleaner Minecraft-native Blockbench shapes, converted thin hanging cloth into single-face flat loincloth panels and seamless open-bottom shoulder drapes, and stripped harsh cube-edge outlines while preserving rich volume gradients.
   - Realigned the **Red Hinox** eye glowmask, calibrated the blinking/sleeping eyelids to seal cleanly, angled the ears forward to prevent chest clipping during head turns, tilted the medallion onto the braided necklace rope, and adjusted the shins and feet to prevent leg clipping.
+- **Guardian Stalker Jomon-Urn Model & Texture Redesign**: rebuilt the **Guardian Stalker** in authentic BotW Jomon-urn style (`50 → 44` clean integer elements, compact `128×128` atlas & aligned emissive glowmask, zero mixels, all 6 severable legs and 8 animations preserved).
+  - Replaced the boxy brown-framed head and corner filler blocks with a tall dark obsidian turret head, outward-flaring Jomon loop-ear crown handles (single-face flat cutouts), a sleek `4×4` glowing cyan eye framed by a carved magenta arch, a warm clay-taupe bell wrapped in sweeping hand-drawn magenta Jomon spirals, and 6 scalloped cutout hip lobes tucked cleanly between the legs.
+  - Repainted all 6 severable `4×4` legs in a smooth Minecraft blue-silver steel gradient with warm antique-bronze joint cuffs, glowing cyan knee gems, and micro-inflate joint offsets to eliminate knee and ankle Z-fighting.
 
 ## 3.1.0 - Navi, Ocarina of Time & Great Fairy Sanctuary Update
 
