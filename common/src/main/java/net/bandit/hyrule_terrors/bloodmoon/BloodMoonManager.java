@@ -14,6 +14,7 @@ import net.bandit.hyrule_terrors.entity.mobs.AbstractFlyTerrorMob;
 import net.bandit.hyrule_terrors.entity.mobs.AbstractTerrorMob;
 import net.bandit.hyrule_terrors.entity.mobs.GuardianStalker;
 import net.bandit.hyrule_terrors.entity.mobs.Hinox;
+import net.bandit.hyrule_terrors.entity.mobs.MaliceGuardian;
 import net.bandit.hyrule_terrors.entity.mobs.MasterKohga;
 import net.bandit.hyrule_terrors.navi.NaviManager;
 import net.bandit.hyrule_terrors.registry.EntityRegistry;
@@ -495,7 +496,11 @@ public final class BloodMoonManager {
             BlockPos home = hinox.getHomeGlade() != null ? hinox.getHomeGlade() : hinox.blockPosition();
             BloodMoonSavedData.get(level).recordClearedHinoxGlade(home);
         }
-        if (entity instanceof GuardianStalker guardian && guardian.isPersistenceRequired()) {
+        if (
+            entity instanceof GuardianStalker guardian
+                && !(entity instanceof MaliceGuardian)
+                && guardian.isPersistenceRequired()
+        ) {
             BlockPos home = guardian.getHomeRuin() != null ? guardian.getHomeRuin() : guardian.blockPosition();
             BloodMoonSavedData.get(level).recordClearedGuardianRuin(home);
         }

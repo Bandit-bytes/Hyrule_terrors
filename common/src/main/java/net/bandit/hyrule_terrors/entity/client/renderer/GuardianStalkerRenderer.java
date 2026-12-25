@@ -31,7 +31,7 @@ import org.joml.Matrix4f;
  */
 public class GuardianStalkerRenderer extends AzEntityRenderer<GuardianStalker> {
 
-    private static final ResourceLocation MODEL = HyruleTerrorsMod.modResource(
+    protected static final ResourceLocation MODEL = HyruleTerrorsMod.modResource(
         "geo/entity/guardian_stalker.geo.json"
     );
 
@@ -40,8 +40,12 @@ public class GuardianStalkerRenderer extends AzEntityRenderer<GuardianStalker> {
     );
 
     public GuardianStalkerRenderer(EntityRendererProvider.Context context) {
+        this(context, TEXTURE);
+    }
+
+    protected GuardianStalkerRenderer(EntityRendererProvider.Context context, ResourceLocation texture) {
         super(
-            AzEntityRendererConfig.<GuardianStalker>builder(MODEL, TEXTURE)
+            AzEntityRendererConfig.<GuardianStalker>builder(MODEL, texture)
                 .setAnimatorProvider(GuardianStalkerAnimator::new)
                 .addRenderLayer(new AzAutoGlowingLayer<>())
                 .setScale(1.85F)
@@ -125,19 +129,26 @@ public class GuardianStalkerRenderer extends AzEntityRenderer<GuardianStalker> {
         float time = guardian.tickCount + partialTick;
         float pulse = 0.85F + 0.15F * Mth.sin(time * (0.45F + progress * 1.4F));
 
-        // Beam narrows as lock sharpens and flashes cyan-white right before discharge!
+        // Beam narrows as lock sharpens and flashes right before discharge!
         boolean finalFlash = progress > 0.80F;
+        boolean malice = guardian.isMaliceVariant();
         float outerRadius = Mth.lerp(progress, 0.088F, 0.040F) * pulse;
         float innerRadius = outerRadius * 0.46F;
 
-        int outerR = finalFlash ? 65 : 255;
-        int outerG = finalFlash ? 225 : (int) (35 + progress * 45);
-        int outerB = finalFlash ? 255 : (int) (95 + progress * 45);
+        int outerR = malice ? (finalFlash ? 255 : 235) : (finalFlash ? 65 : 255);
+        int outerG = malice
+            ? (finalFlash ? 165 : (int) (22 + progress * 40))
+            : (finalFlash ? 225 : (int) (35 + progress * 45));
+        int outerB = malice ? (finalFlash ? 40 : 25) : (finalFlash ? 255 : (int) (95 + progress * 45));
         int outerA = (int) (130 + progress * 85);
 
-        int coreR = finalFlash ? 225 : 255;
-        int coreG = finalFlash ? 252 : (int) (90 + progress * 110);
-        int coreB = finalFlash ? 255 : (int) (115 + progress * 120);
+        int coreR = malice ? 255 : (finalFlash ? 225 : 255);
+        int coreG = malice
+            ? (finalFlash ? 240 : (int) (85 + progress * 95))
+            : (finalFlash ? 252 : (int) (90 + progress * 110));
+        int coreB = malice
+            ? (finalFlash ? 165 : (int) (30 + progress * 45))
+            : (finalFlash ? 255 : (int) (115 + progress * 120));
         int coreA = 235;
 
         poseStack.pushPose();
@@ -159,12 +170,23 @@ public class GuardianStalkerRenderer extends AzEntityRenderer<GuardianStalker> {
                 0.0F,
                 0.0F,
                 flareSize,
-                finalFlash ? 160 : 50,
-                235,
-                255,
+                malice ? 255 : (finalFlash ? 160 : 50),
+                malice ? (finalFlash ? 175 : 55) : 235,
+                malice ? (finalFlash ? 45 : 20) : 255,
                 (int) (180 + progress * 75)
             );
-            emitStarFlare(vc, mat, 0.0F, 0.0F, 0.0F, flareSize * 0.52F, 240, 255, 255, 245);
+            emitStarFlare(
+                vc,
+                mat,
+                0.0F,
+                0.0F,
+                0.0F,
+                flareSize * 0.52F,
+                malice ? 255 : 240,
+                malice ? 235 : 255,
+                malice ? 165 : 255,
+                245
+            );
         }
 
         // Laser reticle dot at the target / wall impact point
@@ -176,9 +198,9 @@ public class GuardianStalkerRenderer extends AzEntityRenderer<GuardianStalker> {
             (float) delta.y,
             (float) delta.z,
             dotSize,
-            finalFlash ? 140 : 255,
-            finalFlash ? 245 : 40,
-            finalFlash ? 255 : 80,
+            malice ? 255 : (finalFlash ? 140 : 255),
+            malice ? (finalFlash ? 200 : 35) : (finalFlash ? 245 : 40),
+            malice ? (finalFlash ? 60 : 25) : (finalFlash ? 255 : 80),
             230
         );
 

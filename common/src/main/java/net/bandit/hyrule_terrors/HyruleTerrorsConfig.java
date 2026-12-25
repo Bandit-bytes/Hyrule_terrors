@@ -282,6 +282,64 @@ public class HyruleTerrorsConfig implements ConfigData {
     @ConfigEntry.BoundedDiscrete(max = 100)
     public int guardianSpawnWeight = 0;
 
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.NoTooltip
+    @ConfigEntry.BoundedDiscrete(min = 40, max = 1000)
+    public int maliceGuardianHealth = 440;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.NoTooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 30)
+    public int maliceGuardianArmor = 16;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.NoTooltip
+    public double maliceGuardianMovementSpeed = 0.36;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    public float maliceGuardianLegHealth = 44.0f;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    public float maliceGuardianLaserDamage = 32.0f;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    public float maliceGuardianLaserSpeed = 2.85f;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 10, max = 200)
+    public int maliceGuardianLockOnTicks = 20;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 10, max = 200)
+    public int maliceGuardianLaserCooldownTicks = 20;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    public boolean maliceGuardianLaserIgnites = true;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(min = 0, max = 500)
+    public int maliceGuardianXpReward = 180;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    public boolean maliceGuardianShowBossBar = true;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    public boolean maliceGuardianSpawnsDormant = true;
+
+    @ConfigEntry.Category("malice_guardian")
+    @ConfigEntry.Gui.Tooltip
+    @ConfigEntry.BoundedDiscrete(max = 100)
+    public int maliceGuardianSpawnWeight = 0;
+
     // Master Kohga (Yiga Hideout Boss)
     @ConfigEntry.Category("master_kohga")
     @ConfigEntry.Gui.NoTooltip

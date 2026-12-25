@@ -359,6 +359,16 @@ public class NaviEntity extends PathfinderMob {
                     true,
                     true
                 );
+            } else if (nearestBoss instanceof MaliceGuardian malice && malice.isDormant()) {
+                NaviManager.tryAutoAlert(
+                    owner,
+                    this,
+                    "boss_malice_guardian_dormant:" + malice.getUUID(),
+                    "message.hyrule_terrors.navi_auto_malice_guardian_dormant",
+                    MOOD_BOSS,
+                    true,
+                    true
+                );
             } else if (nearestBoss instanceof GuardianStalker guardian && guardian.isDormant()) {
                 NaviManager.tryAutoAlert(
                     owner,

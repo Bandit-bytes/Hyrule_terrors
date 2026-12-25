@@ -218,10 +218,10 @@ public class GuardianStalker extends Monster {
 
     public GuardianStalker(EntityType<? extends Monster> entityType, Level level) {
         super(entityType, level);
-        this.xpReward = HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianXpReward : 120;
+        this.xpReward = getConfiguredXpReward();
         this.bossEvent = new ServerBossEvent(
             this.getDisplayName(),
-            BossEvent.BossBarColor.PINK,
+            getBossBarColor(),
             BossEvent.BossBarOverlay.PROGRESS
         );
         this.bossEvent.setVisible(false);
@@ -231,8 +231,72 @@ public class GuardianStalker extends Monster {
         initLegHealth();
     }
 
+    protected BossEvent.BossBarColor getBossBarColor() {
+        return BossEvent.BossBarColor.PINK;
+    }
+
+    protected int getConfiguredXpReward() {
+        return HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianXpReward : 120;
+    }
+
+    protected float getConfiguredLegHealth() {
+        return HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianLegHealth : 36.0F;
+    }
+
+    protected double getConfiguredBaseSpeed() {
+        return HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianMovementSpeed : 0.34D;
+    }
+
+    protected float getConfiguredLaserSpeed() {
+        return HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianLaserSpeed : 2.70F;
+    }
+
+    protected int getConfiguredLaserCooldown() {
+        return HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianLaserCooldownTicks : 22;
+    }
+
+    protected boolean shouldShowBossBar() {
+        return HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.guardianShowBossBar;
+    }
+
+    protected boolean shouldSpawnDormant() {
+        return HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.guardianSpawnsDormant;
+    }
+
+    protected String getBossTitleKey() {
+        return "title.hyrule_terrors.guardian_stalker";
+    }
+
+    protected String getBossSubtitleKey() {
+        return "title.hyrule_terrors.guardian_stalker.subtitle";
+    }
+
+    protected int getBossTitleAccentRgb() {
+        return 0x32D8FF;
+    }
+
+    public boolean isMaliceVariant() {
+        return false;
+    }
+
+    protected float getAwakenSoundPitch() {
+        return 0.95F;
+    }
+
+    protected float getLaserSoundPitch() {
+        return 0.94F;
+    }
+
+    protected float getLockBeepPitchScale() {
+        return 1.0F;
+    }
+
+    protected void sanitizeHomeClearing(ServerLevel sl, BlockPos center) {
+        BossClearingSanitizer.sanitize(sl, center, 9, 11, 16, false);
+    }
+
     private void initLegHealth() {
-        float perLeg = HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianLegHealth : 36.0F;
+        float perLeg = getConfiguredLegHealth();
         for (int i = 0; i < 6; i++) {
             this.legHealth[i] = perLeg;
         }
@@ -633,7 +697,7 @@ public class GuardianStalker extends Monster {
         this.turretInitialized = true;
         updateSpeedForLegs();
 
-        boolean spawnDormant = HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.guardianSpawnsDormant;
+        boolean spawnDormant = shouldSpawnDormant();
         if (reason == MobSpawnType.STRUCTURE || reason == MobSpawnType.CHUNK_GENERATION) {
             setGuardianState(spawnDormant ? STATE_DORMANT : STATE_ACTIVE, 0);
             this.setPersistenceRequired();
@@ -676,46 +740,50 @@ public class GuardianStalker extends Monster {
             return;
         }
         setGuardianState(STATE_AWAKENING, 26);
-        boolean allowBar = HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.guardianShowBossBar;
+        boolean allowBar = shouldShowBossBar();
         this.bossEvent.setVisible(allowBar);
         if (allowBar && this.level() instanceof ServerLevel sl) {
             KohgaHudManager.sendBossTitleCard(
                 sl,
                 this.getBoundingBox().inflate(48.0D),
-                "title.hyrule_terrors.guardian_stalker",
-                "title.hyrule_terrors.guardian_stalker.subtitle",
+                getBossTitleKey(),
+                getBossSubtitleKey(),
                 76,
-                0x32D8FF
+                getBossTitleAccentRgb()
             );
         }
         if (waker != null && !(waker instanceof Player p && (p.isCreative() || p.isSpectator()))) {
             this.setTarget(waker);
         }
-        this.playSound(SoundRegistry.GUARDIAN_AWAKEN.get(), 1.85F, 0.95F);
+        this.playSound(SoundRegistry.GUARDIAN_AWAKEN.get(), 1.85F, getAwakenSoundPitch());
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(
-                ParticleTypes.ELECTRIC_SPARK,
-                this.getX(),
-                this.getY() + 3.2D,
-                this.getZ(),
-                36,
-                1.9D,
-                1.4D,
-                1.9D,
-                0.18D
-            );
-            serverLevel.sendParticles(
-                ParticleTypes.CAMPFIRE_COSY_SMOKE,
-                this.getX(),
-                this.getY() + 0.6D,
-                this.getZ(),
-                28,
-                2.2D,
-                0.5D,
-                2.2D,
-                0.05D
-            );
+            spawnAwakenParticles(serverLevel);
         }
+    }
+
+    protected void spawnAwakenParticles(ServerLevel serverLevel) {
+        serverLevel.sendParticles(
+            ParticleTypes.ELECTRIC_SPARK,
+            this.getX(),
+            this.getY() + 3.2D,
+            this.getZ(),
+            36,
+            1.9D,
+            1.4D,
+            1.9D,
+            0.18D
+        );
+        serverLevel.sendParticles(
+            ParticleTypes.CAMPFIRE_COSY_SMOKE,
+            this.getX(),
+            this.getY() + 0.6D,
+            this.getZ(),
+            28,
+            2.2D,
+            0.5D,
+            2.2D,
+            0.05D
+        );
     }
 
     @Override
@@ -1041,7 +1109,7 @@ public class GuardianStalker extends Monster {
         if (speedAttr == null) {
             return;
         }
-        double base = HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianMovementSpeed : 0.34D;
+        double base = getConfiguredBaseSpeed();
         int legs = intactLegCount();
         double mult = switch (legs) {
             case 6 -> 1.00D;
@@ -1186,7 +1254,11 @@ public class GuardianStalker extends Monster {
         }
     }
 
-    private void spawnClientAmbientParticles() {
+    protected double getClientBodyDropWorld() {
+        return this.clientBodyDrop * MODEL_TO_WORLD;
+    }
+
+    protected void spawnClientAmbientParticles() {
         // Sparking smoke on severed leg stumps!
         int missing = (~getLegMask()) & ALL_LEGS_MASK;
         if (missing != 0 && this.tickCount % 6 == 0) {
@@ -1236,11 +1308,11 @@ public class GuardianStalker extends Monster {
             this.clearingSanitized = true;
             BlockPos center = this.homeRuin != null ? this.homeRuin : this.blockPosition();
             if (this.isDormant() || this.blockPosition().closerThan(center, 5.0D)) {
-                BossClearingSanitizer.sanitize(sl, center, 9, 11, 16, false);
+                sanitizeHomeClearing(sl, center);
             }
         }
 
-        boolean allowBar = HyruleTerrorsMod.config == null || HyruleTerrorsMod.config.guardianShowBossBar;
+        boolean allowBar = shouldShowBossBar();
         boolean showBar = allowBar && this.isAlive() && !this.isDormant();
         this.bossEvent.setVisible(showBar);
         this.bossEvent.setProgress(Mth.clamp(this.getHealth() / this.getMaxHealth(), 0.0F, 1.0F));
@@ -1378,28 +1450,37 @@ public class GuardianStalker extends Monster {
         dir = dir.normalize();
 
         GuardianLaserEntity laser = new GuardianLaserEntity(this.level(), this, eye);
-        float speed = HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianLaserSpeed : 2.70F;
+        laser.setMalice(isMaliceVariant());
+        float speed = getConfiguredLaserSpeed();
         laser.shoot(dir.x, dir.y, dir.z, speed, 0.0F);
         this.level().addFreshEntity(laser);
 
-        this.playSound(SoundRegistry.GUARDIAN_LASER.get(), 2.2F, 0.94F + this.random.nextFloat() * 0.08F);
+        this.playSound(
+            SoundRegistry.GUARDIAN_LASER.get(),
+            2.2F,
+            getLaserSoundPitch() + this.random.nextFloat() * 0.08F
+        );
         if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(
-                ParticleTypes.SOUL_FIRE_FLAME,
-                eye.x,
-                eye.y,
-                eye.z,
-                28,
-                0.45D,
-                0.45D,
-                0.45D,
-                0.16D
-            );
-            serverLevel.sendParticles(ParticleTypes.FLASH, eye.x, eye.y, eye.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+            spawnLaserMuzzleParticles(serverLevel, eye);
         }
 
         clearLockOn();
-        this.laserCooldown = HyruleTerrorsMod.config != null ? HyruleTerrorsMod.config.guardianLaserCooldownTicks : 22;
+        this.laserCooldown = getConfiguredLaserCooldown();
+    }
+
+    protected void spawnLaserMuzzleParticles(ServerLevel serverLevel, Vec3 eye) {
+        serverLevel.sendParticles(
+            ParticleTypes.SOUL_FIRE_FLAME,
+            eye.x,
+            eye.y,
+            eye.z,
+            28,
+            0.45D,
+            0.45D,
+            0.45D,
+            0.16D
+        );
+        serverLevel.sendParticles(ParticleTypes.FLASH, eye.x, eye.y, eye.z, 1, 0.0D, 0.0D, 0.0D, 0.0D);
     }
 
     // ------------------------------------------------------------------ death & persistence
@@ -1418,7 +1499,7 @@ public class GuardianStalker extends Monster {
         ++this.deathTime;
         if (this.level() instanceof ServerLevel sl && this.deathTime <= 24 && this.deathTime % 4 == 0) {
             sl.sendParticles(
-                ParticleTypes.ELECTRIC_SPARK,
+                isMaliceVariant() ? ParticleTypes.FLAME : ParticleTypes.ELECTRIC_SPARK,
                 this.getX(),
                 this.getY() + 3.2D,
                 this.getZ(),
@@ -1428,6 +1509,19 @@ public class GuardianStalker extends Monster {
                 1.6D,
                 0.24D
             );
+            if (isMaliceVariant()) {
+                sl.sendParticles(
+                    ParticleTypes.LAVA,
+                    this.getX(),
+                    this.getY() + 2.8D,
+                    this.getZ(),
+                    8,
+                    1.2D,
+                    1.0D,
+                    1.2D,
+                    0.12D
+                );
+            }
             sl.sendParticles(
                 ParticleTypes.LARGE_SMOKE,
                 this.getX(),
@@ -1662,7 +1756,11 @@ public class GuardianStalker extends Monster {
                         interval = 2;
                         pitch = 1.65F + (prog - 0.70F) * 1.10F;
                     }
-                    guardian.playSound(SoundRegistry.GUARDIAN_LOCK.get(), 1.45F, pitch);
+                    guardian.playSound(
+                        SoundRegistry.GUARDIAN_LOCK.get(),
+                        1.45F,
+                        pitch * guardian.getLockBeepPitchScale()
+                    );
                     guardian.lockBeepCooldown = interval;
                 }
 

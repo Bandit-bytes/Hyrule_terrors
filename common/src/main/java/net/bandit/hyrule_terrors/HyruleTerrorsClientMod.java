@@ -58,6 +58,7 @@ public class HyruleTerrorsClientMod {
         sink.register(EntityRegistry.STALMOBLIN.get(), StalmoblinRenderer::new);
         sink.register(EntityRegistry.HINOX.get(), HinoxRenderer::new);
         sink.register(EntityRegistry.GUARDIAN_STALKER.get(), GuardianStalkerRenderer::new);
+        sink.register(EntityRegistry.MALICE_GUARDIAN.get(), MaliceGuardianRenderer::new);
         sink.register(EntityRegistry.GUARDIAN_LASER.get(), GuardianLaserRenderer::new);
         sink.register(EntityRegistry.ANCIENT_ARROW.get(), AncientArrowRenderer::new);
         sink.register(EntityRegistry.HINOX_BOULDER.get(), ctx -> new ThrownItemRenderer<>(ctx, 2.2F, true));

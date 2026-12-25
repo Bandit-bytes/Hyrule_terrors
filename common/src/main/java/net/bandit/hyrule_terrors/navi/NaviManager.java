@@ -578,6 +578,9 @@ public final class NaviManager {
         if (entity instanceof MasterKohga) {
             return new InspectTip("message.hyrule_terrors.navi_tip_kohga", NaviEntity.MOOD_BOSS);
         }
+        if (entity instanceof MaliceGuardian) {
+            return new InspectTip("message.hyrule_terrors.navi_tip_malice_guardian", NaviEntity.MOOD_BOSS);
+        }
         if (entity instanceof GuardianStalker) {
             return new InspectTip("message.hyrule_terrors.navi_tip_guardian", NaviEntity.MOOD_BOSS);
         }

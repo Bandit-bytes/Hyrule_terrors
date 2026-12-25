@@ -28,6 +28,7 @@ Hyrule Terrors brings the monsters, bosses, structures, and relics of Hyrule int
 Every boss features a BotW-style Boss Title Card when engaged.
 
 - **Master Kohga** *(Yiga Hideout Canyon Arenas — deserts, badlands, savannas)*: 3-phase boss fight with battle dialogue and a Note Block boss theme. Shoot him while he conjures Yiga Iron Orbs to drop them on his head, shield-parry thrown orbs back, or toss **Mighty Bananas** to bait him out of his barrier. Drops the **Windcleaver**, **Yiga Earthwake Scroll**, **Kohga's Mask**, **Master Kohga Music Disc**, Mighty Bananas, and Rupees.
+- **Malice Guardian** *(Malice Citadels — Nether Soul Sand Valleys & Nether Wastes)*: Charred, fire- and lava-immune Nether Guardian with floating embers and a scorching crimson laser that ignites impact zones. Still 100% shield-parryable with 6 severable legs and an eye weak spot. Drops a guaranteed **Ancient Core**, **Netherite Scrap**, **Ancient Arrows**, Ancient Parts, and Rupees.
 - **Guardian Stalker** *(Ancient Guardian Ruins — plains, meadows, savannas)*: Dormant six-legged Sheikah machine with 360° turret tracking and a two-stage plasma laser. Perfect-Parry the beam back with a shield (3 parries defeat it), chop off all 6 legs to immobilize it for bonus parts, or shoot its eye to stun it (**Ancient Arrows** to the eye vaporize it instantly). Drops **Ancient Parts**, **Ancient Cores**, and Rupees.
 - **Red Hinox** *(Hinox Clearings — forests, jungles, meadows, taigas)*: Sleeping cyclops boss. Sneak up to steal weapons off its necklace, or shoot its eye to stun it for heavy melee hits. Drops **Hinox Parts**, Rupees, fruits, and occasionally the **Great Fairy Fountain Music Disc**.
 
@@ -47,7 +48,7 @@ Every boss features a BotW-style Boss Title Card when engaged.
 
 ## World, Structures & Events
 
-- **Structures**: Discover **Bokoblin Forts**, **Hinox Clearings**, **Ancient Guardian Ruins**, **Yiga Hideout Canyon Arenas**, **Korok Groves** and woodland puzzles, and underground **Great Fairy Fountains**.
+- **Structures**: Discover **Bokoblin Forts**, **Hinox Clearings**, **Ancient Guardian Ruins**, **Yiga Hideout Canyon Arenas**, **Korok Groves** and woodland puzzles, underground **Great Fairy Fountains**, and **Malice Citadels** in the Nether (with 3 ruin loot chests guarding the Malice Guardian).
 - **Blood Moon**: Periodic crimson Overworld night (default every 8 nights) that spawns extra Hyrule packs, boosts Rupee and Ancient Part drops, guarantees Critical Cooks, and revives defeated Overworld bosses at their home structures. Admins can run `/hyruleterrors bloodmoon start|stop|status`.
 - **Great Fairy Fountains**: Hidden hillside grottoes leading down into an underground glowing spring. Plays proximity fountain music, grants Regeneration in the water, spawns wild Fairies, and upgrades any Hyrule armor piece from `★` to `★★★★` for extra Armor and Toughness (maxing a piece gifts the **Great Fairy Fountain Music Disc**). Mineable with a pickaxe to relocate the core.
 
@@ -124,7 +125,7 @@ Place a **Cooking Pot** and toss in **1–5 ingredients** (Sneak + Right-Click t
 
 ## Configuration
 
-Tune mob and boss stats, spawn weights, Blood Moon schedule, Navi behavior, Ocarina server rules, Great Fairy upgrades, Cooking Pot, Master Sword, and loot options in `config/hyrule_terrors.json5` or the in-game config screen. Keybinds (`H` Ancient Horse Whistle, `N` Ask Navi) can be changed under **Options -> Controls -> Key Binds -> Hyrule Terrors**.
+Tune mob and boss stats (including **Malice Guardian**, **Guardian Stalker**, **Master Kohga**, and **Red Hinox**), spawn weights, Blood Moon schedule, Navi behavior, Ocarina server rules, Great Fairy upgrades, Cooking Pot, Master Sword, and loot options in `config/hyrule_terrors.json5` or the in-game config screen. Keybinds (`H` Ancient Horse Whistle, `N` Ask Navi) can be changed under **Options -> Controls -> Key Binds -> Hyrule Terrors**.
 
 Biome spawns (`data/hyrule_terrors/tags/worldgen/biome/*_spawn_in.json`) and Master Sword evil targets (`hyrule_terrors:evil_mobs`) are tag-driven for easy datapack customization.
 

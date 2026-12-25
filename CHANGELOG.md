@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2.0 - Malice Guardian
+
+### Added
+- **Malice Guardian (Nether Boss)**: Added a charred, crimson-glowing Nether variant of the Guardian Stalker with full fire and lava immunity, floating ember particles, a fiery parryable crimson laser that ignites impact zones, a boss title card, custom Ask Navi tips, spawn egg, Cloth Config options, advancement, and Nether boss loot (Ancient Core, Netherite Scrap, Ancient Arrows, and Ancient Parts).
+- **Malice Citadel (Nether Structure)**: Added a ruined Blackstone, Crying Obsidian, and Basalt boss arena that generates in Soul Sand Valleys and Nether Wastes with a dormant Malice Guardian and three loot chests.
+
 ## 3.1.2 - Weapon Visual Polish
 
 ### Improved

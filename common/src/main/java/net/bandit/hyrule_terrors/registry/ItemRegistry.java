@@ -173,6 +173,16 @@ public class ItemRegistry {
         )
     );
 
+    public static final RegistrySupplier<Item> MALICE_GUARDIAN_SPAWN_EGG = ITEMS.register(
+        "malice_guardian_spawn_egg",
+        () -> new ArchitecturySpawnEggItem(
+            EntityRegistry.MALICE_GUARDIAN,
+            0x1D161A,
+            0xE81C2C,
+            new Item.Properties().arch$tab(TabRegistry.HYRULE_TERRORS_TAB).rarity(Rarity.EPIC)
+        )
+    );
+
     // Items
 
     public static final RegistrySupplier<Item> BOKOBLIN_FANG = ITEMS.register(
